@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0D0F">
+<meta name="robots" content="noindex">
+<title>Admin · Príprava na písomky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Rovnaký tmavý systém ako hlavná stránka. Admin ukladá topics.json priamo do repa cez GitHub API. */
+:root {
+  --bg: #0D0D0F; --raise: #141417; --raise2: #1A1A1E; --ink: #EAEAEC; --muted: #8E8E96;
+  --rule: #232328; --edge: #313138; --accent: #F5C542; --ok: #6FD08C; --bad: #FF7A70;
+  --font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--font); }
+.page { max-width: 760px; margin: 0 auto; padding: 36px max(18px, env(safe-area-inset-left, 0px)) 120px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.top a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+.top a:hover { color: var(--ink); }
+h1 { margin: 14px 0 4px; font: 700 clamp(1.8rem, 6vw, 2.4rem)/1.05 var(--font); letter-spacing: -.03em; }
+.sub { color: var(--muted); margin: 0 0 22px; }
+h2 { font-size: 1rem; font-weight: 600; margin: 28px 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+.box { background: var(--raise); border: 1px solid var(--edge); border-radius: 10px; padding: 14px 16px; }
+.btn { height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--edge); background: var(--raise2); cursor: pointer; font-weight: 500; white-space: nowrap; }
+.btn:hover { border-color: var(--muted); }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: #141008; font-weight: 700; }
+.btn.pri:disabled { opacity: .45; cursor: default; }
+.btn.danger { color: var(--bad); }
+.btn.ico { width: 40px; padding: 0; font-size: 1.05rem; }
+.btn.ico:disabled { opacity: .3; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+label.f { display: grid; gap: 4px; font-size: .82rem; color: var(--muted); min-width: 0; }
+.f input, .f textarea, .f select { width: 100%; background: var(--bg); border: 1px solid var(--edge); border-radius: 7px; padding: 9px 11px; font-size: .98rem; color: var(--ink); }
+.f textarea { min-height: 70px; resize: vertical; }
+.f input:focus, .f textarea:focus, .f select:focus { outline: 0; border-color: var(--accent); }
+input[type="date"] { color-scheme: dark; }
+
+.status { font-size: .9rem; color: var(--muted); }
+.status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
+
+.seg { display: inline-flex; border: 1px solid var(--edge); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; padding: 8px 14px; cursor: pointer; color: var(--muted); font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* položky */
+.items { display: grid; gap: 10px; }
+.it { background: var(--raise); border: 1px solid var(--edge); border-radius: 10px; }
+.it.dragging { opacity: .4; }
+.it.over { border-color: var(--accent); }
+.it.off .head .t b { color: var(--muted); text-decoration: line-through; }
+.head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 10px 10px 12px; }
+.grip { cursor: grab; color: var(--muted); font-size: 1.2rem; user-select: none; touch-action: none; padding: 4px; }
+.pos { display: inline-block; width: 22px; color: var(--muted); font-variant-numeric: tabular-nums; font-size: .85rem; }
+.t { min-width: 0; cursor: pointer; }
+.t b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t span { color: var(--muted); font-size: .85rem; }
+.t .sq { width: 8px; height: 8px; display: inline-block; border-radius: 1px; background: hsl(var(--h) 62% 62%); margin-right: 6px; }
+.moves { display: flex; gap: 4px; }
+.edit { display: none; padding: 4px 14px 16px; border-top: 1px solid var(--rule); }
+.it.open .edit { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.edit .wide { grid-column: 1 / -1; }
+.checks { display: flex; flex-wrap: wrap; gap: 16px; font-size: .92rem; }
+.checks label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.checks input { width: 18px; height: 18px; accent-color: var(--accent); }
+@media (max-width: 560px) {
+  .it.open .edit { grid-template-columns: 1fr; }
+  .moves .hide-sm { display: none; }
+}
+
+/* spodná lišta */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(13,13,15,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--edge); padding: 12px max(18px, env(safe-area-inset-left, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)); }
+.bar .in { max-width: 760px; margin: 0 auto; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.dirty { color: var(--accent); font-size: .9rem; }
+details.help summary { cursor: pointer; color: var(--muted); font-size: .92rem; }
+details.help ol { padding-left: 20px; color: var(--muted); font-size: .92rem; }
+details.help code { background: var(--bg); padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top"><a href="index.html">← Príprava na písomky</a><span class="status" id="who"></span></div>
+  <h1>Upraviť zoznam</h1>
+  <p class="sub">Názvy, termíny, popisy a poradie materiálov na hlavnej stránke. Zmeny sa uložia priamo do GitHubu a na stránke sa objavia asi o minútu.</p>
+
+  <section id="login" class="box" hidden>
+    <p style="margin-top:0">Na ukladanie potrebuješ GitHub token s prístupom k repu <b>skola</b>. Zadáš ho raz a zostane uložený len v tomto prehliadači.</p>
+    <div class="row">
+      <label class="f" style="flex:1;min-width:220px"><span>GitHub token</span><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <button class="btn pri" id="tok-save" type="button" style="align-self:flex-end">Prihlásiť</button>
+    </div>
+    <p class="status" id="tok-msg"></p>
+    <details class="help"><summary>Ako získam token?</summary>
+      <ol>
+        <li>Otvor <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li>
+        <li>Názov napr. <code>skola admin</code>, platnosť si zvoľ (napr. 1 rok).</li>
+        <li><b>Repository access:</b> Only select repositories → <code>OliCraft07/skola</code>.</li>
+        <li><b>Permissions → Repository → Contents:</b> Read and write.</li>
+        <li>Generate token, skopíruj ho a vlož sem.</li>
+      </ol>
+      <p class="status">Token nikomu neposielaj. Kto ho má, môže meniť obsah repa skola (nič iné).</p>
+    </details>
+  </section>
+
+  <section id="editor" hidden>
+    <h2>Poradie na hlavnej stránke</h2>
+    <div class="row" style="justify-content:space-between">
+      <div class="seg" id="sort">
+        <button type="button" data-v="date">Podľa termínu</button>
+        <button type="button" data-v="manual">Ručne</button>
+      </div>
+      <button class="btn" id="add" type="button">+ Pridať materiál</button>
+    </div>
+    <p class="status" id="sort-note"></p>
+
+    <h2>Materiály</h2>
+    <div class="items" id="items"></div>
+
+    <h2>Účet</h2>
+    <div class="row">
+      <button class="btn" id="reload" type="button">Načítať znova z GitHubu</button>
+      <button class="btn" id="dl" type="button">Stiahnuť topics.json</button>
+      <button class="btn danger" id="logout" type="button">Odhlásiť (zmazať token)</button>
+    </div>
+  </section>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <span class="status" id="msg">Bez zmien</span>
+    <button class="btn pri" id="save" type="button" disabled>Uložiť zmeny</button>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const OWNER = 'OliCraft07', REPO = 'skola', BRANCH = 'main', PATH = 'topics.json';
+const API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + PATH;
+const HUES = { 'Slovenčina': 12, 'Matematika': 222 }, PALETTE = [205, 150, 275, 40, 335, 175, 95, 250];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hue = n => { if (HUES[n] !== undefined) return HUES[n]; let h = 0; for (const c of n || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; };
+const store = {
+  get: k => { try { return localStorage.getItem('skola-admin:' + k); } catch (e) { return null; } },
+  set: (k, v) => { try { v == null ? localStorage.removeItem('skola-admin:' + k) : localStorage.setItem('skola-admin:' + k, v); } catch (e) {} }
+};
+
+let token = store.get('token'), sha = null, data = null, saved = '', open = new Set();
+
+/* base64 <-> UTF-8 (kvôli diakritike) */
+const b64dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const b64enc = s => { const by = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < by.length; i += 0x8000) bin += String.fromCharCode.apply(null, by.subarray(i, i + 0x8000)); return btoa(bin); };
+const gh = (url, opt = {}) => fetch(url, Object.assign({}, opt, { headers: Object.assign({ Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, opt.headers || {}) }));
+
+/* ---------- prihlásenie ---------- */
+async function login() {
+  $('login').hidden = !!token; $('editor').hidden = !token; $('bar').hidden = !token;
+  if (!token) return;
+  $('who').textContent = 'načítavam…';
+  try {
+    const r = await gh(API + '?ref=' + BRANCH + '&t=' + Date.now());
+    if (r.status === 401) throw new Error('Token je neplatný alebo vypršal.');
+    if (r.status === 404) throw new Error('Token nemá prístup k repu skola (alebo chýba topics.json).');
+    if (!r.ok) throw new Error('GitHub odpovedal ' + r.status + '.');
+    const j = await r.json(); sha = j.sha;
+    data = JSON.parse(b64dec(j.content));
+    if (!Array.isArray(data.topics)) data.topics = [];
+    if (data.sort !== 'manual') data.sort = 'date';
+    saved = JSON.stringify(data);
+    $('who').textContent = 'prihlásený';
+    render();
+  } catch (e) {
+    token = null; store.set('token', null);
+    $('login').hidden = false; $('editor').hidden = true; $('bar').hidden = true;
+    $('who').textContent = '';
+    $('tok-msg').className = 'status bad'; $('tok-msg').textContent = e.message;
+  }
+}
+$('tok-save').onclick = () => { const v = $('tok').value.trim(); if (!v) return; token = v; store.set('token', v); $('tok').value = ''; $('tok-msg').textContent = ''; login(); };
+$('tok').onkeydown = e => { if (e.key === 'Enter') $('tok-save').click(); };
+$('logout').onclick = () => { if (dirty() && !confirm('Máš neuložené zmeny. Naozaj sa odhlásiť?')) return; token = null; store.set('token', null); data = null; login(); $('tok-msg').textContent = 'Token je zmazaný z tohto prehliadača.'; $('tok-msg').className = 'status'; };
+$('reload').onclick = () => { if (dirty() && !confirm('Zahodiť neuložené zmeny a načítať znova?')) return; login(); };
+
+/* ---------- zobrazenie ---------- */
+const dirty = () => data && JSON.stringify(data) !== saved;
+function status() {
+  const d = dirty();
+  $('save').disabled = !d;
+  $('msg').className = d ? 'dirty' : 'status';
+  $('msg').textContent = d ? 'Máš neuložené zmeny' : 'Všetko uložené';
+}
+const fmtDate = s => { if (!s) return 'bez termínu'; const p = s.split('-'); return +p[2] + '. ' + +p[1] + '. ' + p[0]; };
+
+function render() {
+  $$('#sort button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === data.sort)));
+  $('sort-note').textContent = data.sort === 'date'
+    ? 'Hlavná stránka radí podľa termínu: najbližšie písomky hore, minulé pod nimi. Šípkami prepneš na ručné poradie.'
+    : 'Hlavná stránka zobrazí materiály presne v tomto poradí, zhora nadol.';
+  const box = $('items'); box.textContent = '';
+  data.topics.forEach((t, i) => {
+    const el = document.createElement('div');
+    el.className = 'it' + (open.has(t) ? ' open' : '') + (t.hidden ? ' off' : '');
+    el.dataset.i = i;
+    el.innerHTML =
+      '<div class="head">' +
+        '<span class="grip" title="Potiahni na presunutie" aria-hidden="true">⠿</span>' +
+        '<div class="t" data-toggle><b><span class="pos">' + (i + 1) + '.</span>' + esc(t.title || '(bez názvu)') + '</b>' +
+          '<span><i class="sq" style="--h:' + hue(t.subject) + '"></i>' + esc(t.subject || '?') + ' · ' + fmtDate(t.date) + (t.hidden ? ' · skryté' : '') + (t.soon ? ' · pripravuje sa' : '') + '</span></div>' +
+        '<div class="moves">' +
+          '<button class="btn ico hide-sm" type="button" data-mv="top" title="Na začiatok" ' + (i === 0 ? 'disabled' : '') + '>⤒</button>' +
+          '<button class="btn ico" type="button" data-mv="-1" title="Vyššie" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+          '<button class="btn ico" type="button" data-mv="1" title="Nižšie" ' + (i === data.topics.length - 1 ? 'disabled' : '') + '>↓</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="edit">' +
+        field('Názov', 'title', t.title, 'wide') +
+        field('Predmet', 'subject', t.subject, '', 'subjects') +
+        '<label class="f"><span>Termín písomky</span><input type="date" data-k="date" value="' + esc(t.date || '') + '"></label>' +
+        field('Druh (napr. Ťahák · autor)', 'kind', t.kind) +
+        field('Súbor (cesta)', 'url', t.url) +
+        '<label class="f wide"><span>Popis</span><textarea data-k="desc">' + esc(t.desc || '') + '</textarea></label>' +
+        '<label class="f wide"><span>Kľúčové slová na hľadanie (oddeľ čiarkou)</span><textarea data-k="tags" style="min-height:54px">' + esc((t.tags || []).join(', ')) + '</textarea></label>' +
+        '<div class="wide checks">' +
+          '<label><input type="checkbox" data-k="hidden"' + (t.hidden ? ' checked' : '') + '> Skryť z hlavnej stránky</label>' +
+          '<label><input type="checkbox" data-k="soon"' + (t.soon ? ' checked' : '') + '> Pripravuje sa (nedá sa otvoriť)</label>' +
+        '</div>' +
+        '<div class="wide row" style="justify-content:space-between">' +
+          '<button class="btn" type="button" data-nodate' + (t.date ? '' : ' disabled') + '>Zrušiť termín</button>' +
+          '<button class="btn danger" type="button" data-del>Odstrániť zo zoznamu</button>' +
+        '</div>' +
+      '</div>';
+    box.appendChild(el);
+  });
+  const subs = [...new Set(data.topics.map(t => t.subject).filter(Boolean))];
+  let dl = $('subjects'); if (!dl) { dl = document.createElement('datalist'); dl.id = 'subjects'; document.body.appendChild(dl); }
+  dl.innerHTML = subs.map(s => '<option value="' + esc(s) + '">').join('');
+  status();
+}
+function field(label, k, v, cls, list) {
+  return '<label class="f ' + (cls || '') + '"><span>' + label + '</span><input type="text" data-k="' + k + '" value="' + esc(v || '') + '"' + (list ? ' list="' + list + '"' : '') + ' autocomplete="off"></label>';
+}
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- úpravy ---------- */
+$('items').addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  const t = data.topics[+e.target.closest('.it').dataset.i];
+  let v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  if (k === 'tags') v = v.split(',').map(x => x.trim()).filter(Boolean);
+  if (v === '' || v === false || (Array.isArray(v) && !v.length)) delete t[k]; else t[k] = v;
+  if (k === 'hidden' || k === 'soon' || k === 'date') { render(); return; }
+  /* nadpis v hlavičke bez prekreslenia (aby nevypadol kurzor) */
+  if (k === 'title' || k === 'subject') {
+    const it = e.target.closest('.it'), i = +it.dataset.i;
+    it.querySelector('.t b').innerHTML = '<span class="pos">' + (i + 1) + '.</span>' + esc(t.title || '(bez názvu)');
+  }
+  status();
+});
+$('items').addEventListener('click', e => {
+  const it = e.target.closest('.it'); if (!it) return;
+  const i = +it.dataset.i, t = data.topics[i];
+  if (e.target.closest('[data-toggle]')) { open.has(t) ? open.delete(t) : open.add(t); it.classList.toggle('open'); return; }
+  const mv = e.target.closest('[data-mv]');
+  if (mv) { move(i, mv.dataset.mv === 'top' ? 0 : i + +mv.dataset.mv); return; }
+  if (e.target.closest('[data-nodate]')) { delete t.date; render(); return; }
+  if (e.target.closest('[data-del]') && confirm('Odstrániť „' + (t.title || '') + '“ zo zoznamu? (Samotný súbor stránky zostane v repe.)')) { data.topics.splice(i, 1); render(); }
+});
+function move(from, to) {
+  if (to < 0 || to >= data.topics.length || from === to) return;
+  const [t] = data.topics.splice(from, 1); data.topics.splice(to, 0, t);
+  if (data.sort !== 'manual') data.sort = 'manual';
+  render();
+}
+$('sort').onclick = e => { const b = e.target.closest('button'); if (!b) return; data.sort = b.dataset.v; render(); };
+$('add').onclick = () => {
+  const t = { title: 'Nový materiál', subject: (data.topics[data.topics.length - 1] || {}).subject || '', url: '' };
+  data.topics.unshift(t); open.add(t); render();
+  const inp = document.querySelector('.it.open input[data-k="title"]'); if (inp) { inp.focus(); inp.select(); }
+};
+
+/* ťahanie za ⠿ (myš aj prst) */
+(function drag() {
+  let src = null, over = null;
+  $('items').addEventListener('pointerdown', e => {
+    const g = e.target.closest('.grip'); if (!g) return;
+    e.preventDefault(); src = g.closest('.it'); src.classList.add('dragging'); g.setPointerCapture(e.pointerId);
+  });
+  $('items').addEventListener('pointermove', e => {
+    if (!src) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY), it = el && el.closest('.it');
+    if (over && over !== it) over.classList.remove('over');
+    over = it && it !== src ? it : null; if (over) over.classList.add('over');
+    if (e.clientY < 60) window.scrollBy(0, -12); else if (e.clientY > innerHeight - 90) window.scrollBy(0, 12);
+  });
+  const end = () => {
+    if (!src) return;
+    const from = +src.dataset.i, to = over ? +over.dataset.i : from;
+    src.classList.remove('dragging'); if (over) over.classList.remove('over');
+    src = over = null; move(from, to);
+  };
+  $('items').addEventListener('pointerup', end); $('items').addEventListener('pointercancel', end);
+})();
+
+/* ---------- uloženie ---------- */
+function clean() {
+  const order = ['title', 'subject', 'date', 'kind', 'desc', 'url', 'tags', 'soon', 'hidden'];
+  return { sort: data.sort, topics: data.topics.map(t => { const o = {}; order.forEach(k => { if (t[k] !== undefined) o[k] = t[k]; }); Object.keys(t).forEach(k => { if (!(k in o)) o[k] = t[k]; }); return o; }) };
+}
+$('save').onclick = async () => {
+  const bad = data.topics.find(t => !t.title || !t.subject || !t.url);
+  if (bad) { open.add(bad); render(); $('msg').className = 'status bad'; $('msg').textContent = 'Doplň názov, predmet a súbor.'; return; }
+  $('save').disabled = true; $('msg').className = 'status'; $('msg').textContent = 'Ukladám…';
+  try {
+    const body = JSON.stringify(clean(), null, 2) + '\n';
+    const r = await gh(API, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Admin: úprava zoznamu materiálov', content: b64enc(body), sha, branch: BRANCH }) });
+    if (r.status === 409 || r.status === 422) throw new Error('Súbor sa medzitým zmenil. Klikni „Načítať znova“ a urob úpravu ešte raz.');
+    if (r.status === 403 || r.status === 404) throw new Error('Token nemá právo zapisovať (Contents: Read and write).');
+    if (!r.ok) throw new Error('GitHub odpovedal ' + r.status + '.');
+    const j = await r.json(); sha = j.content.sha; saved = JSON.stringify(data);
+    status(); $('msg').className = 'status ok'; $('msg').textContent = 'Uložené. Na stránke to bude o minútu.';
+  } catch (e) { $('save').disabled = false; $('msg').className = 'status bad'; $('msg').textContent = e.message; }
+};
+$('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(clean(), null, 2) + '\n'], { type: 'application/json' })); a.download = 'topics.json'; a.click(); };
+addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+login();
+})();
+</script>
+</body>
+</html>

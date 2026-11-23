@@ -1,0 +1,109 @@
+{
+  "sort": "date",
+  "topics": [
+    {
+      "title": "Maturitné testy 2024 a 2025",
+      "subject": "Slovenčina",
+      "date": "2026-10-25",
+      "kind": "Opakovanie",
+      "desc": "Otázky z oboch testov externej časti, ktoré sa dajú vyriešiť bez čítania celej ukážky. Odpovedáš, kontroluješ podľa oficiálneho kľúča a priebeh sa ti uloží.",
+      "url": "slovencina/maturita-24-25.html",
+      "tags": [
+        "test",
+        "externá časť",
+        "maturita",
+        "jazyk",
+        "literatúra",
+        "2024",
+        "2025",
+        "cvičenie",
+        "opakovanie",
+        "SJL"
+      ]
+    },
+    {
+      "title": "Kto chytá v žite",
+      "subject": "Slovenčina",
+      "date": "2026-11-09",
+      "kind": "Ťahák · J. D. Salinger",
+      "desc": "Ťahák na písomku: celý dej kapitolu po kapitole, postavy, symboly, otázky „prečo?“ a testy v troch úrovniach.",
+      "url": "slovencina/salinger-kto-chyta-v-zite.html",
+      "tags": [
+        "Salinger",
+        "J. D. Salinger",
+        "The Catcher in the Rye",
+        "Holden Caulfield",
+        "ťahák",
+        "písomka",
+        "próza",
+        "americká literatúra",
+        "dielo",
+        "test",
+        "ultra ťažký test",
+        "dopisovačky",
+        "plagát",
+        "mapa vzťahov",
+        "citáty",
+        "pasce"
+      ]
+    },
+    {
+      "title": "Meno ruže",
+      "subject": "Slovenčina",
+      "date": "2026-11-09",
+      "kind": "Ťahák · Umberto Eco",
+      "desc": "Ťahák na písomku: dej deň po dni, všetky postavy, kto ako zomrel a prečo, symboly, rozdiely oproti filmu, videá a testy v piatich úrovniach.",
+      "url": "slovencina/eco-meno-ruze.html",
+      "tags": [
+        "Umberto Eco",
+        "Eco",
+        "Il nome della rosa",
+        "Jméno růže",
+        "Viliam z Baskervillu",
+        "Adso z Melku",
+        "Jorge",
+        "opátstvo",
+        "Finis Africae",
+        "Aristoteles",
+        "ťahák",
+        "písomka",
+        "próza",
+        "postmodernizmus",
+        "talianska literatúra",
+        "detektívka",
+        "dielo",
+        "test",
+        "ultra ťažký test",
+        "dopisovačky",
+        "video"
+      ]
+    },
+    {
+      "title": "Kombinatorika a faktoriál",
+      "subject": "Matematika",
+      "date": "2026-11-24",
+      "kind": "Ťahák + testy",
+      "desc": "Variácie, permutácie a kombinácie po krokoch, rozhodovač, ktorý vzorec použiť, úpravy a rovnice s faktoriálom, príklady z tabule, testy, skúšobná písomka a kalkulačka.",
+      "url": "matematika/kombinatorika.html",
+      "tags": [
+        "matika",
+        "kombinatorika",
+        "faktoriál",
+        "variácie",
+        "permutácie",
+        "kombinácie",
+        "kombinačné číslo",
+        "s opakovaním",
+        "bez opakovania",
+        "n nad k",
+        "pravidlo súčinu",
+        "rovnice",
+        "test",
+        "skúšobná písomka",
+        "kalkulačka",
+        "ťahák",
+        "písomka"
+      ]
+    }
+  ]
+}

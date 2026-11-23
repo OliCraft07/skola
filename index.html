@@ -124,6 +124,8 @@ mark { background: var(--mark); color: var(--ink); padding: 0 2px; border-radius
 .empty b { color: var(--ink); font-weight: 600; }
 .empty button { margin-left: 8px; border: 0; background: none; padding: 8px 0; color: var(--accent); font-weight: 600; text-decoration: underline; cursor: pointer; }
 .foot { margin: 36px 0 0; color: var(--muted); font-size: .82rem; }
+.foot a { color: var(--muted); }
+.foot a:hover { color: var(--accent); }
 
 @media (max-width: 520px) {
   .page { padding-top: 30px; }
@@ -160,64 +162,38 @@ mark { background: var(--mark); color: var(--ink); padding: 0 2px; border-radius
   <div class="list" id="list"></div>
   <p class="empty" id="empty" hidden></p>
 
-  <p class="foot">Priebeh a odpovede sa ukladajú iba v tomto prehliadači.</p>
+  <p class="foot">Priebeh a odpovede sa ukladajú iba v tomto prehliadači. · <a href="admin.html">Upraviť zoznam</a></p>
 </div>
 
 <script>
 /* ---------- MATERIÁLY ----------
-   Nový materiál = jeden objekt v poli TOPICS. Súbor dáš do priečinka predmetu (napr. slovencina/) a sem pridáš:
-     subject – názov predmetu; z neho sa sám vytvorí filter (zobrazí sa, keď sú predmety aspoň dva) a farba štvorčeka
+   Zoznam je v súbore topics.json a najjednoduchšie sa upravuje cez admin.html (odkaz dole na stránke).
+   Každý materiál:
      title   – nadpis (bez pomlčky; autora a druh daj do kind)
-     desc    – 1 až 2 vety, o čom to je
-     tags    – kľúčové slová pre vyhľadávanie (autor, dielo, obdobie…)
-     url     – cesta k súboru
-     date    – termín písomky 'RRRR-MM-DD'; zoznam je zoradený podľa neho (najbližšie hore, minulé pod nimi)
+     subject – názov predmetu; z neho sa sám vytvorí filter a farba štvorčeka
+     date    – termín písomky 'RRRR-MM-DD'
      kind    – druh a prípadne autor (Test, Ťahák · J. D. Salinger…)
-     soon    – true, kým stránka nie je hotová; zobrazí sa, ale nedá sa otvoriť */
-const TOPICS = [
-  {
-    subject: 'Slovenčina',
-    title: 'Maturitné testy 2024 a 2025',
-    desc: 'Otázky z oboch testov externej časti, ktoré sa dajú vyriešiť bez čítania celej ukážky. Odpovedáš, kontroluješ podľa oficiálneho kľúča a priebeh sa ti uloží.',
-    tags: ['test', 'externá časť', 'maturita', 'jazyk', 'literatúra', '2024', '2025', 'cvičenie', 'opakovanie', 'SJL'],
-    url: 'slovencina/maturita-24-25.html',
-    date: '2026-10-25', /* približne, uprav podľa skutočného termínu */
-    kind: 'Opakovanie'
-  },
-  {
-    subject: 'Slovenčina',
-    title: 'Kto chytá v žite',
-    desc: 'Ťahák na písomku: celý dej kapitolu po kapitole, postavy, symboly, otázky „prečo?“ a testy v troch úrovniach.',
-    tags: ['Salinger', 'J. D. Salinger', 'The Catcher in the Rye', 'Holden Caulfield', 'ťahák', 'písomka', 'próza', 'americká literatúra', 'dielo', 'test', 'ultra ťažký test', 'dopisovačky', 'plagát', 'mapa vzťahov', 'citáty', 'pasce'],
-    url: 'slovencina/salinger-kto-chyta-v-zite.html',
-    date: '2026-11-09',
-    kind: 'Ťahák · J. D. Salinger'
-  },
-  {
-    subject: 'Slovenčina',
-    title: 'Meno ruže',
-    desc: 'Ťahák na písomku: dej deň po dni, všetky postavy, kto ako zomrel a prečo, symboly, rozdiely oproti filmu, videá a testy v piatich úrovniach.',
-    tags: ['Umberto Eco', 'Eco', 'Il nome della rosa', 'Jméno růže', 'Viliam z Baskervillu', 'Adso z Melku', 'Jorge', 'opátstvo', 'Finis Africae', 'Aristoteles', 'ťahák', 'písomka', 'próza', 'postmodernizmus', 'talianska literatúra', 'detektívka', 'dielo', 'test', 'ultra ťažký test', 'dopisovačky', 'video'],
-    url: 'slovencina/eco-meno-ruze.html',
-    date: '2026-11-09',
-    kind: 'Ťahák · Umberto Eco'
-  },
-  {
-    subject: 'Matematika',
-    title: 'Kombinatorika a faktoriál',
-    desc: 'Variácie, permutácie a kombinácie po krokoch, rozhodovač, ktorý vzorec použiť, úpravy a rovnice s faktoriálom, príklady z tabule, testy, skúšobná písomka a kalkulačka.',
-    tags: ['matika', 'kombinatorika', 'faktoriál', 'variácie', 'permutácie', 'kombinácie', 'kombinačné číslo', 's opakovaním', 'bez opakovania', 'n nad k', 'pravidlo súčinu', 'rovnice', 'test', 'skúšobná písomka', 'kalkulačka', 'ťahák', 'písomka'],
-    url: 'matematika/kombinatorika.html',
-    /* date: 'RRRR-MM-DD',  doplň termín písomky */
-    kind: 'Ťahák + testy'
-  }
-];
-
+     desc    – 1 až 2 vety, o čom to je
+     url     – cesta k súboru
+     tags    – kľúčové slová pre vyhľadávanie
+     soon    – true, kým stránka nie je hotová; zobrazí sa, ale nedá sa otvoriť
+     hidden  – true = v zozname sa nezobrazí
+   sort: 'date' = podľa termínu (najbližšie hore, minulé pod nimi), 'manual' = presne v poradí zo súboru */
 /* farby predmetov: pevný odtieň pre známe, ostatné sa vyberú podľa názvu (stále rovnaké) */
 const HUES = { 'Slovenčina': 12, 'Matematika': 222 };
 const PALETTE = [205, 150, 275, 40, 335, 175, 95, 250];
 
-(function () {
+fetch('topics.json', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(start)
+  .catch(() => {
+    const e = document.getElementById('empty');
+    e.hidden = false; e.textContent = 'Zoznam materiálov sa nepodarilo načítať. Skús obnoviť stránku.';
+  });
+
+function start(DATA) {
+  const TOPICS = (DATA.topics || []).filter(t => !t.hidden);
+  const MANUAL = DATA.sort === 'manual';
   /* normalizácia znak po znaku (bez diakritiky, malé písmená), aby sa dĺžka nemenila a zvýraznenie sedelo */
   const norm = s => Array.from(s).map(c => (c.normalize('NFD')[0] || c).toLowerCase()).join('');
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -254,11 +230,12 @@ const PALETTE = [205, 150, 275, 40, 335, 175, 95, 250];
 
   $('today').textContent = WD[today.getDay()] + ' ' + dateLabel(today);
 
-  /* jeden zoznam podľa času: najbližšie písomky hore, minulé pod nimi (od najnovšej), bez termínu na konci */
+  /* podľa času: najbližšie písomky hore, minulé pod nimi (od najnovšej), bez termínu na konci; alebo ručné poradie */
   const prep = TOPICS.map(t => Object.assign({}, t, {
     n: t.date ? diff(t.date) : null,
-    hay: norm([t.subject, t.title, t.desc, t.kind || '', (t.tags || []).join(' ')].join(' '))
+    hay: norm([t.subject, t.title, t.desc || '', t.kind || '', (t.tags || []).join(' ')].join(' '))
   })).sort((a, b) => {
+    if (MANUAL) return 0;
     const g = t => t.n === null ? 2 : t.n >= 0 ? 0 : 1;
     if (g(a) !== g(b)) return g(a) - g(b);
     return g(a) === 0 ? a.n - b.n : b.n - a.n;
@@ -301,7 +278,7 @@ const PALETTE = [205, 150, 275, 40, 335, 175, 95, 250];
       '<div class="main"><h2><span>' + mark(t.title, words) + '</span></h2>' +
       '<div class="kind"><span class="sj"><i class="sq"></i>' + esc(t.subject) + '</span>' +
       (t.kind ? '<span>' + mark(t.kind, words) + '</span>' : '') + (t.soon ? '<span>pripravuje sa</span>' : '') + '</div>' +
-      '<p class="desc">' + mark(t.desc, words) + '</p>' +
+      '<p class="desc">' + mark(t.desc || '', words) + '</p>' +
       (hits.length ? '<p class="hit">' + hits.map(k => '#' + mark(k, words)).join('  ') + '</p>' : '') + '</div>' +
       '<span class="arrow" aria-hidden="true">' + (t.soon ? '' : '→') + '</span>';
     return el;
@@ -371,7 +348,7 @@ const PALETTE = [205, 150, 275, 40, 335, 175, 95, 250];
   } catch (e) {}
   buildSubjects();
   render();
-})();
+}
 </script>
 </body>
 </html>
