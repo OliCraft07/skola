@@ -5,282 +5,450 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kombinatorika a faktoriál · Príprava na písomky</title>
 <meta name="description" content="Matematika: variácie, permutácie, kombinácie a faktoriál. Vysvetlenie, príklady z hodín, precvičovanie a skúšobné písomky.">
+<meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<script>
+/* téma ešte pred vykreslením, aby stránka neblikla */
+(function () { var t = null; try { t = localStorage.getItem('komb:theme'); } catch (e) {}
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t; })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-/* Vzhľad: štvorčekový zošit z matiky + fixky z tabule (modrá, červená, zelená, zvýrazňovač).
-   Prepínač "Tabuľa" dá tmavú zelenú tabuľu s kriedou. */
+/* Každý typ úlohy má vlastnú farbu a ikonku, ktorá ukazuje, čo robí (políčka s poradím, vrecko bez poradia…).
+   Svetlý režim = teplý papier, tmavý = atrament. Vzorce sú v sadzbovom pätkovom písme, aby sa čítali ako v učebnici. */
 :root{
-  --paper:#fbfaf5; --grid:rgba(64,110,190,.10); --margin:rgba(216,52,43,.35);
-  --ink:#1c2230; --soft:#566074; --line:#d9dce3; --card:#ffffff; --card2:#f4f5f8;
-  --blue:#1f5fd1; --red:#d8342b; --green:#16854a; --violet:#7a3db8; --orange:#d9700b;
-  --hl-y:rgba(255,226,0,.55); --hl-p:rgba(255,110,190,.32); --hl-g:rgba(100,225,120,.38); --hl-b:rgba(90,180,255,.30);
-  --shadow:0 1px 0 rgba(20,30,60,.06), 0 6px 18px -10px rgba(20,30,60,.25);
-  --hand:'Caveat', 'Segoe Print', cursive;
-  --body:'Atkinson Hyperlegible', system-ui, sans-serif;
+  --bg:#f5f4ef; --surface:#ffffff; --surface2:#f1efe8; --surface3:#e9e7df; --ink:#16181d; --soft:#5f6571; --faint:#8b909a; --line:#e2dfd6;
+  --vb:#6a45f5; --vs:#1f6ae0; --pb:#e0590f; --ps:#d12f6c; --kb:#0c9455; --fa:#b07a00; --base:#16181d;
+  --ok:#0c9455; --okbg:#dcf3e6; --bad:#d23a32; --badbg:#fde3e1; --hl:#fff1a8;
+  --shadow:0 1px 2px rgba(20,20,30,.05), 0 8px 24px -14px rgba(20,20,30,.22);
+  --display:'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --body:'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --math:'STIX Two Text', 'Cambria Math', Georgia, serif;
   --mono:'JetBrains Mono', ui-monospace, monospace;
-  --r:14px;
+  --r:16px; --side:272px;
+  color-scheme:light;
 }
-html[data-mode="tabula"]{
-  --paper:#1f3129; --grid:rgba(255,255,255,.035); --margin:rgba(255,140,140,.25);
-  --ink:#eef1ea; --soft:#b5c2b9; --line:#3c5247; --card:#263a31; --card2:#2d443a;
-  --blue:#8cc4ff; --red:#ff8f86; --green:#94e2a6; --violet:#d2b0ff; --orange:#ffc173;
-  --hl-y:rgba(255,226,0,.22); --hl-p:rgba(255,110,190,.22); --hl-g:rgba(100,225,120,.20); --hl-b:rgba(90,180,255,.2);
-  --shadow:0 8px 22px -12px rgba(0,0,0,.6);
+html[data-theme="dark"]{
+  --bg:#0e1014; --surface:#161920; --surface2:#1d212a; --surface3:#262b36; --ink:#eceef2; --soft:#a2a9b5; --faint:#717887; --line:#272c36;
+  --vb:#a48dff; --vs:#74a6ff; --pb:#ff9a5a; --ps:#ff86b1; --kb:#4fdb8f; --fa:#f6c544; --base:#eceef2;
+  --ok:#4fdb8f; --okbg:rgba(79,219,143,.14); --bad:#ff7d74; --badbg:rgba(255,125,116,.14); --hl:rgba(246,197,68,.25);
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{
-  margin:0; color:var(--ink); font:17px/1.6 var(--body);
-  background-color:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size:24px 24px;
-  transition:background-color .3s,color .3s;
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 var(--body);transition:background-color .25s,color .25s}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--c,var(--vb));outline-offset:2px;border-radius:6px}
+
+/* ---------- kostra ---------- */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:40;overflow-y:auto;overscroll-behavior:contain}
+.side-in{padding:22px 16px 18px;display:flex;flex-direction:column;gap:18px;min-height:100%}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 18px/1 var(--math);font-style:italic;flex:none}
+.brand b{display:block;font:800 17px/1.1 var(--display);letter-spacing:-.01em}
+.brand span{font-size:12.5px;color:var(--soft)}
+.countdown{border-radius:14px;padding:12px 14px;background:var(--surface2);display:grid;gap:8px}
+.countdown .when{font:800 20px/1.1 var(--display);letter-spacing:-.01em}
+.countdown .when.hot{color:var(--pb)}
+.countdown small{color:var(--soft);font-size:12.5px}
+.prog{height:6px;border-radius:9px;background:var(--surface3);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--kb);border-radius:9px;width:0;transition:width .4s}
+.navg{display:grid;gap:2px}
+.navg .gh{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:6px 10px 4px}
+.navg a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:7px 10px;border-radius:10px;font-size:15px;color:var(--soft);font-weight:500}
+.navg a:hover{background:var(--surface2);color:var(--ink)}
+.navg a[aria-current]{background:color-mix(in srgb,var(--c,var(--ink)) 13%,transparent);color:var(--ink);font-weight:600}
+.navg .dot{width:10px;height:10px;border-radius:3px;background:var(--c,var(--faint));flex:none}
+.navg .chk{margin-left:auto;font-size:13px;color:var(--ok);opacity:0}
+.navg a.done .chk{opacity:1}
+.navg .ico{width:18px;display:grid;place-items:center;flex:none;color:var(--faint)}
+.navg .ico svg{width:17px;height:17px}
+.side-foot{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line)}
+.side-foot a{font-size:13.5px;color:var(--soft);text-decoration:none}
+.side-foot a:hover{color:var(--ink)}
+.theme{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-size:13.5px;font-weight:600}
+.theme svg{width:16px;height:16px}
+
+main{margin-left:var(--side);padding:34px 48px 90px}
+.inner{max-width:800px;margin:0 auto}
+.topbar,.tabbar,.scrim{display:none}
+
+@media (max-width:1023px){
+  .side{transform:translateX(-102%);transition:transform .25s ease;width:min(86vw,320px)}
+  .side.open{transform:none;box-shadow:0 0 50px rgba(0,0,0,.35)}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:35;opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  main{margin-left:0;padding:14px 18px calc(100px + env(safe-area-inset-bottom,0px))}
+  .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar .brand b{font-size:16px}
+  .topbar .r{display:flex;gap:8px}
+  .iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;padding:0}
+  .iconbtn svg{width:19px;height:19px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabbar a,.tabbar button{display:grid;justify-items:center;gap:2px;text-decoration:none;font-size:11.5px;font-weight:600;color:var(--faint);padding:6px 0;border:0;background:none;cursor:pointer;border-radius:12px}
+  .tabbar svg{width:22px;height:22px}
+  .tabbar [aria-current]{color:var(--ink)}
+  .tabbar [aria-current] svg{color:var(--vb)}
 }
-a{color:var(--blue)}
-.wrap{max-width:980px;margin:0 auto;padding:0 18px}
-@media (min-width:900px){ .wrap{padding:0 28px 0 64px; position:relative}
-  .wrap::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:var(--margin)} }
 
-/* hlavička */
-header.top{padding:26px 0 10px}
-.crumbs{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
-.crumbs a{text-decoration:none;color:var(--soft)}
-.crumbs a:hover{color:var(--ink)}
-.mode{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
-.hero{padding:22px 0 8px}
-.date-chip{font-family:var(--hand);font-size:24px;line-height:1;display:inline-block;padding:2px 10px 4px;background:var(--hl-y);border-radius:6px 10px 7px 12px;transform:rotate(-1.5deg)}
-h1{font-family:var(--hand);font-weight:700;font-size:clamp(46px,9vw,76px);line-height:.95;margin:14px 0 6px;color:var(--violet);letter-spacing:.5px}
-h1 small{display:block;font-size:.5em;color:var(--blue);margin-top:4px}
-.lead{max-width:640px;color:var(--soft);margin:10px 0 0}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-.stats li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
-.stats b{font-family:var(--mono)}
-
-/* navigácia */
-nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:18px}
-nav.tabs .wrap::before{display:none}
-.tabrow{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-.tabrow::-webkit-scrollbar{display:none}
-.tabrow a{flex:none;text-decoration:none;color:var(--ink);padding:7px 13px;border-radius:999px;font-size:15px;border:1.5px solid transparent;white-space:nowrap}
-.tabrow a:hover{border-color:var(--line)}
-.tabrow a[aria-current="page"]{background:var(--ink);color:var(--paper)}
-
-main{padding:10px 0 70px}
-section.view{display:none;animation:in .25s ease}
-section.view.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-h2{font-family:var(--hand);font-size:44px;line-height:1;margin:34px 0 10px;font-weight:700}
-h2 .hl{background:linear-gradient(transparent 55%,var(--hl-p) 55%);padding:0 6px}
-h3{font-size:21px;margin:30px 0 8px}
-h3 .num{font-family:var(--hand);font-size:30px;color:var(--red);margin-right:6px}
-p{margin:8px 0}
+/* ---------- zobrazenia ---------- */
+section.view{display:none}
+section.view.on{display:block;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.view.on,.chap.on,.fb.on{animation:none}}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--c,var(--soft));margin:0 0 6px}
+h1,h2{font-family:var(--display);letter-spacing:-.025em;line-height:1.05}
+h1{font-size:clamp(38px,6.5vw,60px);font-weight:800;margin:0 0 12px}
+.vhead{margin:8px 0 22px}
+.vhead h1{font-size:clamp(32px,5vw,46px)}
+.vhead p{color:var(--soft);max-width:620px;margin:0}
+h2{font-size:clamp(26px,4vw,34px);font-weight:800;margin:40px 0 12px}
+h3{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.01em;margin:34px 0 10px}
+h3 .num{color:var(--c,var(--vb));margin-right:6px}
+p{margin:9px 0}
 .soft{color:var(--soft)}
-.hand{font-family:var(--hand);font-size:1.3em;line-height:1.1}
-mark{background:var(--hl-y);color:inherit;padding:0 3px;border-radius:3px}
-mark.p{background:var(--hl-p)} mark.g{background:var(--hl-g)} mark.b{background:var(--hl-b)}
-.c-b{color:var(--blue)} .c-r{color:var(--red)} .c-g{color:var(--green)} .c-v{color:var(--violet)} .c-o{color:var(--orange)}
-.mono,.m{font-family:var(--mono);font-size:.92em}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:4px}
+.c-b{color:var(--vs)} .c-r{color:var(--bad)} .c-g{color:var(--kb)} .c-v{color:var(--vb)} .c-o{color:var(--pb)}
+.m{font-family:var(--mono);font-size:.9em}
+.yes{color:var(--ok)} .no{color:var(--bad)}
 
 /* matematika */
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25;font-size:.96em}
-.fr>span{padding:0 .25em;white-space:nowrap}
-.fr>span:first-child{border-bottom:1.6px solid currentColor;padding-bottom:1px}
-.fr>span:last-child{padding-top:1px}
-.x{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
-sub,sup{font-size:.7em;line-height:0}
-.eq{font-family:var(--body);font-size:19px;overflow-x:auto;padding:6px 0;line-height:2.1}
-.eq .m{font-size:1em}
-.big{font-size:22px}
-.ans{display:inline-block;font-weight:700;background:var(--hl-g);padding:0 6px;border-radius:5px}
-.bad{background:var(--hl-p)}
+.eq{font-family:var(--math);font-size:20px;line-height:2.15;overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:6px 0;-webkit-overflow-scrolling:touch}
+.eq .m{font-size:.85em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.2;font-size:.94em}
+.fr>span{padding:0 .28em;white-space:nowrap}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding-bottom:2px}
+.fr>span:last-child{padding-top:2px}
+.x{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px;opacity:.75}
+sub,sup{font-size:.68em;line-height:0}
+.big{font-size:1.25em}
+.ans{display:inline-block;font-weight:700;background:var(--okbg);color:var(--ok);padding:0 8px;border-radius:7px;font-family:var(--body);font-size:.92em;line-height:1.7}
+.eq .ans{font-family:var(--math);font-size:1em}
+.res{font:800 22px/1.2 var(--display);color:var(--ok);margin:6px 0}
 
-/* bloky */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
-.formula{border:2.5px solid var(--green);border-radius:6px 14px 8px 16px;padding:12px 16px;margin:12px 0;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
-.formula .lbl{font-family:var(--hand);font-size:24px;color:var(--green);width:100%;line-height:1}
-.formula .eq{font-size:22px;padding:0}
-.note{border-left:4px solid var(--red);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
-.note b:first-child{color:var(--red)}
-.tip{border-left:4px solid var(--blue);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
-.tip b:first-child{color:var(--blue)}
-.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-.qa div{background:var(--card2);border-radius:10px;padding:8px 10px;font-size:14px}
-.qa b{display:block;font-size:18px}
-.yes{color:var(--green)} .no{color:var(--red)}
-@media (max-width:560px){.qa{grid-template-columns:1fr}}
+/* ---------- domov ---------- */
+.hero{position:relative;border-radius:26px;padding:34px 30px 28px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.3px,transparent 1.3px);background-size:18px 18px;-webkit-mask-image:linear-gradient(115deg,transparent 45%,#000 100%);mask-image:linear-gradient(115deg,transparent 45%,#000 100%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--surface2)}
+.hero .chip.hot{background:color-mix(in srgb,var(--pb) 16%,transparent);color:var(--pb)}
+.hero h1{margin-top:14px}
+.hero h1 span{display:block;color:var(--soft);font-size:.48em;font-weight:600;letter-spacing:-.01em;margin-top:6px}
+.hero p{max-width:540px;color:var(--soft)}
+.hero .btns{margin-top:18px}
+@media (max-width:560px){.hero{padding:24px 20px 22px;border-radius:22px}}
+.formula-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.formula-strip a{display:flex;align-items:center;gap:8px;text-decoration:none;padding:6px 12px 6px 9px;border-radius:12px;background:var(--surface2);font-family:var(--math);font-size:17px}
+.formula-strip a:hover{background:var(--surface3)}
+.formula-strip a>span{display:inline}
+.formula-strip i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+.tile{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
+.tile:hover{transform:translateY(-2px);border-color:var(--c,var(--ink))}
+.tile b{font:800 18px/1.15 var(--display)}
+.tile span{color:var(--soft);font-size:14px}
+.tile .ti{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,var(--ink)) 14%,transparent);color:var(--c,var(--ink));margin-bottom:6px}
+.tile .ti svg{width:20px;height:20px}
+.chapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:14px}
+.chapcard{position:relative;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px 10px 10px;box-shadow:var(--shadow);transition:border-color .12s,transform .12s}
+.chapcard:hover{border-color:var(--c);transform:translateY(-2px)}
+.chapcard .g{width:64px;height:48px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,transparent);display:grid;place-items:center;color:var(--c)}
+.chapcard .g svg{width:54px;height:36px}
+.chapcard b{display:block;font-weight:700;line-height:1.25}
+.chapcard small{display:block;font-family:var(--math);color:var(--soft);font-size:15px}
+.chapcard .done{position:absolute;top:7px;right:10px;font-size:12px;font-weight:800;color:var(--ok);opacity:0}
+.chapcard.isdone .done{opacity:1}
 
-.type-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:46px;border-top:2px dashed var(--line);padding-top:24px}
-.type-head h2{margin:0}
-.type-head .sym{font-family:var(--mono);font-size:18px;color:var(--soft)}
+/* ---------- kapitoly ---------- */
+.chap{display:none}
+.chap.on{display:block;animation:in .28s ease}
+.chap-h{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:22px;border-radius:24px;background:color-mix(in srgb,var(--c) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 24%,var(--line));margin:4px 0 20px}
+.chap-h .g{width:116px;height:78px;border-radius:18px;background:var(--surface);display:grid;place-items:center;color:var(--c);box-shadow:var(--shadow)}
+.chap-h .g svg{width:96px;height:62px}
+.chap-h h2{margin:0;font-size:clamp(28px,4.6vw,40px)}
+.chap-h .sym{font-family:var(--math);font-size:21px;color:var(--c);margin:6px 0 0}
+@media (max-width:560px){.chap-h{grid-template-columns:1fr;gap:14px;padding:18px}.chap-h .g{width:100px;height:66px}.chap-h .g svg{width:84px;height:54px}}
+.chap-foot{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.chap-foot .nx{display:grid;text-decoration:none;padding:10px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.chap-foot .nx:hover{border-color:var(--soft)}
+.chap-foot .nx.next{text-align:right;grid-column:3}
+.chap-foot .nx.prev{grid-column:1}
+.chap-foot .nx small{color:var(--soft);font-size:12.5px}
+.chap-foot .nx b{font-weight:700;line-height:1.25}
+.chap-foot .learn{grid-column:2;grid-row:1}
+@media (max-width:620px){.chap-foot{grid-template-columns:1fr 1fr}.chap-foot .learn{grid-column:1/-1;grid-row:1;justify-self:center}.chap-foot .nx.prev{grid-column:1;grid-row:2}.chap-foot .nx.next{grid-column:2;grid-row:2}}
+.learn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ok);color:var(--ok);background:none;font-weight:700;cursor:pointer;white-space:nowrap}
+.learn[aria-pressed="true"]{background:var(--ok);color:var(--bg)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.toc a{text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--surface2);color:var(--soft)}
+.toc a:hover{color:var(--ink);background:var(--surface3)}
 
-/* príklady s postupom */
-details.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
-details.ex>summary{cursor:pointer;list-style:none;padding:13px 16px 13px 46px;position:relative}
+/* ---------- bloky ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.formula{position:relative;border-radius:18px;padding:16px 20px;margin:16px 0;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;border-top:4px solid var(--fc,var(--c,var(--ink)))}
+.formula .lbl{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--fc,var(--c,var(--soft)));width:100%}
+.formula .eq{font-size:24px;margin:2px 0}
+.formula>div:not(.lbl):not(.eq){font-size:15.5px}
+.note,.tip{position:relative;border-radius:14px;padding:12px 16px 12px 48px;margin:12px 0;background:var(--surface);border:1px solid var(--line)}
+.note::before,.tip::before{position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+.note::before{content:"!";background:var(--bad)}
+.tip::before{content:"i";background:var(--vs);font-family:var(--math);font-style:italic;font-size:15px}
+html[data-theme="dark"] .note::before,html[data-theme="dark"] .tip::before{color:#0e1014}
+.note b:first-child{color:var(--bad)}
+.tip b:first-child{color:var(--vs)}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.qa div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px;color:var(--soft);line-height:1.3}
+.qa b{display:flex;align-items:center;gap:6px;font:800 19px/1.2 var(--display);margin-top:4px}
+.qa b.yes::before{content:"✓"} .qa b.no::before{content:"✕";font-size:.8em}
+@media (max-width:520px){.qa{gap:6px}.qa div{padding:8px 9px;font-size:12px}.qa b{font-size:16px}}
+
+/* príklady */
+details.ex{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;box-shadow:var(--shadow);overflow:hidden;transition:border-color .15s}
+details.ex[open]{border-color:color-mix(in srgb,var(--c,var(--ink)) 45%,var(--line))}
+details.ex>summary{cursor:pointer;list-style:none;padding:14px 54px 14px 18px;position:relative;line-height:1.45}
 details.ex>summary::-webkit-details-marker{display:none}
-details.ex>summary::before{content:"+";position:absolute;left:14px;top:11px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--soft);display:grid;place-items:center;font-size:16px;line-height:1;color:var(--soft);transition:transform .2s}
-details.ex[open]>summary::before{content:"−";color:var(--red);border-color:var(--red)}
-details.ex>summary .src{display:block;font-size:13px;color:var(--soft);margin-top:2px}
-details.ex .body{padding:2px 18px 14px 46px;border-top:1px dashed var(--line)}
-@media (max-width:560px){ details.ex .body{padding-left:16px} }
-.res{font-family:var(--hand);font-size:26px;color:var(--green);margin-top:4px}
-.slots{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;margin:10px 0 6px}
-.slot{display:flex;flex-direction:column;align-items:center;min-width:34px}
-.slot i{display:block;width:4px;height:30px;border-radius:2px;background:var(--blue);margin-bottom:4px}
-.slot.r i{background:var(--red)} .slot.g i{background:var(--green)} .slot.o i{background:var(--orange)}
-.slot span{font-family:var(--mono);font-size:15px}
-.slot em{font-style:normal;font-size:11px;color:var(--soft)}
-.slots .op{font-family:var(--mono);color:var(--soft);padding-bottom:2px}
+details.ex>summary::after{content:"";position:absolute;right:16px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:9px;background:var(--surface2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/15px no-repeat;transition:transform .2s}
+details.ex[open]>summary::after{transform:rotate(180deg)}
+details.ex>summary:hover{background:var(--surface2)}
+details.ex>summary .src{display:block;font-size:12.5px;color:var(--faint);margin-top:3px;font-weight:500}
+details.ex>summary .src::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--c,var(--faint));margin-right:7px;vertical-align:1px}
+details.ex .body{padding:6px 18px 16px;border-top:1px dashed var(--line)}
+details.ex .body ul{padding-left:20px}
+.slots{display:flex;gap:4px;align-items:flex-start;flex-wrap:wrap;margin:12px 0 8px}
+.slot{display:grid;justify-items:center;gap:3px;min-width:40px}
+.slot i{display:none}
+.slot span{display:grid;place-items:center;min-width:40px;height:40px;padding:0 6px;border-radius:10px;background:color-mix(in srgb,var(--sc,var(--c,var(--vs))) 13%,transparent);color:var(--sc,var(--c,var(--vs)));font:700 16px/1 var(--mono);border-bottom:3px solid var(--sc,var(--c,var(--vs)))}
+.slot.r{--sc:var(--bad)} .slot.o{--sc:var(--pb)} .slot.g{--sc:var(--kb)}
+.slot em{font-style:normal;font-size:11px;color:var(--soft);white-space:nowrap}
+.slots .op{font-family:var(--mono);color:var(--faint);padding:0 1px;line-height:40px}
 
 /* mapa typov */
 .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
-.map .col{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
-.map .col>b{font-family:var(--hand);font-size:28px;display:block;line-height:1}
-.map .leaf{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border-radius:10px;padding:8px 10px;margin-top:8px}
-.map .leaf:hover{outline:2px solid var(--blue)}
-.map .leaf .m{display:block;font-size:15px;margin-top:2px}
-@media (max-width:640px){.map{grid-template-columns:1fr}}
+.map .col{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.map .col>b{font:800 22px/1.1 var(--display);display:block;margin-bottom:2px}
+.map .col>span{font-size:14px}
+.map .leaf{display:block;text-decoration:none;background:var(--surface2);border-radius:12px;padding:9px 12px;margin-top:8px;border-left:4px solid var(--c)}
+.map .leaf:hover{background:var(--surface3)}
+.map .leaf .m{display:block;font-family:var(--math);font-size:17px;margin-top:2px}
+@media (max-width:680px){.map{grid-template-columns:1fr}}
 
 /* tabuľky */
-.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.tbl th{background:var(--card2);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl th{background:var(--surface2);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);font-weight:700}
 .tbl tr:last-child td{border-bottom:0}
-.scroll{overflow-x:auto}
-.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px;margin:12px 0}
-.facts div{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-family:var(--mono);font-size:14px}
-.facts b{color:var(--violet)}
-
-/* číselná os z tabule */
+.tblwrap{overflow-x:auto}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px;margin:14px 0}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.facts b{color:var(--fa)}
 .axis{position:relative;height:96px;margin:18px 0 8px;max-width:560px}
-.axis .ln{position:absolute;left:0;right:0;top:40px;height:2px;background:var(--ink)}
-.axis .tk{position:absolute;top:32px;transform:translateX(-50%);text-align:center;font-family:var(--mono);font-size:14px}
-.axis .tk::before{content:"";display:block;width:2px;height:18px;background:var(--ink);margin:0 auto 6px}
-.axis .arrow{position:absolute;top:0;font-family:var(--hand);font-size:24px;color:var(--red);white-space:nowrap}
+.axis .ln{position:absolute;left:0;right:0;top:44px;height:2px;background:var(--soft)}
+.axis .tk{position:absolute;top:36px;transform:translateX(-50%);text-align:center;font-family:var(--math);font-style:italic;font-size:16px}
+.axis .tk::before{content:"";display:block;width:2px;height:18px;background:var(--soft);margin:0 auto 6px}
+.axis .arrow{position:absolute;top:0;font-weight:700;color:var(--bad);white-space:nowrap;font-size:15px}
+
+/* tlačidlá */
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 16px;cursor:pointer;text-decoration:none;transition:transform .08s,border-color .15s,background .15s}
+.btn:hover{border-color:var(--soft)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.pri:hover{opacity:.9}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
 
 /* rozhodovač */
-.wizard{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
-.wizard .step{font-family:var(--hand);font-size:22px;color:var(--soft)}
-.wizard .qtext{font-size:22px;font-weight:700;margin:4px 0 12px}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.btn{font:inherit;font-size:16px;border:1.8px solid var(--ink);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 16px;cursor:pointer;transition:transform .08s}
-.btn:active{transform:scale(.97)}
-.btn.pri{background:var(--ink);color:var(--paper)}
-.btn.ghost{border-color:var(--line)}
-.btn.sm{padding:6px 12px;font-size:14px}
-.trail{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.trail span{font-size:13px;background:var(--card2);border-radius:999px;padding:3px 10px}
-.verdict{margin-top:6px}
-.verdict .name{font-family:var(--hand);font-size:38px;line-height:1;color:var(--violet)}
+.wizard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0;box-shadow:var(--shadow);min-height:220px}
+.wizard .step{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.wizard .qtext{font:800 clamp(22px,3.6vw,28px)/1.15 var(--display);letter-spacing:-.015em;margin:6px 0 8px}
+.wizard .btns .btn{min-width:96px;padding:12px 22px;font-size:16px}
+.wsteps{display:flex;gap:6px;margin-bottom:14px}
+.wsteps i{height:5px;flex:1;border-radius:9px;background:var(--surface3)}
+.wsteps i.on{background:var(--ink)}
+.trail{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.trail span{font-size:12.5px;background:var(--surface2);border-radius:999px;padding:4px 10px;color:var(--soft)}
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:8px 0 12px}
+.verdict .g{width:104px;height:70px;border-radius:16px;background:color-mix(in srgb,var(--c) 12%,transparent);display:grid;place-items:center;color:var(--c)}
+.verdict .g svg{width:86px;height:56px}
+.verdict .name{font:800 clamp(24px,4vw,32px)/1.05 var(--display);color:var(--c)}
+.verdict .eq{margin:2px 0}
+@media (max-width:520px){.verdict{grid-template-columns:1fr}}
+.sortbtns .btn.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.sortbtns .btn.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.sortbtns .btn.dim{opacity:.4}
 
 /* kvíz */
-.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
-.lvl{text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s, transform .1s}
-.lvl:hover{border-color:var(--ink)}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0}
+.lvl{display:grid;gap:4px;align-content:start;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .1s}
+.lvl:hover{border-color:var(--c,var(--ink));transform:translateY(-2px)}
 .lvl:active{transform:scale(.98)}
-.lvl b{display:block;font-family:var(--hand);font-size:28px;line-height:1}
-.lvl span{font-size:14px;color:var(--soft)}
-.lvl .best{display:block;margin-top:6px;font-size:13px;color:var(--green)}
-.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
-.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
-.bar{height:6px;background:var(--card2);border-radius:9px;margin:8px 0 16px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
-.qq .eq{vertical-align:middle;padding:0}
-.qq{font-size:19px;font-weight:700;margin:0 0 14px;line-height:1.5}
+.lvl i{width:12px;height:12px;border-radius:4px;background:var(--c,var(--ink))}
+.lvl b{font:800 19px/1.15 var(--display);margin-top:6px}
+.lvl span{font-size:13.5px;color:var(--soft)}
+.lvl .best{font-size:12.5px;font-weight:700;color:var(--ok);margin-top:4px}
+.subh{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:26px 0 0}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:80px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--soft)}
+.qtop b{color:var(--ink)}
+.bar{height:6px;background:var(--surface2);border-radius:9px;margin:10px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--kb));width:0;transition:width .35s}
+.qq{font-size:19px;font-weight:600;margin:0 0 16px;line-height:1.55}
+.qq .eq{display:inline-block;vertical-align:middle;font-size:22px;margin:0;padding:0}
 .opts{display:grid;gap:8px}
-.opt{text-align:left;font:inherit;color:var(--ink);background:var(--card2);border:1.8px solid transparent;border-radius:12px;padding:10px 14px;cursor:pointer}
-.opt:hover{border-color:var(--line)}
-.opt.ok{border-color:var(--green);background:var(--hl-g)}
-.opt.no{border-color:var(--red);background:var(--hl-p)}
+.opt{text-align:left;color:var(--ink);background:var(--surface2);border:1.5px solid transparent;border-radius:14px;padding:12px 16px;cursor:pointer;font-size:16px;font-weight:500;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--soft)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
 .opt:disabled{cursor:default}
 .inrow{display:flex;gap:8px;flex-wrap:wrap}
-.inrow input{flex:1;min-width:160px;font:inherit;font-family:var(--mono);font-size:18px;padding:9px 12px;border-radius:12px;border:1.8px solid var(--line);background:var(--card2);color:var(--ink)}
-.inrow input:focus{outline:none;border-color:var(--blue)}
-.inrow input.ok{border-color:var(--green)} .inrow input.no{border-color:var(--red)}
-.fb{margin-top:12px;border-radius:12px;padding:10px 14px;background:var(--card2);display:none}
-.fb.on{display:block}
-.fb .v{font-family:var(--hand);font-size:26px;line-height:1}
-.fb .v.ok{color:var(--green)} .fb .v.no{color:var(--red)}
-.qnav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
-.score{text-align:center;padding:10px 0}
-.score .pct{font-family:var(--hand);font-size:80px;line-height:1;color:var(--violet)}
-.score .grade{display:inline-block;font-family:var(--hand);font-size:34px;border:3px solid var(--red);color:var(--red);border-radius:50%;width:64px;height:64px;line-height:58px;transform:rotate(-8deg);margin:6px 0}
+.inrow input{flex:1;min-width:150px;font-family:var(--mono);font-size:19px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+.inrow input::placeholder{font-family:var(--body);font-size:16px;color:var(--faint)}
+.inrow input:focus{outline:none;border-color:var(--c,var(--vb))}
+.inrow input.ok{border-color:var(--ok);background:var(--okbg)} .inrow input.no{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:14px;border-radius:14px;padding:12px 16px;background:var(--surface2);display:none}
+.fb.on{display:block;animation:in .2s ease}
+.fb .v{font:800 20px/1.2 var(--display)}
+.fb .v.ok{color:var(--ok)} .fb .v.no{color:var(--bad)}
+.qnav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.score{text-align:center;padding:6px 0}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center;background:conic-gradient(var(--ring,var(--ok)) calc(var(--p)*1%),var(--surface2) 0)}
+.ring>div{width:118px;height:118px;border-radius:50%;background:var(--surface);display:grid;place-items:center;align-content:center}
+.ring b{font:800 34px/1 var(--display)}
+.ring span{font-size:12.5px;color:var(--soft)}
+.grade{display:inline-flex;align-items:center;gap:10px;font-weight:700;margin:4px 0 14px}
+.grade em{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--bg);font:800 22px/1 var(--display)}
 .review{margin-top:16px;text-align:left}
-.review .it{border-top:1px dashed var(--line);padding:10px 0}
-.review .it b.ok{color:var(--green)} .review .it b.no{color:var(--red)}
+.review .it{border-top:1px solid var(--line);padding:12px 0}
+.review .it b.ok{color:var(--ok)} .review .it b.no{color:var(--bad)}
 
-/* skúšobná písomka */
-.paper-test ol{padding-left:22px}
-.paper-test li{margin:0 0 18px}
-.paper-test .pts{font-size:13px;color:var(--soft)}
-.timer{font-family:var(--mono);font-size:15px;background:var(--card2);border-radius:999px;padding:4px 12px}
+/* písomka */
+.paper-test ol{padding-left:24px;margin:16px 0}
+.paper-test li{margin:0 0 22px;padding-left:4px}
+.paper-test li::marker{font:800 17px var(--display);color:var(--soft)}
+.paper-test .pts{font-size:12.5px;font-weight:700;color:var(--faint);white-space:nowrap}
+.timer{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:15px;background:var(--surface2);border-radius:999px;padding:7px 14px}
 
 /* kalkulačka */
-.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-.calc label{font-size:14px;color:var(--soft);display:block}
-.calc input{width:100%;font:inherit;font-family:var(--mono);font-size:20px;padding:8px 12px;border-radius:12px;border:1.8px solid var(--line);background:var(--card);color:var(--ink)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.calc label{font-size:13px;font-weight:600;color:var(--soft);display:block;margin-bottom:4px}
+.calc input{width:100%;font-family:var(--mono);font-size:22px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.calc input:focus{outline:none;border-color:var(--vb)}
 .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.out div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
-.out .k{font-size:13px;color:var(--soft)}
-.out .v{font-family:var(--mono);font-size:19px;word-break:break-all}
-.out .f{font-size:13px;color:var(--soft);font-family:var(--mono)}
+.out>div{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--ink));border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.out .k{font-size:13px;font-weight:600;color:var(--soft)}
+.out .v{font-family:var(--mono);font-size:20px;font-weight:700;word-break:break-all}
+.out .f{font-size:12.5px;color:var(--faint);font-family:var(--mono)}
 
 /* ťahák */
-.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.cheat .card{margin:0}
-.cheat h4{font-family:var(--hand);font-size:28px;margin:0;line-height:1}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cheat .card{margin:0;border-top:4px solid var(--c,var(--ink))}
+.cheat h4{font:800 19px/1.15 var(--display);margin:0 0 2px;color:var(--c,var(--ink))}
+.cheat .eq{font-size:21px;margin:2px 0}
+.cheat p{font-size:14.5px}
+
+.steps{line-height:2.1;margin-bottom:0}
+.steps .fr{font-family:var(--math)}
+footer.foot{color:var(--faint);font-size:13.5px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line)}
+footer.foot a{color:var(--soft)}
+
 @media print{
-  nav.tabs, header.top .crumbs, .noprint{display:none!important}
-  body{background:#fff}
-  section.view{display:none!important}
-  section.view.on{display:block!important}
-  .wrap::before{display:none}
+  .side,.topbar,.tabbar,.scrim,.noprint,.chap-foot{display:none!important}
+  main{margin:0;padding:0}
+  html,html[data-theme="dark"]{--bg:#fff;--surface:#fff;--surface2:#f3f3f3;--ink:#000;--soft:#444;--line:#ccc;--shadow:none}
 }
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:14px}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="crumbs">
-      <a href="../index.html">← Príprava na písomky</a>
-      <button class="mode noprint" id="mode" type="button">Tabuľa</button>
-    </div>
-    <div class="hero">
-      <span class="date-chip">Matematika · IV. IST</span>
-      <h1>Kombinatorika<small>a faktoriál</small></h1>
-      <p class="lead">Variácie, permutácie, kombinácie a počítanie s faktoriálom. Všetko z hodín, z tabule aj z pracovných listov, vysvetlené po krokoch. Na konci sú testy, skúšobná písomka a kalkulačka na kontrolu.</p>
-      <ul class="stats">
-        <li><b>5</b> typov úloh</li>
-        <li><b>60+</b> riešených príkladov</li>
-        <li><b>6</b> testov + nekonečný generátor</li>
-      </ul>
-    </div>
+<div class="scrim" id="scrim"></div>
+
+<header class="topbar noprint">
+  <a class="brand" href="#domov"><span class="logo">n!</span><span><b>Kombinatorika</b><span>matematika · IV. IST</span></span></a>
+  <div class="r">
+    <button class="iconbtn" type="button" data-theme-toggle aria-label="Prepnúť svetlý / tmavý režim"><svg class="i-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
   </div>
 </header>
 
-<nav class="tabs noprint" aria-label="Časti">
-  <div class="wrap">
-    <div class="tabrow">
-      <a href="#teoria">Teória</a>
-      <a href="#rozoznaj">Ako to rozoznať</a>
-      <a href="#faktorial">Faktoriál</a>
-      <a href="#precvic">Precvičovanie</a>
-      <a href="#test">Testy</a>
-      <a href="#pisomka">Skúšobná písomka</a>
-      <a href="#kalk">Kalkulačka</a>
-      <a href="#tahak">Ťahák</a>
+<aside class="side noprint" id="side" aria-label="Navigácia">
+  <div class="side-in">
+    <a class="brand" href="#domov"><span class="logo">n!</span><span><b>Kombinatorika</b><span>a faktoriál · IV. IST</span></span></a>
+    <div class="countdown">
+      <div><small>Písomka</small><div class="when" id="cd-when">–</div></div>
+      <div class="prog"><i id="prog"></i></div>
+      <small id="prog-t"></small>
+    </div>
+    <nav class="navg" id="nav">
+      <a href="#domov" data-v="domov"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Prehľad</a>
+      <div class="gh">Uč sa</div>
+      <div id="nav-ch" style="display:grid;gap:2px"></div>
+      <div class="gh">Trénuj</div>
+      <a href="#rozoznaj" data-v="rozoznaj"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><path d="M12 15v6M9 21h6"/></svg></span>Ako to rozoznať</a>
+      <a href="#precvic" data-v="precvic"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Precvičovanie</a>
+      <a href="#test" data-v="test"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>Testy</a>
+      <a href="#pisomka" data-v="pisomka"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span>Skúšobná písomka</a>
+      <div class="gh">Nástroje</div>
+      <a href="#kalk" data-v="kalk"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01M9 18h6"/></svg></span>Kalkulačka</a>
+      <a href="#tahak" data-v="tahak"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>Ťahák</a>
+    </nav>
+    <div class="side-foot">
+      <a href="../index.html">← Všetky písomky</a>
+      <button class="theme" type="button" data-theme-toggle><svg class="i-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg><span class="t-theme">Tmavý</span></button>
     </div>
   </div>
+</aside>
+
+<nav class="tabbar noprint" aria-label="Rýchla navigácia">
+  <a href="#domov" data-v="domov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Prehľad</a>
+  <a href="#t-zaklady" data-v="teoria" id="tab-learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Uč sa</a>
+  <a href="#rozoznaj" data-v="rozoznaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><path d="M12 15v6M9 21h6"/></svg>Rozoznaj</a>
+  <a href="#test" data-v="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Testy</a>
+  <button type="button" id="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Viac</button>
 </nav>
 
-<main class="wrap">
+<main><div class="inner">
 
+<!-- ===================== PREHĽAD ===================== -->
+<section class="view" id="v-domov">
+  <div class="hero">
+    <span class="chip" id="hero-chip">Matematika · IV. IST</span>
+    <h1>Kombinatorika<span>a faktoriál</span></h1>
+    <p>Všetko z hodín, z tabule aj z pracovných listov: kedy použiť ktorý vzorec, ako počítať s faktoriálom, príklady s postupom, testy a skúšobná písomka.</p>
+    <div class="btns">
+      <a class="btn pri" id="hero-go" href="#t-zaklady">Začni sa učiť</a>
+      <a class="btn" href="#test/mix">Rýchly test</a>
+      <a class="btn ghost" href="#pisomka">Skúšobná písomka</a>
+    </div>
+    <div class="formula-strip">
+      <a href="#t-vbez" style="--c:var(--vb)"><i></i><span>V<sub>k</sub>(n) = <span class="fr"><span>n!</span><span>(n−k)!</span></span></span></a>
+      <a href="#t-vs" style="--c:var(--vs)"><i></i><span>V′<sub>k</sub>(n) = n<sup>k</sup></span></a>
+      <a href="#t-pbez" style="--c:var(--pb)"><i></i><span>P(n) = n!</span></a>
+      <a href="#t-ps" style="--c:var(--ps)"><i></i><span>P′(n) = <span class="fr"><span>n!</span><span>k₁!·k₂!…</span></span></span></a>
+      <a href="#t-kbez" style="--c:var(--kb)"><i></i><span>C<sub>k</sub>(n) = <span class="fr"><span>n!</span><span>(n−k)!·k!</span></span></span></a>
+    </div>
+  </div>
+
+  <p class="subh">Kapitoly</p>
+  <div class="chapgrid" id="chapgrid"></div>
+
+  <p class="subh">Trénuj</p>
+  <div class="tiles">
+    <a class="tile" href="#rozoznaj" style="--c:var(--vb)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><path d="M12 15v6M9 21h6"/></svg></span><b>Ako to rozoznať</b><span>3 otázky a vieš, ktorý vzorec. Plus tréning na typy.</span></a>
+    <a class="tile" href="#precvic" style="--c:var(--pb)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><b>Precvičovanie</b><span>Úlohy z listov, výsledok a postup si odkryješ.</span></a>
+    <a class="tile" href="#test" style="--c:var(--kb)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><b>Testy</b><span>Úrovne, test na každý typ a nekonečný generátor.</span></a>
+    <a class="tile" href="#pisomka" style="--c:var(--ps)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><b>Skúšobná písomka</b><span>8 úloh so stopkami, na konci body a známka.</span></a>
+    <a class="tile" href="#kalk" style="--c:var(--vs)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01M9 18h6"/></svg></span><b>Kalkulačka</b><span>Kontrola výsledkov domácej úlohy.</span></a>
+    <a class="tile" href="#tahak" style="--c:var(--fa)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><b>Ťahák</b><span>Všetko na jednu obrazovku, dá sa vytlačiť.</span></a>
+  </div>
+</section>
 <!-- ===================== TEÓRIA ===================== -->
 <section class="view" id="v-teoria">
-  <h2><span class="hl">Čo je kombinatorika</span></h2>
+<article class="chap" id="t-zaklady">
   <p>Kombinatorika počíta, <b>koľkými spôsobmi</b> sa dá niečo vybrať alebo usporiadať. Vždy si najprv napíš dve čísla:</p>
   <div class="formula">
     <div class="lbl">dve písmenká, bez ktorých nezačínaj</div>
@@ -306,18 +474,18 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   <p>Všetky vzorce, ktoré na písomku potrebuješ. Klikni na políčko a skočíš na vysvetlenie.</p>
   <div class="map">
     <div class="col"><b class="c-v">Variácie</b><span class="soft">záleží na poradí, vyberám len niektoré (k&nbsp;z&nbsp;n)</span>
-      <a class="leaf" href="#t-vbez">bez opakovania<span class="m">V<sub>k</sub>(n)</span></a>
-      <a class="leaf" href="#t-vs">s opakovaním<span class="m">V′<sub>k</sub>(n) = n<sup>k</sup></span></a>
+      <a class="leaf" href="#t-vbez" style="--c:var(--vb)">bez opakovania<span class="m">V<sub>k</sub>(n)</span></a>
+      <a class="leaf" href="#t-vs" style="--c:var(--vs)">s opakovaním<span class="m">V′<sub>k</sub>(n) = n<sup>k</sup></span></a>
     </div>
     <div class="col"><b class="c-o">Permutácie</b><span class="soft">záleží na poradí, používam <b>všetky</b> prvky</span>
-      <a class="leaf" href="#t-pbez">bez opakovania<span class="m">P(n) = n!</span></a>
-      <a class="leaf" href="#t-ps">s opakovaním<span class="m">P′<sub>k₁,k₂…</sub>(n)</span></a>
+      <a class="leaf" href="#t-pbez" style="--c:var(--pb)">bez opakovania<span class="m">P(n) = n!</span></a>
+      <a class="leaf" href="#t-ps" style="--c:var(--ps)">s opakovaním<span class="m">P′<sub>k₁,k₂…</sub>(n)</span></a>
     </div>
     <div class="col"><b class="c-g">Kombinácie</b><span class="soft">nezáleží na poradí, len skupina</span>
-      <a class="leaf" href="#t-kbez">bez opakovania<span class="m">C<sub>k</sub>(n) = (n nad k)</span></a>
+      <a class="leaf" href="#t-kbez" style="--c:var(--kb)">bez opakovania<span class="m">C<sub>k</sub>(n) = (n nad k)</span></a>
     </div>
   </div>
-  <table class="tbl">
+  <div class="tblwrap"><table class="tbl">
     <thead><tr><th>Typ</th><th>Všetky prvky?</th><th>Záleží na poradí?</th><th>Opakujú sa?</th></tr></thead>
     <tbody>
       <tr><td><b>Variácie bez opak.</b></td><td class="no">nie</td><td class="yes">áno</td><td class="no">nie</td></tr>
@@ -326,10 +494,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
       <tr><td><b>Permutácie s opak.</b></td><td class="yes">áno</td><td class="yes">áno</td><td class="yes">áno (prvok je viackrát)</td></tr>
       <tr><td><b>Kombinácie bez opak.</b></td><td class="no">nie</td><td class="no">nie</td><td class="no">nie</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <!-- VARIÁCIE BEZ -->
-  <div class="type-head" id="t-vbez"><h2 class="c-v">Variácie bez opakovania</h2><span class="sym">V<sub>k</sub>(n)</span></div>
+  </article>
+<article class="chap" id="t-vbez">
   <p><b>Variácia k-tej triedy z n prvkov</b> je každá <mark>usporiadaná</mark> k-prvková skupina z n prvkov, v ktorej je každý prvok <mark class="p">najviac raz</mark>. „Variácie z n prvkov k-tej triedy.“</p>
   <div class="qa"><div>Všetky prvky naraz?<b class="no">Nie</b></div><div>Záleží na poradí?<b class="yes">Áno</b></div><div>Môžu sa opakovať?<b class="no">Nie</b></div></div>
   <div class="formula"><div class="lbl">vzorček</div>
@@ -382,7 +551,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   </div></details>
 
   <!-- VARIÁCIE S -->
-  <div class="type-head" id="t-vs"><h2 class="c-v">Variácie s opakovaním</h2><span class="sym">V′<sub>k</sub>(n)</span></div>
+  </article>
+<article class="chap" id="t-vs">
   <p>Rovnako ako variácie, len prvky sa <mark>môžu opakovať</mark>. Na každé miesto mám zakaždým všetkých n možností. Preto tu k môže byť aj väčšie ako n.</p>
   <div class="qa"><div>Všetky prvky naraz?<b class="no">Nie</b></div><div>Záleží na poradí?<b class="yes">Áno</b></div><div>Môžu sa opakovať?<b class="yes">Áno</b></div></div>
   <div class="formula"><div class="lbl">vzorček</div><div class="eq">V′<sub>k</sub>(n) = n<sup>k</sup></div><div class="soft">n = z koľkých vyberám, k = koľko miest</div></div>
@@ -438,7 +608,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   </div></details>
 
   <!-- PERMUTÁCIE BEZ -->
-  <div class="type-head" id="t-pbez"><h2 class="c-o">Permutácie bez opakovania</h2><span class="sym">P(n)</span></div>
+  </article>
+<article class="chap" id="t-pbez">
   <p>Permutácia je usporiadanie <mark>všetkých</mark> n prvkov. „Permutovať“ znamená obmieňať, teda prehadzovať poradie. Je to vlastne variácia, kde k = n.</p>
   <div class="qa"><div>Všetky prvky naraz?<b class="yes">Áno</b></div><div>Záleží na poradí?<b class="yes">Áno</b></div><div>Môžu sa opakovať?<b class="no">Nie</b></div></div>
   <div class="formula"><div class="lbl">vzorček</div><div class="eq">P(n) = n! = n · (n − 1) · … · 2 · 1</div></div>
@@ -462,7 +633,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   <details class="ex"><summary><b>V urne je 6 lístkov, ťahám všetky postupne. Koľko poradí?</b><span class="src">pracovný list</span></summary><div class="body"><p class="eq">P(6) = 6! = <span class="ans">720</span></p><p>A 7 detí do radu: P(7) = 7! = 5 040.</p></div></details>
 
   <!-- PERMUTÁCIE S -->
-  <div class="type-head" id="t-ps"><h2 class="c-o">Permutácie s opakovaním</h2><span class="sym">P′<sub>k₁,k₂,…</sub>(n)</span></div>
+  </article>
+<article class="chap" id="t-ps">
   <p>Používam všetky prvky, ale niektoré sú <mark>rovnaké</mark> (napr. písmeno A je v slove 3×). Prehodenie dvoch rovnakých písmen nedá nové slovo, preto delím počtom ich prehodení.</p>
   <div class="formula"><div class="lbl">vzorček</div>
     <div class="eq">P′<sub>k₁,k₂,…</sub>(n) = <span class="fr"><span>n!</span><span>k₁! · k₂! · k₃! · …</span></span></div>
@@ -495,7 +667,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   </div></details>
 
   <!-- KOMBINÁCIE -->
-  <div class="type-head" id="t-kbez"><h2 class="c-g">Kombinácie bez opakovania</h2><span class="sym">C<sub>k</sub>(n)</span></div>
+  </article>
+<article class="chap" id="t-kbez">
   <p><b>Kombinácia k-tej triedy z n prvkov</b> je každá k-prvková <mark>podmnožina</mark>. Dvojice, trojice, …, n-tice, pri ktorých <mark class="p">nezáleží na poradí</mark> prvkov. Trojica {Adam, Boris, Cyril} je tá istá ako {Cyril, Adam, Boris}.</p>
   <div class="qa"><div>Všetky prvky naraz?<b class="no">Nie</b></div><div>Záleží na poradí?<b class="no">Nie</b></div><div>Môžu sa opakovať?<b class="no">Nie</b></div></div>
   <div class="formula"><div class="lbl">vzorček</div>
@@ -516,12 +689,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   </div></details>
   <details class="ex"><summary><b>12 chlapcov a 10 dievčat: zmiešané skupiny</b><span class="src">z tabule (4)</span></summary><div class="body">
     <p>Chlapcov vyberám z 12, dievčatá z 10. Oboje naraz → <b>vynásobím</b>.</p>
-    <table class="tbl"><tbody>
+    <div class="tblwrap"><table class="tbl"><tbody>
       <tr><td>a) trojica 2 CH + 1 D</td><td>C<sub>2</sub>(12) · C<sub>1</sub>(10) = 66 · 10</td><td><span class="ans">660</span></td></tr>
       <tr><td>b) trojica 2 D + 1 CH</td><td>C<sub>1</sub>(12) · C<sub>2</sub>(10) = 12 · 45</td><td><span class="ans">540</span></td></tr>
       <tr><td>c) štvorica 2 CH + 2 D</td><td>C<sub>2</sub>(12) · C<sub>2</sub>(10) = 66 · 45</td><td><span class="ans">2 970</span></td></tr>
       <tr><td>d) pätica 3 CH + 2 D</td><td>C<sub>3</sub>(12) · C<sub>2</sub>(10) = 220 · 45</td><td><span class="ans">9 900</span></td></tr>
-    </tbody></table>
+    </tbody></table></div>
   </div></details>
   <details class="ex"><summary><b>Trieda 3.A: 18 dievčat, 10 chlapcov. Skupina 3 D + 1 CH.</b><span class="src">pracovný list, úloha 5</span></summary><div class="body">
     <p class="eq">C<sub>3</sub>(18) · C<sub>1</sub>(10) = <span class="fr"><span>18 · 17 · 16</span><span>6</span></span> · 10 = 816 · 10 = <span class="ans">8 160</span></p>
@@ -544,41 +717,21 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
     <p class="eq">C<sub>3</sub>(64) − 8 · C<sub>3</sub>(8) = 41 664 − 448 = <span class="ans">41 216</span></p>
   </div></details>
 
-  <h2 style="margin-top:46px"><span class="hl">Triky, čo sa opakujú v písomkách</span></h2>
+  </article>
+<article class="chap" id="t-pasce">
+  <p>Tieto situácie sa v písomkách objavujú stále dookola. Keď ich spoznáš, polovica práce je hotová.</p>
   <div class="note"><b>Nula na začiatku.</b> Ak sú v zadaní číslice s nulou, číslo nesmie začínať 0. Buď začni čiarkou bez nuly (9 namiesto 10), alebo spočítaj všetko a odpočítaj tie s nulou vpredu.</div>
   <div class="note"><b>Deliteľnosť.</b> Deliteľné 2 → posledná číslica párna. Deliteľné 5 → posledná je 0 alebo 5. Vždy začni vypĺňať <b>posledné miesto</b>, kde je podmienka.</div>
   <div class="note"><b>„Musia byť vedľa seba“.</b> Zlep ich do jedného balíka, usporiadaj balík s ostatnými a vynásob počtom poradí vnútri balíka.</div>
   <div class="note"><b>„Aspoň jeden“.</b> Najľahšie je spočítať <i>všetky</i> možnosti a odpočítať tie, kde nie je <i>žiadny</i>. (Doplnok.)</div>
   <div class="note"><b>„Najviac dva“</b> = 0 alebo 1 alebo 2 → spočítaj každý prípad zvlášť a sčítaj.</div>
   <div class="note"><b>Delenie na dve rovnaké skupiny.</b> 12 hráčov do dvoch šestíc: C<sub>6</sub>(12) = 924, ale vydeliť 2, lebo družstvo A + B je to isté rozdelenie ako B + A → 462.</div>
-</section>
-
-<!-- ===================== ROZOZNAJ ===================== -->
-<section class="view" id="v-rozoznaj">
-  <h2><span class="hl">Ako zistím, ktorý vzorec?</span></h2>
-  <p>Najväčší problém na písomke nie je vypočítať, ale <b>vybrať správny typ</b>. Polož si tri otázky v tomto poradí. Skús si to na ľubovoľnom príklade:</p>
-
-  <div class="wizard" id="wiz" aria-live="polite"></div>
-
-  <h3>Kľúčové slová v zadaní</h3>
-  <table class="tbl"><thead><tr><th>V zadaní je…</th><th>Väčšinou to je</th></tr></thead><tbody>
-    <tr><td>„usporiadať“, „do radu“, „všetci“, „prehádzať“, „dráhy pre všetkých“</td><td><b class="c-o">Permutácie</b> P(n)</td></tr>
-    <tr><td>slovo z písmen, kde sa písmeno opakuje (ABBA, MATEMATIKA), číslice ako 3,3,5,5,5</td><td><b class="c-o">Permutácie s opak.</b></td></tr>
-    <tr><td>„predseda, podpredseda“, „1., 2., 3. miesto“, „rozvrh“, „čísla, číslice sa neopakujú“</td><td><b class="c-v">Variácie bez opak.</b></td></tr>
-    <tr><td>„kód“, „PIN“, „heslo“, „ŠPZ“, „môžu sa opakovať“, „s opakovaním“</td><td><b class="c-v">Variácie s opak.</b> n<sup>k</sup></td></tr>
-    <tr><td>„vybrať skupinu / dvojicu / trojicu / štvoricu“, „družstvo“, „športka“, „úsečky“, „trojuholníky“</td><td><b class="c-g">Kombinácie</b> C<sub>k</sub>(n)</td></tr>
-  </tbody></table>
-
-  <div class="tip"><b>Test „prehodím dvoch“:</b> Vyber si dve veci zo svojho výberu a vymeň ich. Vznikla iná možnosť? (Iné číslo 12 → 21, iný predseda.) → <b>záleží na poradí</b>. Zostalo to isté? (Tá istá trojica do súťaže.) → <b>nezáleží</b>, sú to kombinácie.</div>
-
-  <h3>Rýchly tréning: aký je to typ?</h3>
-  <p class="soft">Klikni na odpoveď. Ide len o typ, nič nepočítaj.</p>
-  <div id="sorter"></div>
-</section>
+</article>
 
 <!-- ===================== FAKTORIÁL ===================== -->
-<section class="view" id="v-faktorial">
-  <h2><span class="hl">Faktoriál</span></h2>
+<article class="chap" id="t-faktorial">
+  <nav class="toc"><a href="#f-zaklad">Definícia</a><a href="#f-kratenie">Krátenie</a><a href="#f-sucty">Súčty</a><a href="#f-vyrazy">Výrazy s n</a><a href="#f-rovnice">Rovnice</a></nav>
+  <div id="f-zaklad"></div>
   <div class="formula"><div class="lbl">definícia</div>
     <div class="eq">n! = 1 · 2 · 3 · … · (n − 1) · n</div>
     <div class="eq"><b class="c-r">0! = 1</b> &nbsp;·&nbsp; 1! = 1</div>
@@ -589,7 +742,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
 
   <h3>Hlavný trik: rozpisovanie smerom dole</h3>
   <p>Väčší faktoriál vieš rozpísať tak, aby sa v ňom objavil menší:</p>
-  <div class="formula" style="border-color:var(--blue)"><div class="lbl" style="color:var(--blue)">rozpis</div>
+  <div class="formula" style="--fc:var(--vs)"><div class="lbl">rozpis</div>
     <div class="eq">n! = n · (n − 1)! = n · (n − 1) · (n − 2)!</div>
     <div class="eq">(n + 2)! = (n + 2) · (n + 1) · n!</div>
     <div class="eq">10! = 10 · 9 · 8 · 7!</div>
@@ -602,7 +755,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   <p>Na číselnej osi z tabule: z (n + 2)! sa vieš dostať k n! (rozpíšeš ho), ale z n! k (n + 2)! nie. Rozpisuješ teda vždy <b>ten väčší</b>, kým sa nezhoduje s menším.</p>
   <div class="note"><b>Pozor:</b> (n + 1)! ≠ n! + 1 a (2n)! ≠ 2 · n!. A <span class="fr"><span>n!</span><span>k!</span></span> nie je (n : k)!. Faktoriál sa nedá „rozdeliť“ ani „roznásobiť“, len rozpísať.</div>
 
-  <h3>1. Krátenie čísel</h3>
+  <h3 id="f-kratenie"><span class="num">1</span>Krátenie čísel</h3>
   <details class="ex" open><summary><b><span class="fr"><span>10!</span><span>7!</span></span>, <span class="fr"><span>12!</span><span>10!</span></span>, <span class="fr"><span>16!</span><span>14!</span></span></b><span class="src">poznámky</span></summary><div class="body">
     <p class="eq"><span class="fr"><span>10!</span><span>7!</span></span> = <span class="fr"><span>10 · 9 · 8 · <span class="x">7!</span></span><span><span class="x">7!</span></span></span> = <span class="ans">720</span> &nbsp;&nbsp; <span class="fr"><span>12!</span><span>10!</span></span> = 12 · 11 = <span class="ans">132</span> &nbsp;&nbsp; <span class="fr"><span>16!</span><span>14!</span></span> = 16 · 15 = <span class="ans">240</span></p>
   </div></details>
@@ -625,9 +778,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
     <p class="eq"><span class="fr"><span>24 · <span class="x">23!</span> · 1 · <span class="x">6!</span></span><span><span class="x">23!</span> · 7 · <span class="x">6!</span></span></span> = <span class="ans"><span class="fr"><span>24</span><span>7</span></span></span> &nbsp;<span class="soft">(0! = 1)</span></p>
   </div></details>
 
-  <h3>2. Súčet a rozdiel: vyber menší faktoriál pred zátvorku</h3>
+  <h3 id="f-sucty"><span class="num">2</span>Súčet a rozdiel: menší faktoriál pred zátvorku</h3>
   <p>Faktoriály sa nedajú sčítať priamo. Väčší rozpíšeš na menší a ten <b>vyberieš pred zátvorku</b>.</p>
-  <div class="formula" style="border-color:var(--orange)"><div class="lbl" style="color:var(--orange)">príklad</div>
+  <div class="formula" style="--fc:var(--pb)"><div class="lbl">príklad</div>
     <div class="eq"><span class="fr"><span>9! + 8!</span><span>9! − 8!</span></span> = <span class="fr"><span>9 · 8! + 8!</span><span>9 · 8! − 8!</span></span> = <span class="fr"><span><span class="x">8!</span> (9 + 1)</span><span><span class="x">8!</span> (9 − 1)</span></span> = <span class="fr"><span>10</span><span>8</span></span> = <span class="ans"><span class="fr"><span>5</span><span>4</span></span></span></div>
   </div>
   <details class="ex"><summary><b><span class="fr"><span>7! + 5!</span><span>5!</span></span> a <span class="fr"><span>6! − 5!</span><span>5!</span></span></b><span class="src">pracovný list, úlohy 19–20</span></summary><div class="body">
@@ -658,7 +811,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
     <p class="eq">= 3 265 920 + 35 280 + 600 + 18 + 1 + 1 = <span class="ans">3 301 820</span></p>
   </div></details>
 
-  <h3>3. Výrazy s n</h3>
+  <h3 id="f-vyrazy"><span class="num">3</span>Výrazy s n</h3>
   <p>Postup je rovnaký ako s číslami. Spoločný menovateľ = <b>najväčší faktoriál</b>, ostatné zlomky rozšíriš tým, čo im chýba. Na konci roznásobíš čitateľa a skrátiš.</p>
   <details class="ex" open><summary><b><span class="fr"><span>n!</span><span>(n + 1)!</span></span> a <span class="fr"><span>(n + 2)!</span><span>(n + 1)!</span></span></b><span class="src">tabuľa, úlohy 1–2</span></summary><div class="body">
     <p class="eq"><span class="fr"><span><span class="x">n!</span></span><span>(n + 1) · <span class="x">n!</span></span></span> = <span class="ans"><span class="fr"><span>1</span><span>n + 1</span></span></span> &nbsp;&nbsp; <span class="fr"><span>(n + 2) · <span class="x">(n + 1)!</span></span><span><span class="x">(n + 1)!</span></span></span> = <span class="ans">n + 2</span></p>
@@ -691,8 +844,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
     <p class="eq"><span class="fr"><span>(n + 3)(n + 2) <span class="x">(n + 1)!</span></span><span><span class="x">(n + 1)!</span> (n − 2)(n + 2)</span></span> = <span class="ans"><span class="fr"><span>n + 3</span><span>n − 2</span></span></span></p>
   </div></details>
 
-  <h3>4. Rovnice s faktoriálom</h3>
-  <div class="formula" style="border-color:var(--red)"><div class="lbl" style="color:var(--red)">postup</div>
+  <h3 id="f-rovnice"><span class="num">4</span>Rovnice s faktoriálom</h3>
+  <div class="formula" style="--fc:var(--bad)"><div class="lbl">postup</div>
     <div>1) <b>podmienky</b>: všetko vo faktoriáli musí byť celé ≥ 0 (pri (x − 3)! je x ≥ 3)</div>
     <div>2) rozpíš väčšie faktoriály a skráť</div>
     <div>3) vyrieš kvadratickú rovnicu</div>
@@ -734,27 +887,52 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   <details class="ex"><summary><b>Kombinácií z n prvkov druhej triedy je 120.</b><span class="src">pracovný list, úloha 15</span></summary><div class="body">
     <p class="eq"><span class="fr"><span>n (n − 1)</span><span>2</span></span> = 120 &nbsp;→&nbsp; n² − n − 240 = 0 &nbsp;→&nbsp; (n − 16)(n + 15) = 0 &nbsp;→&nbsp; <span class="ans">n = 16</span></p>
   </div></details>
+</article>
 </section>
+
+<!-- ===================== ROZOZNAJ ===================== -->
+<section class="view" id="v-rozoznaj">
+  <div class="vhead"><p class="eyebrow">Trénuj</p><h1>Ako zistím, ktorý vzorec?</h1>
+  <p>Najväčší problém na písomke nie je vypočítať, ale <b>vybrať správny typ</b>. Polož si tri otázky v tomto poradí. Skús si to na ľubovoľnom príklade.</p></div>
+
+  <div class="wizard" id="wiz" aria-live="polite"></div>
+
+  <h3>Kľúčové slová v zadaní</h3>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>V zadaní je…</th><th>Väčšinou to je</th></tr></thead><tbody>
+    <tr><td>„usporiadať“, „do radu“, „všetci“, „prehádzať“, „dráhy pre všetkých“</td><td><b style="color:var(--pb)">Permutácie</b> P(n)</td></tr>
+    <tr><td>slovo z písmen, kde sa písmeno opakuje (ABBA, MATEMATIKA), číslice ako 3,3,5,5,5</td><td><b style="color:var(--ps)">Permutácie s opak.</b></td></tr>
+    <tr><td>„predseda, podpredseda“, „1., 2., 3. miesto“, „rozvrh“, „čísla, číslice sa neopakujú“</td><td><b class="c-v">Variácie bez opak.</b></td></tr>
+    <tr><td>„kód“, „PIN“, „heslo“, „ŠPZ“, „môžu sa opakovať“, „s opakovaním“</td><td><b style="color:var(--vs)">Variácie s opak.</b> n<sup>k</sup></td></tr>
+    <tr><td>„vybrať skupinu / dvojicu / trojicu / štvoricu“, „družstvo“, „športka“, „úsečky“, „trojuholníky“</td><td><b class="c-g">Kombinácie</b> C<sub>k</sub>(n)</td></tr>
+  </tbody></table></div>
+
+  <div class="tip"><b>Test „prehodím dvoch“:</b> Vyber si dve veci zo svojho výberu a vymeň ich. Vznikla iná možnosť? (Iné číslo 12 → 21, iný predseda.) → <b>záleží na poradí</b>. Zostalo to isté? (Tá istá trojica do súťaže.) → <b>nezáleží</b>, sú to kombinácie.</div>
+
+  <h3>Rýchly tréning: aký je to typ?</h3>
+  <p class="soft">Klikni na odpoveď. Ide len o typ, nič nepočítaj.</p>
+  <div id="sorter"></div>
+</section>
+
 
 <!-- ===================== PRECVIČOVANIE ===================== -->
 <section class="view" id="v-precvic">
-  <h2><span class="hl">Precvičovanie</span></h2>
-  <p>Úlohy z pracovných listov, ktoré sme v škole neriešili celé, plus pár podobných. Najprv to skús sám na papier, až potom klikni na výsledok. Postup si otvor, len keď sa zasekneš.</p>
+  <div class="vhead"><h1>Precvičovanie</h1>
+  <p>Úlohy z pracovných listov, ktoré sme v škole neriešili celé, plus pár podobných. Najprv to skús sám na papier, až potom klikni na výsledok. Postup si otvor, len keď sa zasekneš.</p></div>
   <div id="practice"></div>
 </section>
 
 <!-- ===================== TESTY ===================== -->
 <section class="view" id="v-test">
-  <h2><span class="hl">Testy</span></h2>
-  <p>Vyber si úroveň. Pri každej otázke hneď uvidíš, či máš dobre, a postup. Výsledok sa na konci prepočíta na známku. Čísla píš normálne (aj s medzerami), zlomky ako <span class="m">1/13</span>.</p>
-  <div class="levels" id="levels"></div>
+  <div class="vhead"><h1>Testy</h1>
+  <p>Vyber si úroveň. Pri každej otázke hneď uvidíš, či máš dobre, a postup. Výsledok sa na konci prepočíta na známku. Čísla píš normálne (aj s medzerami), zlomky ako <span class="m">1/13</span>.</p></div>
   <div id="quiz"></div>
+  <div class="levels" id="levels"></div>
 </section>
 
 <!-- ===================== SKÚŠOBNÁ PÍSOMKA ===================== -->
 <section class="view" id="v-pisomka">
-  <h2><span class="hl">Skúšobná písomka</span></h2>
-  <p>Ako naozajstná písomka: 8 úloh naraz, bez okamžitej kontroly. Vypočítaj na papier, výsledky napíš a na konci odovzdaj. Každé generovanie dá iné zadanie.</p>
+  <div class="vhead"><h1>Skúšobná písomka</h1>
+  <p>Ako naozajstná písomka: 8 úloh naraz, bez okamžitej kontroly. Vypočítaj na papier, výsledky napíš a na konci odovzdaj. Každé generovanie dá iné zadanie.</p></div>
   <div class="btns noprint" style="margin:12px 0">
     <button class="btn pri" id="pis-new" type="button">Nové zadanie</button>
     <button class="btn ghost" id="pis-print" type="button">Vytlačiť zadanie</button>
@@ -765,8 +943,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
 
 <!-- ===================== KALKULAČKA ===================== -->
 <section class="view" id="v-kalk">
-  <h2><span class="hl">Kalkulačka na kontrolu</span></h2>
-  <p>Zadaj n a k a uvidíš všetky výsledky naraz. Hodí sa na kontrolu domácej úlohy. Na písomke ju mať nebudeš, tak ju nepoužívaj namiesto počítania.</p>
+  <div class="vhead"><h1>Kalkulačka na kontrolu</h1>
+  <p>Zadaj n a k a uvidíš všetky výsledky naraz. Hodí sa na kontrolu domácej úlohy. Na písomke ju mať nebudeš, tak ju nepoužívaj namiesto počítania.</p></div>
   <div class="calc">
     <div><label for="cn">n (z koľkých)</label><input id="cn" type="number" inputmode="numeric" min="0" max="200" value="8"></div>
     <div><label for="ck">k (koľko vyberám)</label><input id="ck" type="number" inputmode="numeric" min="0" max="200" value="5"></div>
@@ -780,23 +958,23 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
 
 <!-- ===================== ŤAHÁK ===================== -->
 <section class="view" id="v-tahak">
-  <h2><span class="hl">Ťahák na jednu stranu</span></h2>
-  <p class="soft noprint">Na posledné opakovanie pred písomkou. Dá sa aj vytlačiť. <button class="btn sm ghost" type="button" onclick="window.print()">Vytlačiť</button></p>
+  <div class="vhead"><h1>Ťahák na jednu stranu</h1>
+  <p class="soft noprint">Na posledné opakovanie pred písomkou. Dá sa aj vytlačiť. <button class="btn sm ghost" type="button" onclick="window.print()">Vytlačiť</button></p></div>
   <div class="cheat">
-    <div class="card"><h4 class="c-v">Variácie bez opak.</h4><p class="eq">V<sub>k</sub>(n) = <span class="fr"><span>n!</span><span>(n − k)!</span></span></p><p>poradie <b class="yes">áno</b> · opakovanie <b class="no">nie</b><br>predseda/podpredseda, rozvrh, čísla bez opakovania</p></div>
-    <div class="card"><h4 class="c-v">Variácie s opak.</h4><p class="eq">V′<sub>k</sub>(n) = n<sup>k</sup></p><p>poradie <b class="yes">áno</b> · opakovanie <b class="yes">áno</b><br>PIN, kód, heslo, ŠPZ, tipovanie</p></div>
-    <div class="card"><h4 class="c-o">Permutácie bez opak.</h4><p class="eq">P(n) = n!</p><p>všetky prvky, len prehadzujem<br>do radu, dráhy, anagram rôznych písmen</p></div>
-    <div class="card"><h4 class="c-o">Permutácie s opak.</h4><p class="eq">P′(n) = <span class="fr"><span>n!</span><span>k₁! · k₂! · …</span></span></p><p>všetky prvky, niektoré rovnaké<br>MATEMATIKA, 7744455; k₁ + k₂ + … = n</p></div>
-    <div class="card"><h4 class="c-g">Kombinácie bez opak.</h4><p class="eq">C<sub>k</sub>(n) = <span class="fr"><span>n!</span><span>(n − k)! · k!</span></span></p><p>poradie <b class="no">nie</b> · opakovanie <b class="no">nie</b><br>skupina, družstvo, športka, úsečky</p></div>
-    <div class="card"><h4 class="c-r">Faktoriál</h4><p>0! = 1 · 1! = 1 · n! = n · (n − 1)!<br>krátim: rozpíš <b>väčší</b> na menší<br>súčet: <b>menší</b> pred zátvorku<br>rovnica: podmienky, skúška</p></div>
+    <div class="card" style="--c:var(--vb)"><h4>Variácie bez opak.</h4><p class="eq">V<sub>k</sub>(n) = <span class="fr"><span>n!</span><span>(n − k)!</span></span></p><p>poradie <b class="yes">áno</b> · opakovanie <b class="no">nie</b><br>predseda/podpredseda, rozvrh, čísla bez opakovania</p></div>
+    <div class="card" style="--c:var(--vs)"><h4>Variácie s opak.</h4><p class="eq">V′<sub>k</sub>(n) = n<sup>k</sup></p><p>poradie <b class="yes">áno</b> · opakovanie <b class="yes">áno</b><br>PIN, kód, heslo, ŠPZ, tipovanie</p></div>
+    <div class="card" style="--c:var(--pb)"><h4>Permutácie bez opak.</h4><p class="eq">P(n) = n!</p><p>všetky prvky, len prehadzujem<br>do radu, dráhy, anagram rôznych písmen</p></div>
+    <div class="card" style="--c:var(--ps)"><h4>Permutácie s opak.</h4><p class="eq">P′(n) = <span class="fr"><span>n!</span><span>k₁! · k₂! · …</span></span></p><p>všetky prvky, niektoré rovnaké<br>MATEMATIKA, 7744455; k₁ + k₂ + … = n</p></div>
+    <div class="card" style="--c:var(--kb)"><h4>Kombinácie bez opak.</h4><p class="eq">C<sub>k</sub>(n) = <span class="fr"><span>n!</span><span>(n − k)! · k!</span></span></p><p>poradie <b class="no">nie</b> · opakovanie <b class="no">nie</b><br>skupina, družstvo, športka, úsečky</p></div>
+    <div class="card" style="--c:var(--fa)"><h4>Faktoriál</h4><p>0! = 1 · 1! = 1 · n! = n · (n − 1)!<br>krátim: rozpíš <b>väčší</b> na menší<br>súčet: <b>menší</b> pred zátvorku<br>rovnica: podmienky, skúška</p></div>
     <div class="card"><h4>Rozhodovanie</h4><p>1. Všetky prvky? → <b>permutácie</b><br>2. Nezáleží na poradí? → <b>kombinácie</b><br>3. Záleží a opakujú sa? → <b>n<sup>k</sup></b><br>4. Záleží, neopakujú sa? → <b>V<sub>k</sub>(n)</b></p></div>
     <div class="card"><h4>Pasce</h4><p>nula na začiatku → odpočítaj · deliteľnosť → začni od konca · „vedľa seba“ → balík × 2 · „aspoň jeden“ → všetky − žiadny · „a“ násobím, „alebo“ sčítam</p></div>
     <div class="card"><h4>Malé faktoriály</h4><p class="m" style="line-height:1.8">3! = 6 · 4! = 24 · 5! = 120<br>6! = 720 · 7! = 5 040<br>8! = 40 320 · 9! = 362 880<br>10! = 3 628 800</p></div>
   </div>
 </section>
 
-</main>
-<footer><div class="wrap">Kombinatorika a faktoriál · podľa materiálov a tabule z hodín matematiky, IV. IST · <a href="../index.html">späť na prehľad</a></div></footer>
+<footer class="foot">Kombinatorika a faktoriál · podľa materiálov a tabule z hodín matematiky, IV. IST · <a href="../index.html">všetky písomky</a></footer>
+</div></main>
 
 <script>
 (() => {
@@ -831,22 +1009,136 @@ function parseAns(s) {
 }
 function same(a, b) { const x = parseAns(a), y = parseAns(b); return !!(x && y) && x.p * y.q === y.p * x.q; }
 
-/* ---------- režim zošit / tabuľa ---------- */
-const modeBtn = $('#mode');
-function setMode(m) { document.documentElement.dataset.mode = m; modeBtn.textContent = m === 'tabula' ? 'Zošit' : 'Tabuľa'; store.set('mode', m); }
-setMode(store.get('mode', 'zosit'));
-modeBtn.addEventListener('click', () => setMode(document.documentElement.dataset.mode === 'tabula' ? 'zosit' : 'tabula'));
+/* ---------- tmavý / svetlý režim ---------- */
+const SUN = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON = '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>';
+function paintTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $$('.i-theme').forEach(s => s.innerHTML = dark ? SUN : MOON);
+  $$('.t-theme').forEach(s => s.textContent = dark ? 'Svetlý' : 'Tmavý');
+}
+$$('[data-theme-toggle]').forEach(b => b.addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t; try { localStorage.setItem('komb:theme', t); } catch (e) {}
+  paintTheme();
+}));
+paintTheme();
+
+/* ---------- ikonky typov (čo typ robí) ---------- */
+function glyph(k) {
+  const box = (x, inner, dash) => '<rect x="' + x + '" y="16" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"' + (dash ? ' stroke-dasharray="3 3"' : '') + '/>' + (inner || '');
+  const dot = (x, o) => '<circle cx="' + (x + 10) + '" cy="26" r="5.5" fill="currentColor" fill-opacity="' + o + '"/>';
+  const num = (x, t) => '<text x="' + (x + 10) + '" y="50" text-anchor="middle" font-size="9" font-family="Figtree,sans-serif" fill="currentColor" opacity=".7">' + t + '</text>';
+  const let_ = (x, t, o) => '<text x="' + (x + 10) + '" y="31" text-anchor="middle" font-size="14" font-weight="800" font-family="Figtree,sans-serif" fill="currentColor" fill-opacity="' + o + '">' + t + '</text>';
+  let g = '';
+  if (k === 'VB') g = box(10, dot(10, 1)) + box(38, dot(38, .55)) + box(66, dot(66, .25)) + num(10, '1.') + num(38, '2.') + num(66, '3.') + '<circle cx="34" cy="7" r="3" fill="currentColor" opacity=".25"/><circle cx="48" cy="7" r="3" fill="currentColor" opacity=".25"/><circle cx="62" cy="7" r="3" fill="currentColor" opacity=".25"/>';
+  else if (k === 'VS') g = box(10, dot(10, 1)) + box(38, dot(38, 1)) + box(66, dot(66, .45)) + num(10, '1.') + num(38, '2.') + num(66, '3.') + '<path d="M28 9q10-7 20 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M45 5l3 4-4 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+  else if (k === 'PB') g = box(4, dot(4, 1)) + box(26, dot(26, .7)) + box(48, dot(48, .45)) + box(70, dot(70, .22)) + '<path d="M14 12q33-14 66 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M76 7l4 5-6 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' + '<text x="48" y="54" text-anchor="middle" font-size="9" font-family="Figtree,sans-serif" fill="currentColor" opacity=".7">všetky</text>';
+  else if (k === 'PS') g = box(4, let_(4, 'A', 1)) + box(26, let_(26, 'B', .5)) + box(48, let_(48, 'B', .5)) + box(70, let_(70, 'A', 1)) + '<path d="M14 40q11 8 22 0M58 40q11 8 22 0" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5"/>';
+  else if (k === 'KB') g = '<ellipse cx="48" cy="30" rx="30" ry="22" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2"/><circle cx="36" cy="25" r="5.5" fill="currentColor"/><circle cx="56" cy="22" r="5.5" fill="currentColor" fill-opacity=".55"/><circle cx="48" cy="38" r="5.5" fill="currentColor" fill-opacity=".3"/><text x="88" y="12" text-anchor="end" font-size="9" font-family="Figtree,sans-serif" fill="currentColor" opacity=".7">{ }</text>';
+  else if (k === 'ZA') g = '<path d="M14 40h16M40 40h16M66 40h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="22" y="32" text-anchor="middle" font-size="15" font-weight="700" font-family="JetBrains Mono,monospace" fill="currentColor">4</text><text x="48" y="32" text-anchor="middle" font-size="15" font-weight="700" font-family="JetBrains Mono,monospace" fill="currentColor">3</text><text x="74" y="32" text-anchor="middle" font-size="15" font-weight="700" font-family="JetBrains Mono,monospace" fill="currentColor">2</text><text x="35" y="31" text-anchor="middle" font-size="11" fill="currentColor" opacity=".55">×</text><text x="61" y="31" text-anchor="middle" font-size="11" fill="currentColor" opacity=".55">×</text>';
+  else if (k === 'PA') g = '<path d="M48 8l26 44H22z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M48 24v13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="48" cy="44" r="2.2" fill="currentColor"/>';
+  else if (k === 'FA') g = '<text x="48" y="42" text-anchor="middle" font-size="34" font-style="italic" font-family="STIX Two Text,Georgia,serif" fill="currentColor">n!</text><text x="80" y="20" text-anchor="middle" font-size="10" font-family="JetBrains Mono,monospace" fill="currentColor" opacity=".6">0!=1</text>';
+  return '<svg viewBox="0 0 96 58" aria-hidden="true">' + g + '</svg>';
+}
+
+/* ---------- kapitoly ---------- */
+const CH = [
+  { id: 'zaklady', n: 'Základy: metóda čiarok', s: 'n, k, pravidlo súčinu', c: 'base', g: 'ZA' },
+  { id: 'vbez', n: 'Variácie bez opakovania', s: 'V<sub>k</sub>(n)', c: 'vb', g: 'VB', t: 'VB' },
+  { id: 'vs', n: 'Variácie s opakovaním', s: 'V′<sub>k</sub>(n) = n<sup>k</sup>', c: 'vs', g: 'VS', t: 'VS' },
+  { id: 'pbez', n: 'Permutácie bez opakovania', s: 'P(n) = n!', c: 'pb', g: 'PB', t: 'PB' },
+  { id: 'ps', n: 'Permutácie s opakovaním', s: 'P′<sub>k₁,k₂,…</sub>(n)', c: 'ps', g: 'PS', t: 'PS' },
+  { id: 'kbez', n: 'Kombinácie bez opakovania', s: 'C<sub>k</sub>(n) = (n nad k)', c: 'kb', g: 'KB', t: 'KB' },
+  { id: 'pasce', n: 'Pasce a triky', s: 'nula, deliteľnosť, „aspoň“', c: 'bad', g: 'PA' },
+  { id: 'faktorial', n: 'Faktoriál', s: 'krátenie, výrazy, rovnice', c: 'fa', g: 'FA', t: 'FA' }
+];
+let done = store.get('done', []);
+CH.forEach((c, i) => {
+  const art = document.getElementById('t-' + c.id); if (!art) return;
+  art.style.setProperty('--c', 'var(--' + c.c + ')');
+  art.insertAdjacentHTML('afterbegin', '<header class="chap-h"><div class="g">' + glyph(c.g) + '</div><div><p class="eyebrow">Kapitola ' + (i + 1) + ' z ' + CH.length + '</p><h2>' + c.n + '</h2><p class="sym">' + c.s + '</p></div></header>');
+  const prev = CH[i - 1], next = CH[i + 1];
+  art.insertAdjacentHTML('beforeend', '<div class="chap-foot noprint">' +
+    (prev ? '<a class="nx prev" href="#t-' + prev.id + '"><small>← predchádzajúca</small><b>' + prev.n + '</b></a>' : '') +
+    '<button class="learn" type="button" data-learn="' + c.id + '"></button>' +
+    (next ? '<a class="nx next" href="#t-' + next.id + '"><small>ďalšia →</small><b>' + next.n + '</b></a>' : '<a class="nx next" href="#test"><small>hotovo →</small><b>Otestuj sa</b></a>') + '</div>' +
+    (c.t ? '<p class="noprint" style="text-align:center;margin-top:14px"><a class="btn sm" href="#test/gen-' + c.t + '">Precvič si tento typ na náhodných príkladoch →</a></p>' : ''));
+});
+$('#nav-ch').innerHTML = CH.map(c => '<a href="#t-' + c.id + '" data-ch="' + c.id + '" style="--c:var(--' + c.c + ')"><span class="dot"></span>' + c.n.replace(' bez opakovania', ' bez opak.').replace(' s opakovaním', ' s opak.').replace('Základy: metóda čiarok', 'Základy') + '<span class="chk">✓</span></a>').join('');
+$('#chapgrid').innerHTML = CH.map((c, i) => '<a class="chapcard" data-ch="' + c.id + '" href="#t-' + c.id + '" style="--c:var(--' + c.c + ')"><span class="g">' + glyph(c.g) + '</span><span><b>' + c.n + '</b><span>' + c.s + '</span></span><span class="done">✓ viem</span></a>').join('');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-learn]'); if (!b) return;
+  const id = b.dataset.learn;
+  done = done.includes(id) ? done.filter(x => x !== id) : done.concat(id);
+  store.set('done', done); paintProgress();
+  if (done.includes(id)) { const i = CH.findIndex(c => c.id === id); const nx = CH[i + 1]; if (nx) setTimeout(() => { location.hash = 't-' + nx.id; }, 350); }
+});
+function paintProgress() {
+  const n = CH.filter(c => done.includes(c.id)).length;
+  $('#prog').style.width = (n / CH.length * 100) + '%';
+  $('#prog-t').textContent = n === CH.length ? 'Všetky kapitoly máš za sebou. Teraz testy!' : 'Prebraté kapitoly: ' + n + ' z ' + CH.length;
+  $$('[data-learn]').forEach(b => { const on = done.includes(b.dataset.learn); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '✓ Toto už viem' : 'Rozumiem, ďalej'; });
+  $$('#nav-ch a').forEach(a => a.classList.toggle('done', done.includes(a.dataset.ch)));
+  $$('.chapcard').forEach(a => a.classList.toggle('isdone', done.includes(a.dataset.ch)));
+  const nx = CH.find(c => !done.includes(c.id));
+  const go = $('#hero-go');
+  if (!n) { go.textContent = 'Začni sa učiť'; go.href = '#t-zaklady'; }
+  else if (nx) { go.textContent = 'Pokračuj: ' + nx.n; go.href = '#t-' + nx.id; }
+  else { go.textContent = 'Otestuj sa'; go.href = '#test'; }
+}
+paintProgress();
+
+/* ---------- odpočet do písomky ---------- */
+const TEST_DATE = '2026-11-24';
+(function countdown() {
+  const p = TEST_DATE.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]);
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const n = Math.round((d - today) / 864e5);
+  const WD = ['v nedeľu', 'v pondelok', 'v utorok', 'v stredu', 'vo štvrtok', 'v piatok', 'v sobotu'];
+  const lbl = d.getDate() + '. ' + (d.getMonth() + 1) + '.';
+  let t = n === 0 ? 'Dnes!' : n === 1 ? 'Zajtra' : n > 1 ? 'O ' + n + (n < 5 ? ' dni' : ' dní') : 'Už bola';
+  $('#cd-when').textContent = t + (n >= 0 ? ' · ' + lbl : '');
+  $('#cd-when').classList.toggle('hot', n >= 0 && n <= 2);
+  const chip = $('#hero-chip');
+  chip.textContent = n >= 0 ? 'Písomka ' + (n === 0 ? 'je dnes' : n === 1 ? 'je zajtra' : 'o ' + n + ' dní') + ' · ' + WD[d.getDay()] + ' ' + lbl : 'Písomka bola ' + lbl;
+  chip.classList.toggle('hot', n >= 0 && n <= 2);
+})();
 
 /* ---------- smerovanie ---------- */
-const VIEWS = ['teoria', 'rozoznaj', 'faktorial', 'precvic', 'test', 'pisomka', 'kalk', 'tahak'];
+const VIEWS = ['domov', 'teoria', 'rozoznaj', 'precvic', 'test', 'pisomka', 'kalk', 'tahak'];
+const side = $('#side'), scrim = $('#scrim');
+const drawer = on => { side.classList.toggle('open', on); scrim.classList.toggle('on', on); };
+$('#menu').addEventListener('click', () => drawer(true));
+scrim.addEventListener('click', () => drawer(false));
+let lastChap = store.get('lastChap', 'zaklady');
 function route() {
-  let h = location.hash.slice(1) || 'teoria', anchor = null;
-  if (!VIEWS.includes(h)) { const el = document.getElementById(h); anchor = el; const v = el && el.closest('section.view'); h = v ? v.id.slice(2) : 'teoria'; }
+  drawer(false);
+  let h = decodeURIComponent(location.hash.slice(1)) || 'domov', anchor = null, chap = null, startTest = null;
+  if (h === 'faktorial') h = 't-faktorial';
+  if (h === 'teoria') h = 't-' + lastChap;
+  if (h.startsWith('test/')) { startTest = h.slice(5); h = 'test'; }
+  if (!VIEWS.includes(h)) {
+    const el = document.getElementById(h);
+    if (el && el.classList.contains('chap')) chap = el; else if (el) { anchor = el; chap = el.closest('.chap'); }
+    const v = el && el.closest('section.view'); h = v ? v.id.slice(2) : 'domov';
+  }
   $$('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + h));
-  $$('.tabrow a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  const cur = $('.tabrow a[aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
-  if (anchor) { if (anchor.tagName === 'DETAILS') anchor.open = true; setTimeout(() => anchor.scrollIntoView({ block: 'start' }), 30); }
-  else window.scrollTo({ top: Math.min(window.scrollY, $('nav.tabs').offsetTop) });
+  if (h === 'teoria') {
+    if (!chap) chap = document.getElementById('t-' + lastChap);
+    $$('.chap').forEach(c => c.classList.toggle('on', c === chap));
+    lastChap = chap.id.slice(2); store.set('lastChap', lastChap);
+    $('#tab-learn').href = '#t-' + lastChap;
+  }
+  const curChap = h === 'teoria' ? chap.id.slice(2) : null;
+  $$('#nav a, .tabbar a').forEach(a => {
+    const on = a.dataset.ch ? a.dataset.ch === curChap : a.dataset.v === h;
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  document.title = (h === 'teoria' ? CH.find(c => c.id === curChap).n : h === 'domov' ? 'Kombinatorika a faktoriál' : ($('#v-' + h + ' h1') || {}).textContent || 'Kombinatorika') + ' · Príprava na písomky';
+  if (anchor) { if (anchor.tagName === 'DETAILS') anchor.open = true; setTimeout(() => anchor.scrollIntoView({ block: 'start' }), 40); }
+  else window.scrollTo(0, 0);
+  if (startTest) setTimeout(() => startQuiz(startTest), 0);
 }
 window.addEventListener('hashchange', route);
 
@@ -855,37 +1147,37 @@ $('#facts').innerHTML = Array.from({ length: 13 }, (_, i) => '<div><b>' + i + '!
 
 /* ---------- rozhodovač ---------- */
 const TYPES = {
-  VB: { n: 'Variácie bez opakovania', f: 'V<sub>k</sub>(n) = ' + fr('n!', '(n − k)!'), ex: 'IV. IST, 28 žiakov: predseda, podpredseda, pokladník → 28 · 27 · 26', id: 't-vbez' },
-  VS: { n: 'Variácie s opakovaním', f: 'V′<sub>k</sub>(n) = n<sup>k</sup>', ex: 'PIN zo 4 číslic → 10<sup>4</sup>', id: 't-vs' },
-  PB: { n: 'Permutácie bez opakovania', f: 'P(n) = n!', ex: '8 plavcov do 8 dráh → 8!', id: 't-pbez' },
-  PS: { n: 'Permutácie s opakovaním', f: 'P′(n) = ' + fr('n!', 'k₁! · k₂! · …'), ex: 'ABBA → ' + fr('4!', '2! · 2!') + ' = 6', id: 't-ps' },
-  KB: { n: 'Kombinácie bez opakovania', f: 'C<sub>k</sub>(n) = ' + fr('n!', '(n − k)! · k!'), ex: '4 z 28 žiakov na súťaž → C<sub>4</sub>(28)', id: 't-kbez' }
+  VB: { n: 'Variácie bez opakovania', f: 'V<sub>k</sub>(n) = ' + fr('n!', '(n − k)!'), ex: 'IV. IST, 28 žiakov: predseda, podpredseda, pokladník → 28 · 27 · 26', id: 't-vbez', c: 'vb' },
+  VS: { n: 'Variácie s opakovaním', f: 'V′<sub>k</sub>(n) = n<sup>k</sup>', ex: 'PIN zo 4 číslic → 10<sup>4</sup>', id: 't-vs', c: 'vs' },
+  PB: { n: 'Permutácie bez opakovania', f: 'P(n) = n!', ex: '8 plavcov do 8 dráh → 8!', id: 't-pbez', c: 'pb' },
+  PS: { n: 'Permutácie s opakovaním', f: 'P′(n) = ' + fr('n!', 'k₁! · k₂! · …'), ex: 'ABBA → ' + fr('4!', '2! · 2!') + ' = 6', id: 't-ps', c: 'ps' },
+  KB: { n: 'Kombinácie bez opakovania', f: 'C<sub>k</sub>(n) = ' + fr('n!', '(n − k)! · k!'), ex: '4 z 28 žiakov na súťaž → C<sub>4</sub>(28)', id: 't-kbez', c: 'kb' }
 };
 const WIZ = {
-  a: { q: 'Používam (usporadúvam) všetky prvky naraz?', h: 'Napr. všetci plavci do všetkých dráh, všetky písmená slova.', y: 'b', n: 'c' },
-  b: { q: 'Sú niektoré prvky rovnaké (opakujú sa)?', h: 'Napr. v slove MATEMATIKA je A trikrát.', y: 'PS', n: 'PB' },
-  c: { q: 'Záleží na poradí?', h: 'Prehoď dva vybrané prvky. Vznikne niečo iné (iné číslo, iná funkcia)?', y: 'd', n: 'KB' },
-  d: { q: 'Môžu sa prvky opakovať?', h: 'Napr. v PIN-e môže byť 1111, v kóde sa číslice opakujú.', y: 'VS', n: 'VB' }
+  a: { q: 'Používam (usporadúvam) všetky prvky naraz?', s: 'všetky prvky', h: 'Napr. všetci plavci do všetkých dráh, všetky písmená slova.', y: 'b', n: 'c', d: 1 },
+  b: { q: 'Sú niektoré prvky rovnaké?', s: 'rovnaké prvky', h: 'Napr. v slove MATEMATIKA je A trikrát.', y: 'PS', n: 'PB', d: 2 },
+  c: { q: 'Záleží na poradí?', s: 'poradie', h: 'Prehoď dva vybrané prvky. Vznikne niečo iné (iné číslo, iná funkcia)?', y: 'd', n: 'KB', d: 2 },
+  d: { q: 'Môžu sa prvky opakovať?', s: 'opakovanie', h: 'Napr. v PIN-e môže byť 1111, v kóde sa číslice opakujú.', y: 'VS', n: 'VB', d: 3 }
 };
 const wiz = $('#wiz');
 function wizRender(node, trail) {
+  const trailH = '<div class="trail">' + trail.map(x => '<span>' + x + '</span>').join('') + '</div>';
   if (TYPES[node]) {
     const t = TYPES[node];
-    wiz.innerHTML = '<div class="step">výsledok</div><div class="verdict"><div class="name">' + t.n + '</div><p class="eq">' + t.f + '</p><p class="soft">Príklad: ' + t.ex + '</p></div>' +
-      '<div class="btns"><a class="btn pri" href="#' + t.id + '" style="text-decoration:none">Ukáž vysvetlenie</a><button class="btn ghost" type="button" data-restart>Znova</button></div>' +
-      '<div class="trail">' + trail.map(x => '<span>' + x + '</span>').join('') + '</div>';
+    wiz.style.setProperty('--c', 'var(--' + t.c + ')');
+    wiz.innerHTML = '<div class="wsteps"><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="step">výsledok</div><div class="verdict"><div class="g">' + glyph(node) + '</div><div><div class="name">' + t.n + '</div><p class="eq">' + t.f + '</p></div></div><p class="soft">Príklad: ' + t.ex + '</p>' +
+      '<div class="btns"><a class="btn pri" href="#' + t.id + '">Ukáž vysvetlenie</a><a class="btn" href="#test/gen-' + node + '">Precvičiť</a><button class="btn ghost" type="button" data-restart>Znova</button></div>' + trailH;
   } else {
     const s = WIZ[node];
-    wiz.innerHTML = '<div class="step">otázka ' + (trail.length + 1) + '</div><div class="qtext">' + s.q + '</div><p class="soft" style="margin-top:-6px">' + s.h + '</p>' +
-      '<div class="btns"><button class="btn pri" type="button" data-go="' + s.y + '" data-t="' + s.q + ' Áno">Áno</button><button class="btn" type="button" data-go="' + s.n + '" data-t="' + s.q + ' Nie">Nie</button>' +
-      (trail.length ? '<button class="btn ghost" type="button" data-restart>Odznova</button>' : '') + '</div>' +
-      '<div class="trail">' + trail.map(x => '<span>' + x + '</span>').join('') + '</div>';
+    wiz.style.removeProperty('--c');
+    wiz.innerHTML = '<div class="wsteps">' + [1, 2, 3].map(i => '<i' + (i <= s.d ? ' class="on"' : '') + '></i>').join('') + '</div><div class="step">otázka ' + (trail.length + 1) + '</div><div class="qtext">' + s.q + '</div><p class="soft" style="margin:0 0 16px">' + s.h + '</p>' +
+      '<div class="btns"><button class="btn pri" type="button" data-go="' + s.y + '" data-t="' + s.s + ': áno">Áno</button><button class="btn" type="button" data-go="' + s.n + '" data-t="' + s.s + ': nie">Nie</button>' +
+      (trail.length ? '<button class="btn ghost" type="button" data-restart>Odznova</button>' : '') + '</div>' + trailH;
   }
   wiz.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.restart !== undefined) return wizRender('a', []);
-    const short = b.dataset.t.replace(/^(.*?)\?\s*/, (m, q) => ({ 'Používam (usporadúvam) všetky prvky naraz': 'všetky prvky', 'Sú niektoré prvky rovnaké (opakujú sa)': 'rovnaké prvky', 'Záleží na poradí': 'poradie', 'Môžu sa prvky opakovať': 'opakovanie' }[q] || q) + ': ');
-    wizRender(b.dataset.go, trail.concat(short));
+    wizRender(b.dataset.go, trail.concat(b.dataset.t));
   };
 }
 wizRender('a', []);
@@ -1005,45 +1297,78 @@ const ROVNICE = [
 
 const TYP_Q = TYP.map(([q, a, s]) => ({ q: '<span class="soft" style="font-weight:400">Aký je to typ?</span><br>' + q, mc: ['VB', 'VS', 'PB', 'PS', 'KB'].map(k => TYPES[k].n), a: TYPES[a].n, s: s + ' → <b>' + TYPES[a].n + '</b>' }));
 
-/* ---------- generátor náhodných úloh ---------- */
-const WORDS = [['KOKOS', 'K 2×, O 2×, S 1×', [2, 2, 1]], ['ANANAS', 'A 3×, N 2×, S 1×', [3, 2, 1]], ['BANANA', 'A 3×, N 2×, B 1×', [3, 2, 1]], ['TATRA', 'T 2×, A 2×, R 1×', [2, 2, 1]], ['ALABAMA', 'A 4×, L, B, M po 1×', [4, 1, 1, 1]], ['MAMA', 'M 2×, A 2×', [2, 2]], ['KAJAK', 'K 2×, A 2×, J 1×', [2, 2, 1]], ['PAPAPA', 'P 3×, A 3×', [3, 3]], ['OTTO', 'O 2×, T 2×', [2, 2]], ['ABRAKADABRA', 'A 5×, B 2×, R 2×, K, D', [5, 2, 2, 1, 1]]];
-const GEN = [
-  () => { const n = rnd(6, 14), k = rnd(2, 4); return { q: 'Na pretekoch beží ' + n + ' bežcov. Koľko je možností na obsadenie 1. až ' + k + '. miesta?', a: String(V(n, k)), s: 'Záleží na poradí, nikto nemôže byť 2×: V<sub>' + k + '</sub>(' + n + ') = ' + Array.from({ length: k }, (_, i) => n - i).join(' · ') + ' = ' + fmt(V(n, k)) }; },
-  () => { const n = pick([2, 3, 4, 5, 6, 10]), k = rnd(3, 6); const what = n === 10 ? 'číslic 0–9' : n === 2 ? 'symbolov (0 alebo 1)' : n + ' rôznych symbolov'; return { q: 'Kód má ' + k + ' miest, na každom môže byť ktorýkoľvek z ' + what + '. Koľko kódov?', a: String(big(n) ** big(k)), s: 'S opakovaním: V′<sub>' + k + '</sub>(' + n + ') = ' + n + '<sup>' + k + '</sup> = ' + fmt(big(n) ** big(k)) }; },
-  () => { const n = rnd(4, 9); return { q: 'Koľkými spôsobmi sa ' + n + ' ľudí postaví do radu?', a: String(fact(n)), s: 'P(' + n + ') = ' + n + '! = ' + fmt(fact(n)) }; },
-  () => { const w = pick(WORDS); const n = w[0].length; let den = 1n; w[2].forEach(x => den *= fact(x)); const r = fact(n) / den; return { q: 'Koľko rôznych slov (aj nezmyselných) vznikne z písmen slova ' + w[0] + '?', a: String(r), s: 'n = ' + n + '; ' + w[1] + ' → ' + fr(n + '!', w[2].filter(x => x > 1).map(x => x + '!').join(' · ')) + ' = ' + fmt(r) }; },
-  () => { const n = rnd(6, 20), k = rnd(2, 4); return { q: 'Z ' + n + ' žiakov vyberáme ' + k + '-člennú skupinu na súťaž. Koľko možností?', a: String(C(n, k)), s: 'Nezáleží na poradí: C<sub>' + k + '</sub>(' + n + ') = ' + fr(Array.from({ length: k }, (_, i) => n - i).join(' · '), k + '!') + ' = ' + fmt(C(n, k)) }; },
-  () => { const ch = rnd(5, 14), d = rnd(5, 14), a = rnd(1, 3), b = rnd(1, 3); const r = C(ch, a) * C(d, b); return { q: 'V triede je ' + ch + ' chlapcov a ' + d + ' dievčat. Vyberáme skupinu: ' + a + ' ' + (a === 1 ? 'chlapec' : 'chlapci') + ' a ' + b + ' ' + (b === 1 ? 'dievča' : 'dievčatá') + '. Koľko možností?', a: String(r), s: 'C<sub>' + a + '</sub>(' + ch + ') · C<sub>' + b + '</sub>(' + d + ') = ' + fmt(C(ch, a)) + ' · ' + fmt(C(d, b)) + ' = ' + fmt(r) }; },
-  () => { const n = rnd(5, 12); return { q: 'Koľko úsečiek určí ' + n + ' bodov, z ktorých žiadne tri neležia na jednej priamke?', a: String(C(n, 2)), s: 'C<sub>2</sub>(' + n + ') = ' + fr(n + ' · ' + (n - 1), '2') + ' = ' + C(n, 2) }; },
-  () => { const a = rnd(5, 15), b = a + rnd(1, 3); return { q: 'Vypočítaj ' + fr(b + '!', a + '!') + '.', a: String(fact(b) / fact(a)), s: Array.from({ length: b - a }, (_, i) => b - i).join(' · ') + ' = ' + fmt(fact(b) / fact(a)) }; },
-  () => { const n = rnd(4, 15); const v = n * (n - 1); return { q: 'Variácií druhej triedy z n prvkov (bez opakovania) je ' + v + '. Koľko je prvkov?', a: String(n), s: 'n (n − 1) = ' + v + ' → n² − n − ' + v + ' = 0 → (n − ' + n + ')(n + ' + (n - 1) + ') = 0 → n = ' + n }; },
-  () => { const m = rnd(5, 9), n = rnd(4, 7); const r = big(m) ** big(n - 1); return { q: 'Z číslic 1 až ' + m + ' tvoríme ' + n + '-ciferné čísla deliteľné 5, číslice sa môžu opakovať. Koľko ich je?', a: String(r), s: 'Deliteľné 5 = na konci 0 alebo 5; nula tu nie je, takže na konci je 5 (1 možnosť). Ostatných ' + (n - 1) + ' miest ľubovoľne: ' + m + '<sup>' + (n - 1) + '</sup> · 1 = ' + fmt(r) }; }
-];
+/* ---------- generátor náhodných úloh (podľa typu) ---------- */
+const WORDS = [['KOKOS', 'K 2×, O 2×, S 1×', [2, 2, 1]], ['ANANAS', 'A 3×, N 2×, S 1×', [3, 2, 1]], ['BANANA', 'A 3×, N 2×, B 1×', [3, 2, 1]], ['TATRA', 'T 2×, A 2×, R 1×', [2, 2, 1]], ['ALABAMA', 'A 4×, L, B, M po 1×', [4, 1, 1, 1]], ['MAMA', 'M 2×, A 2×', [2, 2]], ['KAJAK', 'K 2×, A 2×, J 1×', [2, 2, 1]], ['PAPAPA', 'P 3×, A 3×', [3, 3]], ['OTTO', 'O 2×, T 2×', [2, 2]], ['ABRAKADABRA', 'A 5×, B 2×, R 2×, K, D', [5, 2, 2, 1, 1]], ['KAKAO', 'K 2×, A 2×, O 1×', [2, 2, 1]], ['PEPPER', 'P 3×, E 2×, R 1×', [3, 2, 1]]];
+const DIST = ['LOGIKA', 'KRESBA', 'ZEBRA', 'PLAVKY', 'SMIECH', 'TABUĽA'];
+const prod = (n, k) => Array.from({ length: k }, (_, i) => n - i).join(' · ');
+const GENT = {
+  VB: [
+    () => { const n = rnd(6, 14), k = rnd(2, 4); return { q: 'Na pretekoch beží ' + n + ' bežcov. Koľko je možností na obsadenie 1. až ' + k + '. miesta?', a: String(V(n, k)), s: 'Záleží na poradí, nikto nemôže byť 2×: V<sub>' + k + '</sub>(' + n + ') = ' + prod(n, k) + ' = ' + fmt(V(n, k)) }; },
+    () => { const m = rnd(5, 9), k = rnd(3, 4); return { q: 'Koľko ' + k + '-ciferných čísel vytvoríme z číslic 1 až ' + m + ', ak sa číslice neopakujú?', a: String(V(m, k)), s: 'V<sub>' + k + '</sub>(' + m + ') = ' + prod(m, k) + ' = ' + fmt(V(m, k)) }; },
+    () => { const n = rnd(15, 32); return { q: 'Trieda má ' + n + ' žiakov. Volíme predsedu, podpredsedu a pokladníka. Koľko možností?', a: String(V(n, 3)), s: 'Funkcie sú rôzne → záleží na poradí: V<sub>3</sub>(' + n + ') = ' + prod(n, 3) + ' = ' + fmt(V(n, 3)) }; },
+    () => { const n = rnd(5, 10), k = rnd(3, 4); return { q: 'Vlajka má ' + k + ' pruhy, máme ' + n + ' farieb a každý pruh má inú farbu. Koľko vlajok?', a: String(V(n, k)), s: 'V<sub>' + k + '</sub>(' + n + ') = ' + prod(n, k) + ' = ' + fmt(V(n, k)) }; }
+  ],
+  VS: [
+    () => { const n = pick([2, 3, 4, 5, 6, 10]), k = rnd(3, 6); const what = n === 10 ? 'číslic 0–9' : n === 2 ? 'symbolov (0 alebo 1)' : n + ' rôznych symbolov'; return { q: 'Kód má ' + k + ' miest, na každom môže byť ktorýkoľvek z ' + what + '. Koľko kódov?', a: String(big(n) ** big(k)), s: 'S opakovaním: V′<sub>' + k + '</sub>(' + n + ') = ' + n + '<sup>' + k + '</sup> = ' + fmt(big(n) ** big(k)) }; },
+    () => { const m = rnd(5, 9), n = rnd(4, 6); const r = big(m) ** big(n - 1); return { q: 'Z číslic 1 až ' + m + ' tvoríme ' + n + '-ciferné čísla deliteľné 5, číslice sa môžu opakovať. Koľko ich je?', a: String(r), s: 'Na konci musí byť 5 (nula tu nie je) → 1 možnosť. Ostatných ' + (n - 1) + ' miest ľubovoľne: ' + m + '<sup>' + (n - 1) + '</sup> · 1 = ' + fmt(r) }; },
+    () => { const k = rnd(4, 8); return { q: 'Tipujeme ' + k + ' zápasov, pri každom 1, 0 alebo 2. Koľko je rôznych tiketov?', a: String(3n ** big(k)), s: 'V′<sub>' + k + '</sub>(3) = 3<sup>' + k + '</sup> = ' + fmt(3n ** big(k)) }; },
+    () => { const n = rnd(4, 8), k = rnd(4, 7); return { q: 'Máme ' + n + ' farbičiek a ' + k + ' koloniek, farby sa môžu opakovať. Koľko vyfarbení?', a: String(big(n) ** big(k)), s: 'Pozor na poradie v mocnine: základ = farby, exponent = kolonky → ' + n + '<sup>' + k + '</sup> = ' + fmt(big(n) ** big(k)) }; }
+  ],
+  PB: [
+    () => { const n = rnd(4, 9); return { q: 'Koľkými spôsobmi sa ' + n + ' ľudí postaví do radu?', a: String(fact(n)), s: 'P(' + n + ') = ' + n + '! = ' + fmt(fact(n)) }; },
+    () => { const w = pick(DIST); return { q: 'Koľko „slov“ vznikne prehádzaním písmen slova ' + w + '?', a: String(fact(w.length)), s: 'Všetky písmená sú rôzne → P(' + w.length + ') = ' + w.length + '! = ' + fmt(fact(w.length)) }; },
+    () => { const n = rnd(5, 8); return { q: n + ' ľudí sa stavia do radu, Adam a Bea musia stáť vedľa seba. Koľko možností?', a: String(2n * fact(n - 1)), s: 'Balík AB + ' + (n - 2) + ' ľudí = ' + (n - 1) + ' vecí → ' + (n - 1) + '!, krát 2 (AB/BA) = ' + fmt(2n * fact(n - 1)) }; },
+    () => { const n = rnd(5, 8); return { q: 'Na poličku dávame ' + n + ' rôznych kníh, prvá musí byť matematika. Koľko poradí?', a: String(fact(n - 1)), s: 'Matika je pevne na 1. mieste, zvyšok prehadzujem: (' + n + ' − 1)! = ' + fmt(fact(n - 1)) }; }
+  ],
+  PS: [
+    () => { const w = pick(WORDS); const n = w[0].length; let den = 1n; w[2].forEach(x => den *= fact(x)); const r = fact(n) / den; return { q: 'Koľko rôznych slov (aj nezmyselných) vznikne z písmen slova ' + w[0] + '?', a: String(r), s: 'n = ' + n + '; ' + w[1] + ' → ' + fr(n + '!', w[2].filter(x => x > 1).map(x => x + '!').join(' · ')) + ' = ' + fmt(r) }; },
+    () => { const a = rnd(2, 4), b = rnd(2, 3), c = rnd(1, 2); const n = a + b + c; const r = fact(n) / (fact(a) * fact(b) * fact(c)); const digs = '1'.repeat(a) + '5'.repeat(b) + '8'.repeat(c); return { q: 'Koľko rôznych ' + n + '-ciferných čísel vytvoríme z číslic ' + digs.split('').join(', ') + '?', a: String(r), s: 'n = ' + n + '; 1 je ' + a + '×, 5 je ' + b + '×, 8 je ' + c + '× → ' + fr(n + '!', a + '! · ' + b + '! · ' + c + '!') + ' = ' + fmt(r) }; }
+  ],
+  KB: [
+    () => { const n = rnd(6, 20), k = rnd(2, 4); return { q: 'Z ' + n + ' žiakov vyberáme ' + k + '-člennú skupinu na súťaž. Koľko možností?', a: String(C(n, k)), s: 'Nezáleží na poradí: C<sub>' + k + '</sub>(' + n + ') = ' + fr(prod(n, k), k + '!') + ' = ' + fmt(C(n, k)) }; },
+    () => { const ch = rnd(5, 14), d = rnd(5, 14), a = rnd(1, 3), b = rnd(1, 3); const r = C(ch, a) * C(d, b); return { q: 'V triede je ' + ch + ' chlapcov a ' + d + ' dievčat. Vyberáme ' + a + ' ' + (a === 1 ? 'chlapca' : 'chlapcov') + ' a ' + b + ' ' + (b === 1 ? 'dievča' : 'dievčatá') + '. Koľko možností?', a: String(r), s: 'C<sub>' + a + '</sub>(' + ch + ') · C<sub>' + b + '</sub>(' + d + ') = ' + fmt(C(ch, a)) + ' · ' + fmt(C(d, b)) + ' = ' + fmt(r) }; },
+    () => { const n = rnd(5, 12); return { q: 'Koľko úsečiek určí ' + n + ' bodov, z ktorých žiadne tri neležia na jednej priamke?', a: String(C(n, 2)), s: 'C<sub>2</sub>(' + n + ') = ' + fr(n + ' · ' + (n - 1), '2') + ' = ' + C(n, 2) }; },
+    () => { const n = rnd(6, 12); return { q: 'Na kružnici je ' + n + ' bodov. Koľko trojuholníkov s vrcholmi v týchto bodoch existuje?', a: String(C(n, 3)), s: 'C<sub>3</sub>(' + n + ') = ' + fr(prod(n, 3), '6') + ' = ' + fmt(C(n, 3)) }; },
+    () => { const n = rnd(6, 12), k = rnd(2, 3); return { q: 'Do pohára dávame ' + k + ' rôzne kopčeky z ' + n + ' príchutí, na poradí nezáleží. Koľko možností?', a: String(C(n, k)), s: 'C<sub>' + k + '</sub>(' + n + ') = ' + fmt(C(n, k)) }; }
+  ],
+  FA: [
+    () => { const a = rnd(5, 15), b = a + rnd(1, 3); return { q: 'Vypočítaj ' + fr(b + '!', a + '!') + '.', a: String(fact(b) / fact(a)), s: prod(b, b - a) + ' = ' + fmt(fact(b) / fact(a)) }; },
+    () => { const n = rnd(4, 15); const v = n * (n - 1); return { q: 'Variácií druhej triedy z n prvkov (bez opakovania) je ' + v + '. Koľko je prvkov?', a: String(n), s: 'n (n − 1) = ' + v + ' → n² − n − ' + v + ' = 0 → (n − ' + n + ')(n + ' + (n - 1) + ') = 0 → n = ' + n }; },
+    () => { const n = rnd(4, 9); return { q: 'Vypočítaj ' + fr((n + 1) + '! + ' + n + '!', n + '!') + '.', a: String(n + 2), s: fr(n + '! (' + (n + 1) + ' + 1)', n + '!') + ' = ' + (n + 2) }; },
+    () => { const n = rnd(4, 12); return { q: 'Nájdi n: ' + fr('(n + 1)!', '(n − 1)!') + ' = ' + (n * (n + 1)) + '.', a: String(n), s: '(n + 1) · n = ' + n * (n + 1) + ' → n = ' + n }; }
+  ]
+};
+const ALLGEN = [].concat(...Object.values(GENT));
 
 /* ---------- kvíz ---------- */
 const LEVELS = [
-  { id: 'typ', name: 'Rozpoznaj typ', d: 'Len vybrať správny vzorec. 10 otázok.', pool: () => shuffle(TYP_Q).slice(0, 10) },
-  { id: 'fakt', name: 'Faktoriál', d: 'Krátenie a súčty faktoriálov, 10 otázok.', pool: () => shuffle(FAKT).slice(0, 10) },
-  { id: 'vyraz', name: 'Výrazy s n', d: 'Úpravy výrazov, vyber správnu možnosť.', pool: () => shuffle(VYRAZ).map(q => Object.assign({}, q, { mc: shuffle(q.mc) })) },
-  { id: 'slovne', name: 'Slovné úlohy', d: 'Klasika z písomiek, 10 otázok.', pool: () => shuffle(SLOVNE).slice(0, 10) },
-  { id: 'tazke', name: 'Ťažšie slovné', d: 'Nula, deliteľnosť, „aspoň“, „vedľa seba“.', pool: () => shuffle(TAZKE).slice(0, 10) },
-  { id: 'rovnice', name: 'Rovnice', d: 'Nájdi n alebo x. 8 otázok.', pool: () => shuffle(ROVNICE).slice(0, 8) },
-  { id: 'mix', name: 'Mix všetkého', d: '15 otázok zo všetkých častí.', pool: () => shuffle([].concat(shuffle(TYP_Q).slice(0, 3), shuffle(FAKT).slice(0, 3), shuffle(VYRAZ).slice(0, 2).map(q => Object.assign({}, q, { mc: shuffle(q.mc) })), shuffle(SLOVNE).slice(0, 3), shuffle(TAZKE).slice(0, 2), shuffle(ROVNICE).slice(0, 2))) },
-  { id: 'gen', name: 'Nekonečný generátor', d: 'Stále nové čísla. Ide sa, kým nechceš prestať.', pool: () => null }
-];
+  { id: 'typ', name: 'Rozpoznaj typ', d: 'Len vybrať správny vzorec. 10 otázok.', c: 'vb', pool: () => shuffle(TYP_Q).slice(0, 10) },
+  { id: 'slovne', name: 'Slovné úlohy', d: 'Klasika z písomiek, 10 otázok.', c: 'vs', pool: () => shuffle(SLOVNE).slice(0, 10) },
+  { id: 'tazke', name: 'Ťažšie slovné', d: 'Nula, deliteľnosť, „aspoň“, „vedľa seba“.', c: 'ps', pool: () => shuffle(TAZKE).slice(0, 10) },
+  { id: 'fakt', name: 'Faktoriál', d: 'Krátenie a súčty faktoriálov, 10 otázok.', c: 'fa', pool: () => shuffle(FAKT).slice(0, 10) },
+  { id: 'vyraz', name: 'Výrazy s n', d: 'Úpravy výrazov, vyber správnu možnosť.', c: 'fa', pool: () => shuffle(VYRAZ).map(q => Object.assign({}, q, { mc: shuffle(q.mc) })) },
+  { id: 'rovnice', name: 'Rovnice', d: 'Nájdi n alebo x. 8 otázok.', c: 'bad', pool: () => shuffle(ROVNICE).slice(0, 8) },
+  { id: 'mix', name: 'Mix všetkého', d: '15 otázok zo všetkých častí.', c: 'base', pool: () => shuffle([].concat(shuffle(TYP_Q).slice(0, 3), shuffle(FAKT).slice(0, 3), shuffle(VYRAZ).slice(0, 2).map(q => Object.assign({}, q, { mc: shuffle(q.mc) })), shuffle(SLOVNE).slice(0, 3), shuffle(TAZKE).slice(0, 2), shuffle(ROVNICE).slice(0, 2))) },
+  { id: 'gen', name: 'Nekonečný generátor', d: 'Náhodné čísla zo všetkých typov.', c: 'kb', gen: ALLGEN }
+].concat([['VB', 'Variácie bez opak.', 'vb'], ['VS', 'Variácie s opak.', 'vs'], ['PB', 'Permutácie bez opak.', 'pb'], ['PS', 'Permutácie s opak.', 'ps'], ['KB', 'Kombinácie', 'kb'], ['FA', 'Faktoriál', 'fa']]
+  .map(([k, n, c]) => ({ id: 'gen-' + k, name: n, d: 'Nekonečne veľa náhodných príkladov.', c, gen: GENT[k], typed: true })));
 const grade = p => p >= 90 ? 1 : p >= 75 ? 2 : p >= 50 ? 3 : p >= 30 ? 4 : 5;
+const GRADE_T = ['', 'výborný', 'chválitebný', 'dobrý', 'dostatočný', 'nedostatočný'];
 function renderLevels() {
   const best = store.get('best', {});
-  $('#levels').innerHTML = LEVELS.map(l => '<button class="lvl" type="button" data-l="' + l.id + '"><b>' + l.name + '</b><span>' + l.d + '</span>' + (best[l.id] != null ? '<span class="best">najlepšie: ' + best[l.id] + (l.id === 'gen' ? ' v rade' : ' %') + '</span>' : '') + '</button>').join('');
+  const card = l => '<button class="lvl" type="button" data-l="' + l.id + '" style="--c:var(--' + l.c + ')"><i></i><b>' + l.name + '</b><span>' + l.d + '</span>' + (best[l.id] != null ? '<span class="best">najlepšie: ' + best[l.id] + (l.gen ? ' v rade' : ' %') + '</span>' : '') + '</button>';
+  $('#levels').innerHTML = '<p class="subh" style="grid-column:1/-1;margin:0">Testy</p>' + LEVELS.filter(l => !l.typed).map(card).join('') +
+    '<p class="subh" style="grid-column:1/-1;margin:14px 0 0">Precvič jeden typ (nekonečne)</p>' + LEVELS.filter(l => l.typed).map(card).join('');
 }
 renderLevels();
 $('#levels').addEventListener('click', e => { const b = e.target.closest('.lvl'); if (b) startQuiz(b.dataset.l); });
 
 let Q = null;
 function startQuiz(id) {
-  const lvl = LEVELS.find(l => l.id === id);
-  Q = { lvl, items: lvl.pool(), i: 0, ok: 0, answers: [], streak: 0, gen: id === 'gen' };
-  if (Q.gen) Q.items = [pick(GEN)()];
+  const lvl = LEVELS.find(l => l.id === id); if (!lvl) return;
+  Q = { lvl, items: lvl.gen ? [pick(lvl.gen)()] : lvl.pool(), i: 0, ok: 0, answers: [], streak: 0, gen: !!lvl.gen };
+  $('#quiz').style.setProperty('--c', 'var(--' + lvl.c + ')');
+  $('#levels').hidden = true;
   showQ();
   $('#quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -1054,14 +1379,14 @@ function showQ() {
   let body = '<p class="qq">' + it.q + '</p>';
   if (it.mc) body += '<div class="opts">' + it.mc.map((o, j) => '<button class="opt" type="button" data-j="' + j + '">' + o + '</button>').join('') + '</div>';
   else body += '<form class="inrow" autocomplete="off"><input type="text" inputmode="text" placeholder="tvoj výsledok" aria-label="Odpoveď"><button class="btn pri" type="submit">Skontrolovať</button></form>';
-  body += '<div class="fb"></div><div class="qnav"><button class="btn ghost sm" type="button" data-stop>Ukončiť</button><button class="btn pri" type="button" data-next hidden>' + (Q.gen || Q.i + 1 < total ? 'Ďalšia →' : 'Výsledok') + '</button></div>';
+  body += '<div class="fb"></div><div class="qnav"><button class="btn ghost sm" type="button" data-stop>' + (Q.answers.length ? 'Ukončiť' : '← Späť na testy') + '</button><button class="btn pri" type="button" data-next hidden>' + (Q.gen || Q.i + 1 < total ? 'Ďalšia →' : 'Výsledok') + '</button></div>';
   const box = $('#quiz'); box.innerHTML = '<div class="quiz">' + head + body + '</div>';
-  const inp = $('input', box); if (inp && matchMedia('(hover:hover)').matches) inp.focus();
+  const inp = $('input', box); if (inp && matchMedia('(hover:hover)').matches) inp.focus({ preventScroll: true });
   box.onclick = e => {
     const o = e.target.closest('.opt');
     if (o && !o.disabled) { answer(it.mc[+o.dataset.j], o); return; }
-    if (e.target.closest('[data-next]')) { Q.i++; if (Q.gen) { Q.items.push(pick(GEN)()); showQ(); } else if (Q.i < Q.items.length) showQ(); else finish(); }
-    if (e.target.closest('[data-stop]')) { if (Q.gen || Q.i > 0) finish(true); else { box.innerHTML = ''; } }
+    if (e.target.closest('[data-next]')) { Q.i++; if (Q.gen) { Q.items.push(pick(Q.lvl.gen)()); showQ(); } else if (Q.i < Q.items.length) showQ(); else finish(); }
+    if (e.target.closest('[data-stop]')) { if (Q.answers.length) finish(true); else { box.innerHTML = ''; $('#levels').hidden = false; } }
   };
   const form = $('form', box);
   if (form) form.onsubmit = e => { e.preventDefault(); if (!form.dataset.done) answer(inp.value, inp); };
@@ -1075,36 +1400,37 @@ function answer(val, el) {
   if (it.mc) { $$('.opt', box).forEach(b => { b.disabled = true; const v = it.mc[+b.dataset.j]; if (v === it.a) b.classList.add('ok'); else if (b === el) b.classList.add('no'); }); }
   else { el.classList.add(ok ? 'ok' : 'no'); el.readOnly = true; $('form', box).dataset.done = 1; $('form button', box).disabled = true; }
   const fb = $('.fb', box);
-  fb.innerHTML = '<div class="v ' + (ok ? 'ok">Správne!' : 'no">Nie celkom.') + '</div>' + (ok ? '' : '<p>Správne: <b>' + (it.mc ? it.a : fmtAns(it.a)) + '</b></p>') + '<p class="soft" style="margin:4px 0 0">' + it.s + '</p>';
+  fb.innerHTML = '<div class="v ' + (ok ? 'ok">Správne!' : 'no">Nie celkom.') + '</div>' + (ok ? '' : '<p style="margin:4px 0">Správne: <b>' + (it.mc ? it.a : fmtAns(it.a)) + '</b></p>') + '<p class="soft" style="margin:4px 0 0">' + it.s + '</p>';
   fb.classList.add('on');
   const nx = $('[data-next]', box); nx.hidden = false; nx.focus({ preventScroll: true });
-  if (Q.gen) { const best = store.get('best', {}); if (Q.streak > (best.gen || 0)) { best.gen = Q.streak; store.set('best', best); } }
+  if (Q.gen) { const best = store.get('best', {}); if (Q.streak > (best[Q.lvl.id] || 0)) { best[Q.lvl.id] = Q.streak; store.set('best', best); } }
 }
 function fmtAns(a) { return /^\d+$/.test(a) ? fmt(a) : a; }
 function finish(stopped) {
   const n = Q.answers.length, box = $('#quiz');
   if (!n) { box.innerHTML = ''; return; }
-  const pct = Math.round(Q.ok / n * 100);
+  const pct = Math.round(Q.ok / n * 100), g = grade(pct);
   if (!Q.gen && !stopped) { const best = store.get('best', {}); if (pct > (best[Q.lvl.id] || -1)) { best[Q.lvl.id] = pct; store.set('best', best); } }
-  box.innerHTML = '<div class="quiz score"><div class="soft">' + Q.lvl.name + '</div><div class="pct">' + pct + ' %</div><div>' + Q.ok + ' z ' + n + ' správne</div><div class="grade">' + grade(pct) + '</div>' +
-    '<div class="btns" style="justify-content:center"><button class="btn pri" type="button" data-again>Znova</button><button class="btn ghost" type="button" data-levels>Iná úroveň</button></div>' +
-    '<div class="review">' + Q.answers.map((r, i) => '<div class="it"><b class="' + (r.ok ? 'ok">✓' : 'no">✗') + '</b> ' + (i + 1) + '. ' + r.q + (r.ok ? '' : '<br><span class="soft">tvoja: ' + (r.you || '—') + ' · správne: <b>' + (r.a.length < 40 ? fmtAns(r.a) : r.a) + '</b></span>') + '<div class="soft" style="font-size:14px">' + r.s + '</div></div>').join('') + '</div></div>';
-  box.onclick = e => { if (e.target.closest('[data-again]')) startQuiz(Q.lvl.id); if (e.target.closest('[data-levels]')) { box.innerHTML = ''; $('#levels').scrollIntoView({ behavior: 'smooth' }); } };
-  renderLevels();
+  box.innerHTML = '<div class="quiz score"><div class="eyebrow">' + Q.lvl.name + '</div><div class="ring" style="--p:' + pct + ';--ring:var(--' + (pct >= 75 ? 'ok' : pct >= 50 ? 'fa' : 'bad') + ')"><div><b>' + pct + ' %</b><span>' + Q.ok + ' z ' + n + '</span></div></div><div class="grade"><em>' + g + '</em>' + GRADE_T[g] + '</div>' +
+    '<div class="btns" style="justify-content:center"><button class="btn pri" type="button" data-again>Znova</button><button class="btn ghost" type="button" data-levels>Iný test</button></div>' +
+    '<div class="review">' + Q.answers.map((r, i) => '<div class="it"><b class="' + (r.ok ? 'ok">✓' : 'no">✗') + '</b> ' + (i + 1) + '. ' + r.q + (r.ok ? '' : '<br><span class="soft">tvoja: ' + (r.you || '–') + ' · správne: <b>' + (r.a.length < 40 ? fmtAns(r.a) : r.a) + '</b></span>') + '<div class="soft" style="font-size:14px">' + r.s + '</div></div>').join('') + '</div></div>';
+  box.onclick = e => { if (e.target.closest('[data-again]')) startQuiz(Q.lvl.id); if (e.target.closest('[data-levels]')) { box.innerHTML = ''; $('#levels').hidden = false; $('#levels').scrollIntoView({ behavior: 'smooth' }); } };
+  renderLevels(); $('#levels').hidden = false;
 }
 
 /* ---------- rýchly triedič na stránke Ako to rozoznať ---------- */
 (function sorter() {
-  const items = shuffle(TYP).slice(0, 8);
+  const items = shuffle(TYP).slice(0, 6);
   const keys = ['VB', 'VS', 'PB', 'PS', 'KB'];
-  const short = { VB: 'V bez', VS: 'V s (nᵏ)', PB: 'P bez', PS: 'P s', KB: 'C (komb.)' };
-  $('#sorter').innerHTML = items.map(([q, a, s], i) => '<div class="card" data-a="' + a + '"><p style="margin-top:0"><b>' + (i + 1) + '.</b> ' + q + '</p><div class="btns">' + keys.map(k => '<button class="btn sm" type="button" data-k="' + k + '">' + short[k] + '</button>').join('') + '</div><p class="soft" hidden style="margin-bottom:0">' + s + '</p></div>').join('') +
-    '<p><button class="btn ghost" type="button" id="sorter-more">Iné príklady</button> <a href="#test" class="btn ghost" style="text-decoration:none">Celý test na typy →</a></p>';
+  const short = { VB: 'V bez', VS: 'V s · nᵏ', PB: 'P bez', PS: 'P s', KB: 'Kombinácie' };
+  $('#sorter').innerHTML = items.map(([q, a, s], i) => '<div class="card sortcard" data-a="' + a + '"><p style="margin-top:0"><b>' + (i + 1) + '.</b> ' + q + '</p><div class="btns sortbtns">' + keys.map(k => '<button class="btn sm" type="button" data-k="' + k + '" style="--c:var(--' + TYPES[k].c + ')">' + short[k] + '</button>').join('') + '</div><p class="soft" hidden style="margin-bottom:0">' + s + '</p></div>').join('') +
+    '<div class="btns"><button class="btn" type="button" id="sorter-more">Iné príklady</button><a href="#test/typ" class="btn ghost">Celý test na typy →</a></div>';
   $('#sorter').onclick = e => {
     if (e.target.id === 'sorter-more') return sorter();
     const b = e.target.closest('[data-k]'); if (!b) return;
     const card = b.closest('.card'); if (card.dataset.done) return; card.dataset.done = 1;
-    $$('[data-k]', card).forEach(x => { if (x.dataset.k === card.dataset.a) { x.style.background = 'var(--hl-g)'; x.style.borderColor = 'var(--green)'; } else if (x === b) { x.style.background = 'var(--hl-p)'; x.style.borderColor = 'var(--red)'; } else x.style.opacity = .45; });
+    card.classList.add(b.dataset.k === card.dataset.a ? 'ok' : 'bad');
+    $$('[data-k]', card).forEach(x => x.classList.add(x.dataset.k === card.dataset.a ? 'right' : x === b ? 'wrong' : 'dim'));
     $('p[hidden]', card).hidden = false;
   };
 })();
@@ -1154,7 +1480,7 @@ const PRACT = [
     ['Riešte: <span class="fr"><span>(n + 1)!</span><span>(n − 1)!</span></span> = 20', 'n = 4', 'n (n + 1) = 20 → n² + n − 20 = 0 → (n + 5)(n − 4) = 0 → n = 4']
   ]}
 ];
-$('#practice').innerHTML = PRACT.map(g => '<h3>' + g.h + '</h3>' + g.items.map(([q, a, s]) => '<div class="card"><p style="margin-top:0">' + q + '</p><div class="btns noprint"><button class="btn sm" type="button" data-show="a">Výsledok</button><button class="btn sm ghost" type="button" data-show="s">Postup</button></div><p data-a hidden><span class="ans">' + a + '</span></p><p data-s hidden class="eq" style="font-size:17px">' + s + '</p></div>').join('')).join('');
+$('#practice').innerHTML = PRACT.map(g => '<h3>' + g.h + '</h3>' + g.items.map(([q, a, s]) => '<div class="card"><p style="margin-top:0">' + q + '</p><div class="btns noprint"><button class="btn sm" type="button" data-show="a">Výsledok</button><button class="btn sm ghost" type="button" data-show="s">Postup</button></div><p data-a hidden><span class="ans">' + a + '</span></p><p data-s hidden class="steps">' + s + '</p></div>').join('')).join('');
 $('#practice').addEventListener('click', e => { const b = e.target.closest('[data-show]'); if (!b) return; const card = b.closest('.card'); const t = $('[data-' + b.dataset.show + ']', card); t.hidden = !t.hidden; if (b.dataset.show === 's' && !t.hidden) $('[data-a]', card).hidden = false; });
 
 /* ---------- skúšobná písomka ---------- */
@@ -1181,7 +1507,8 @@ function submitPisomka() {
     fb.innerHTML = '<span class="v ' + (ok ? 'ok">✓ ' : 'no">✗ ') + '</span> správne: <b>' + fmtAns(it.a) + '</b><div class="soft" style="font-size:15px">' + it.s + '</div>';
   });
   const pct = Math.round(got / max * 100);
-  $('#pis-res').innerHTML = '<div class="score"><div class="pct">' + got + ' / ' + max + '</div><div>' + pct + ' % · čas ' + $('#pis-timer').textContent + '</div><div class="grade">' + grade(pct) + '</div></div>';
+  const g = grade(pct);
+  $('#pis-res').innerHTML = '<div class="score"><div class="ring" style="--p:' + pct + ';--ring:var(--' + (pct >= 75 ? 'ok' : pct >= 50 ? 'fa' : 'bad') + ')"><div><b>' + got + '/' + max + '</b><span>' + pct + ' % · ' + $('#pis-timer').textContent + '</span></div></div><div class="grade"><em>' + g + '</em>' + GRADE_T[g] + '</div></div>';
   $('#pis-submit').disabled = true;
   $('#pis-res').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -1191,13 +1518,13 @@ $('#pis-print').onclick = () => { if (!P) newPisomka(); window.print(); };
 /* ---------- kalkulačka ---------- */
 function calc() {
   const n = Math.max(0, Math.min(200, parseInt($('#cn').value, 10) || 0)), k = Math.max(0, Math.min(200, parseInt($('#ck').value, 10) || 0));
-  const row = (name, f, v) => '<div><div class="k">' + name + '</div><div class="v">' + v + '</div><div class="f">' + f + '</div></div>';
+  const row = (name, f, v, c) => '<div style="--c:var(--' + c + ')"><div class="k">' + name + '</div><div class="v">' + v + '</div><div class="f">' + f + '</div></div>';
   $('#cout').innerHTML =
-    row('Variácie bez opak.', 'V' + k + '(' + n + ') = ' + n + '!/(' + n + '−' + k + ')!', k > n ? '0 (k > n)' : fmt(V(n, k))) +
-    row('Variácie s opak.', 'V′' + k + '(' + n + ') = ' + n + '^' + k, fmt(big(n) ** big(k))) +
-    row('Kombinácie', 'C' + k + '(' + n + ') = ' + n + '!/((' + n + '−' + k + ')!·' + k + '!)', k > n ? '0 (k > n)' : fmt(C(n, k))) +
-    row('Permutácie', 'P(' + n + ') = ' + n + '!', fmt(fact(n))) +
-    row('Faktoriál k', k + '!', fmt(fact(k)));
+    row('Variácie bez opak.', 'V' + k + '(' + n + ') = ' + n + '!/(' + n + '−' + k + ')!', k > n ? '0 (k > n)' : fmt(V(n, k)), 'vb') +
+    row('Variácie s opak.', 'V′' + k + '(' + n + ') = ' + n + '^' + k, fmt(big(n) ** big(k)), 'vs') +
+    row('Kombinácie', 'C' + k + '(' + n + ') = ' + n + '!/((' + n + '−' + k + ')!·' + k + '!)', k > n ? '0 (k > n)' : fmt(C(n, k)), 'kb') +
+    row('Permutácie', 'P(' + n + ') = ' + n + '!', fmt(fact(n)), 'pb') +
+    row('Faktoriál k', k + '!', fmt(fact(k)), 'fa');
 }
 function calcWord() {
   const raw = $('#cw').value.toUpperCase();
@@ -1206,8 +1533,8 @@ function calcWord() {
   const cnt = {}; parts.forEach(p => cnt[p] = (cnt[p] || 0) + 1);
   const ks = Object.values(cnt).sort((a, b) => b - a); let den = 1n; ks.forEach(x => den *= fact(x));
   const n = parts.length, r = fact(n) / den;
-  $('#cwout').innerHTML = '<div><div class="k">n = ' + n + '</div><div class="f" style="font-size:14px">' + Object.entries(cnt).map(([a, b]) => a + ' ' + b + '×').join(', ') + '</div></div>' +
-    '<div><div class="k">P′<sub>' + ks.join(',') + '</sub>(' + n + ')</div><div class="v">' + fmt(r) + '</div><div class="f">' + n + '! / (' + ks.filter(x => x > 1).map(x => x + '!').join('·') + (ks.some(x => x > 1) ? '' : '1') + ')</div></div>';
+  $('#cwout').innerHTML = '<div style="--c:var(--ps)"><div class="k">n = ' + n + '</div><div class="f" style="font-size:14px">' + Object.entries(cnt).map(([a, b]) => a + ' ' + b + '×').join(', ') + '</div></div>' +
+    '<div style="--c:var(--ps)"><div class="k">P′<sub>' + ks.join(',') + '</sub>(' + n + ')</div><div class="v">' + fmt(r) + '</div><div class="f">' + n + '! / (' + ks.filter(x => x > 1).map(x => x + '!').join('·') + (ks.some(x => x > 1) ? '' : '1') + ')</div></div>';
 }
 ['#cn', '#ck'].forEach(s => $(s).addEventListener('input', calc));
 $('#cw').addEventListener('input', calcWord);
