@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kombinatorika a faktoriál · Príprava na písomky</title>
+<meta name="description" content="Matematika: variácie, permutácie, kombinácie a faktoriál. Vysvetlenie, príklady z hodín, precvičovanie a skúšobné písomky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Vzhľad: štvorčekový zošit z matiky + fixky z tabule (modrá, červená, zelená, zvýrazňovač).
+   Prepínač "Tabuľa" dá tmavú zelenú tabuľu s kriedou. */
+:root{
+  --paper:#fbfaf5; --grid:rgba(64,110,190,.10); --margin:rgba(216,52,43,.35);
+  --ink:#1c2230; --soft:#566074; --line:#d9dce3; --card:#ffffff; --card2:#f4f5f8;
+  --blue:#1f5fd1; --red:#d8342b; --green:#16854a; --violet:#7a3db8; --orange:#d9700b;
+  --hl-y:rgba(255,226,0,.55); --hl-p:rgba(255,110,190,.32); --hl-g:rgba(100,225,120,.38); --hl-b:rgba(90,180,255,.30);
+  --shadow:0 1px 0 rgba(20,30,60,.06), 0 6px 18px -10px rgba(20,30,60,.25);
+  --hand:'Caveat', 'Segoe Print', cursive;
+  --body:'Atkinson Hyperlegible', system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+  --r:14px;
+}
+html[data-mode="tabula"]{
+  --paper:#1f3129; --grid:rgba(255,255,255,.035); --margin:rgba(255,140,140,.25);
+  --ink:#eef1ea; --soft:#b5c2b9; --line:#3c5247; --card:#263a31; --card2:#2d443a;
+  --blue:#8cc4ff; --red:#ff8f86; --green:#94e2a6; --violet:#d2b0ff; --orange:#ffc173;
+  --hl-y:rgba(255,226,0,.22); --hl-p:rgba(255,110,190,.22); --hl-g:rgba(100,225,120,.20); --hl-b:rgba(90,180,255,.2);
+  --shadow:0 8px 22px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font:17px/1.6 var(--body);
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:24px 24px;
+  transition:background-color .3s,color .3s;
+}
+a{color:var(--blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+@media (min-width:900px){ .wrap{padding:0 28px 0 64px; position:relative}
+  .wrap::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:var(--margin)} }
+
+/* hlavička */
+header.top{padding:26px 0 10px}
+.crumbs{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.crumbs a{text-decoration:none;color:var(--soft)}
+.crumbs a:hover{color:var(--ink)}
+.mode{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.hero{padding:22px 0 8px}
+.date-chip{font-family:var(--hand);font-size:24px;line-height:1;display:inline-block;padding:2px 10px 4px;background:var(--hl-y);border-radius:6px 10px 7px 12px;transform:rotate(-1.5deg)}
+h1{font-family:var(--hand);font-weight:700;font-size:clamp(46px,9vw,76px);line-height:.95;margin:14px 0 6px;color:var(--violet);letter-spacing:.5px}
+h1 small{display:block;font-size:.5em;color:var(--blue);margin-top:4px}
+.lead{max-width:640px;color:var(--soft);margin:10px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.stats li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.stats b{font-family:var(--mono)}
+
+/* navigácia */
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:18px}
+nav.tabs .wrap::before{display:none}
+.tabrow{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow a{flex:none;text-decoration:none;color:var(--ink);padding:7px 13px;border-radius:999px;font-size:15px;border:1.5px solid transparent;white-space:nowrap}
+.tabrow a:hover{border-color:var(--line)}
+.tabrow a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+
+main{padding:10px 0 70px}
+section.view{display:none;animation:in .25s ease}
+section.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h2{font-family:var(--hand);font-size:44px;line-height:1;margin:34px 0 10px;font-weight:700}
+h2 .hl{background:linear-gradient(transparent 55%,var(--hl-p) 55%);padding:0 6px}
+h3{font-size:21px;margin:30px 0 8px}
+h3 .num{font-family:var(--hand);font-size:30px;color:var(--red);margin-right:6px}
+p{margin:8px 0}
+.soft{color:var(--soft)}
+.hand{font-family:var(--hand);font-size:1.3em;line-height:1.1}
+mark{background:var(--hl-y);color:inherit;padding:0 3px;border-radius:3px}
+mark.p{background:var(--hl-p)} mark.g{background:var(--hl-g)} mark.b{background:var(--hl-b)}
+.c-b{color:var(--blue)} .c-r{color:var(--red)} .c-g{color:var(--green)} .c-v{color:var(--violet)} .c-o{color:var(--orange)}
+.mono,.m{font-family:var(--mono);font-size:.92em}
+
+/* matematika */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25;font-size:.96em}
+.fr>span{padding:0 .25em;white-space:nowrap}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding-bottom:1px}
+.fr>span:last-child{padding-top:1px}
+.x{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+sub,sup{font-size:.7em;line-height:0}
+.eq{font-family:var(--body);font-size:19px;overflow-x:auto;padding:6px 0;line-height:2.1}
+.eq .m{font-size:1em}
+.big{font-size:22px}
+.ans{display:inline-block;font-weight:700;background:var(--hl-g);padding:0 6px;border-radius:5px}
+.bad{background:var(--hl-p)}
+
+/* bloky */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.formula{border:2.5px solid var(--green);border-radius:6px 14px 8px 16px;padding:12px 16px;margin:12px 0;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.formula .lbl{font-family:var(--hand);font-size:24px;color:var(--green);width:100%;line-height:1}
+.formula .eq{font-size:22px;padding:0}
+.note{border-left:4px solid var(--red);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.note b:first-child{color:var(--red)}
+.tip{border-left:4px solid var(--blue);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.tip b:first-child{color:var(--blue)}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.qa div{background:var(--card2);border-radius:10px;padding:8px 10px;font-size:14px}
+.qa b{display:block;font-size:18px}
+.yes{color:var(--green)} .no{color:var(--red)}
+@media (max-width:560px){.qa{grid-template-columns:1fr}}
+
+.type-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:46px;border-top:2px dashed var(--line);padding-top:24px}
+.type-head h2{margin:0}
+.type-head .sym{font-family:var(--mono);font-size:18px;color:var(--soft)}
+
+/* príklady s postupom */
+details.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
+details.ex>summary{cursor:pointer;list-style:none;padding:13px 16px 13px 46px;position:relative}
+details.ex>summary::-webkit-details-marker{display:none}
+details.ex>summary::before{content:"+";position:absolute;left:14px;top:11px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--soft);display:grid;place-items:center;font-size:16px;line-height:1;color:var(--soft);transition:transform .2s}
+details.ex[open]>summary::before{content:"−";color:var(--red);border-color:var(--red)}
+details.ex>summary .src{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+details.ex .body{padding:2px 18px 14px 46px;border-top:1px dashed var(--line)}
+@media (max-width:560px){ details.ex .body{padding-left:16px} }
+.res{font-family:var(--hand);font-size:26px;color:var(--green);margin-top:4px}
+.slots{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;margin:10px 0 6px}
+.slot{display:flex;flex-direction:column;align-items:center;min-width:34px}
+.slot i{display:block;width:4px;height:30px;border-radius:2px;background:var(--blue);margin-bottom:4px}
+.slot.r i{background:var(--red)} .slot.g i{background:var(--green)} .slot.o i{background:var(--orange)}
+.slot span{font-family:var(--mono);font-size:15px}
+.slot em{font-style:normal;font-size:11px;color:var(--soft)}
+.slots .op{font-family:var(--mono);color:var(--soft);padding-bottom:2px}
+
+/* mapa typov */
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.map .col{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
+.map .col>b{font-family:var(--hand);font-size:28px;display:block;line-height:1}
+.map .leaf{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border-radius:10px;padding:8px 10px;margin-top:8px}
+.map .leaf:hover{outline:2px solid var(--blue)}
+.map .leaf .m{display:block;font-size:15px;margin-top:2px}
+@media (max-width:640px){.map{grid-template-columns:1fr}}
+
+/* tabuľky */
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl th{background:var(--card2);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.tbl tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px;margin:12px 0}
+.facts div{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-family:var(--mono);font-size:14px}
+.facts b{color:var(--violet)}
+
+/* číselná os z tabule */
+.axis{position:relative;height:96px;margin:18px 0 8px;max-width:560px}
+.axis .ln{position:absolute;left:0;right:0;top:40px;height:2px;background:var(--ink)}
+.axis .tk{position:absolute;top:32px;transform:translateX(-50%);text-align:center;font-family:var(--mono);font-size:14px}
+.axis .tk::before{content:"";display:block;width:2px;height:18px;background:var(--ink);margin:0 auto 6px}
+.axis .arrow{position:absolute;top:0;font-family:var(--hand);font-size:24px;color:var(--red);white-space:nowrap}
+
+/* rozhodovač */
+.wizard{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.wizard .step{font-family:var(--hand);font-size:22px;color:var(--soft)}
+.wizard .qtext{font-size:22px;font-weight:700;margin:4px 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:16px;border:1.8px solid var(--ink);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 16px;cursor:pointer;transition:transform .08s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.ghost{border-color:var(--line)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.trail{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.trail span{font-size:13px;background:var(--card2);border-radius:999px;padding:3px 10px}
+.verdict{margin-top:6px}
+.verdict .name{font-family:var(--hand);font-size:38px;line-height:1;color:var(--violet)}
+
+/* kvíz */
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
+.lvl{text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s, transform .1s}
+.lvl:hover{border-color:var(--ink)}
+.lvl:active{transform:scale(.98)}
+.lvl b{display:block;font-family:var(--hand);font-size:28px;line-height:1}
+.lvl span{font-size:14px;color:var(--soft)}
+.lvl .best{display:block;margin-top:6px;font-size:13px;color:var(--green)}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.bar{height:6px;background:var(--card2);border-radius:9px;margin:8px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.qq .eq{vertical-align:middle;padding:0}
+.qq{font-size:19px;font-weight:700;margin:0 0 14px;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:inherit;color:var(--ink);background:var(--card2);border:1.8px solid transparent;border-radius:12px;padding:10px 14px;cursor:pointer}
+.opt:hover{border-color:var(--line)}
+.opt.ok{border-color:var(--green);background:var(--hl-g)}
+.opt.no{border-color:var(--red);background:var(--hl-p)}
+.opt:disabled{cursor:default}
+.inrow{display:flex;gap:8px;flex-wrap:wrap}
+.inrow input{flex:1;min-width:160px;font:inherit;font-family:var(--mono);font-size:18px;padding:9px 12px;border-radius:12px;border:1.8px solid var(--line);background:var(--card2);color:var(--ink)}
+.inrow input:focus{outline:none;border-color:var(--blue)}
+.inrow input.ok{border-color:var(--green)} .inrow input.no{border-color:var(--red)}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;background:var(--card2);display:none}
+.fb.on{display:block}
+.fb .v{font-family:var(--hand);font-size:26px;line-height:1}
+.fb .v.ok{color:var(--green)} .fb .v.no{color:var(--red)}
+.qnav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.score{text-align:center;padding:10px 0}
+.score .pct{font-family:var(--hand);font-size:80px;line-height:1;color:var(--violet)}
+.score .grade{display:inline-block;font-family:var(--hand);font-size:34px;border:3px solid var(--red);color:var(--red);border-radius:50%;width:64px;height:64px;line-height:58px;transform:rotate(-8deg);margin:6px 0}
+.review{margin-top:16px;text-align:left}
+.review .it{border-top:1px dashed var(--line);padding:10px 0}
+.review .it b.ok{color:var(--green)} .review .it b.no{color:var(--red)}
+
+/* skúšobná písomka */
+.paper-test ol{padding-left:22px}
+.paper-test li{margin:0 0 18px}
+.paper-test .pts{font-size:13px;color:var(--soft)}
+.timer{font-family:var(--mono);font-size:15px;background:var(--card2);border-radius:999px;padding:4px 12px}
+
+/* kalkulačka */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.calc label{font-size:14px;color:var(--soft);display:block}
+.calc input{width:100%;font:inherit;font-family:var(--mono);font-size:20px;padding:8px 12px;border-radius:12px;border:1.8px solid var(--line);background:var(--card);color:var(--ink)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.out div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+.out .k{font-size:13px;color:var(--soft)}
+.out .v{font-family:var(--mono);font-size:19px;word-break:break-all}
+.out .f{font-size:13px;color:var(--soft);font-family:var(--mono)}
+
+/* ťahák */
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.cheat .card{margin:0}
+.cheat h4{font-family:var(--hand);font-size:28px;margin:0;line-height:1}
+@media print{
+  nav.tabs, header.top .crumbs, .noprint{display:none!important}
+  body{background:#fff}
+  section.view{display:none!important}
+  section.view.on{display:block!important}
+  .wrap::before{display:none}
+}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="../index.html">← Príprava na písomky</a>
+      <button class="mode noprint" id="mode" type="button">Tabuľa</button>
+    </div>
+    <div class="hero">
+      <span class="date-chip">Matematika · IV. IST</span>
+      <h1>Kombinatorika<small>a faktoriál</small></h1>
+      <p class="lead">Variácie, permutácie, kombinácie a počítanie s faktoriálom. Všetko z hodín, z tabule aj z pracovných listov, vysvetlené po krokoch. Na konci sú testy, skúšobná písomka a kalkulačka na kontrolu.</p>
+      <ul class="stats">
+        <li><b>5</b> typov úloh</li>
+        <li><b>60+</b> riešených príkladov</li>
+        <li><b>6</b> testov + nekonečný generátor</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs noprint" aria-label="Časti">
+  <div class="wrap">
+    <div class="tabrow">
+      <a href="#teoria">Teória</a>
+      <a href="#rozoznaj">Ako to rozoznať</a>
+      <a href="#faktorial">Faktoriál</a>
+      <a href="#precvic">Precvičovanie</a>
+      <a href="#test">Testy</a>
+      <a href="#pisomka">Skúšobná písomka</a>
+      <a href="#kalk">Kalkulačka</a>
+      <a href="#tahak">Ťahák</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===================== TEÓRIA ===================== -->
+<section class="view" id="v-teoria">
+  <h2><span class="hl">Čo je kombinatorika</span></h2>
+  <p>Kombinatorika počíta, <b>koľkými spôsobmi</b> sa dá niečo vybrať alebo usporiadať. Vždy si najprv napíš dve čísla:</p>
+  <div class="formula">
+    <div class="lbl">dve písmenká, bez ktorých nezačínaj</div>
+    <div><b class="c-r big">n</b> = počet prvkov, <mark>z ktorých vyberám</mark> (8 farbičiek, 28 žiakov, 10 číslic)</div>
+    <div><b class="c-g big">k</b> = počet prvkov, <mark class="g">koľko vyberám</mark> (5 koloniek, 4 do súťaže, 3-ciferné číslo)</div>
+  </div>
+
+  <h3>Kombinatorické pravidlo súčinu: metóda čiarok</h3>
+  <p>Toto sme robili na úplne prvej hodine. Za každé miesto nakreslím čiarku a pod ňu napíšem, <b>koľko možností</b> mám na to miesto. Potom všetko vynásobím.</p>
+  <div class="card">
+    <p><b>PIN karta</b> má 4 miesta, na každom môže byť 0 až 9 (10 možností):</p>
+    <div class="slots"><div class="slot"><i></i><span>10</span></div><span class="op">·</span><div class="slot"><i></i><span>10</span></div><span class="op">·</span><div class="slot"><i></i><span>10</span></div><span class="op">·</span><div class="slot"><i></i><span>10</span></div></div>
+    <p class="eq">10 · 10 · 10 · 10 = 10<sup>4</sup> = <span class="ans">10 000</span></p>
+    <p><b>5 kamarátov si sadá do radu v kine:</b> na prvé miesto môže ísť ktorýkoľvek z 5, na druhé už len zo 4 zvyšných…</p>
+    <div class="slots"><div class="slot"><i></i><span>5</span></div><span class="op">·</span><div class="slot"><i></i><span>4</span></div><span class="op">·</span><div class="slot"><i></i><span>3</span></div><span class="op">·</span><div class="slot"><i></i><span>2</span></div><span class="op">·</span><div class="slot"><i></i><span>1</span></div></div>
+    <p class="eq">5 · 4 · 3 · 2 · 1 = 5! = <span class="ans">120</span></p>
+    <p><b>Z mesta A do C cez B:</b> z A do B je 5 ciest, z B do C je 6 ciest. Na každú cestu z A môžem nadviazať ktoroukoľvek z B.</p>
+    <p class="eq">5 · 6 = <span class="ans">30</span> ciest</p>
+  </div>
+  <div class="tip"><b>„A zároveň“ = násobím, „alebo“ = sčítam.</b> Vyberám 2 chlapcov <i>a zároveň</i> 1 dievča → výsledky vynásobím. Zámok má 3 <i>alebo</i> 4 okienka → výsledky sčítam.</div>
+
+  <h3>Mapa celej kombinatoriky</h3>
+  <p>Všetky vzorce, ktoré na písomku potrebuješ. Klikni na políčko a skočíš na vysvetlenie.</p>
+  <div class="map">
+    <div class="col"><b class="c-v">Variácie</b><span class="soft">záleží na poradí, vyberám len niektoré (k&nbsp;z&nbsp;n)</span>
+      <a class="leaf" href="#t-vbez">bez opakovania<span class="m">V<sub>k</sub>(n)</span></a>
+      <a class="leaf" href="#t-vs">s opakovaním<span class="m">V′<sub>k</sub>(n) = n<sup>k</sup></span></a>
+    </div>
+    <div class="col"><b class="c-o">Permutácie</b><span class="soft">záleží na poradí, používam <b>všetky</b> prvky</span>
+      <a class="leaf" href="#t-pbez">bez opakovania<span class="m">P(n) = n!</span></a>
+      <a class="leaf" href="#t-ps">s opakovaním<span class="m">P′<sub>k₁,k₂…</sub>(n)</span></a>
+    </div>
+    <div class="col"><b class="c-g">Kombinácie</b><span class="soft">nezáleží na poradí, len skupina</span>
+      <a class="leaf" href="#t-kbez">bez opakovania<span class="m">C<sub>k</sub>(n) = (n nad k)</span></a>
+    </div>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Typ</th><th>Všetky prvky?</th><th>Záleží na poradí?</th><th>Opakujú sa?</th></tr></thead>
+    <tbody>
+      <tr><td><b>Variácie bez opak.</b></td><td class="no">nie</td><td class="yes">áno</td><td class="no">nie</td></tr>
+      <tr><td><b>Variácie s opak.</b></td><td class="soft">(k môže byť aj &gt; n)</td><td class="yes">áno</td><td class="yes">áno</td></tr>
+      <tr><td><b>Permutácie bez opak.</b></td><td class="yes">áno</td><td class="yes">áno</td><td class="no">nie</td></tr>
+      <tr><td><b>Permutácie s opak.</b></td><td class="yes">áno</td><td class="yes">áno</td><td class="yes">áno (prvok je viackrát)</td></tr>
+      <tr><td><b>Kombinácie bez opak.</b></td><td class="no">nie</td><td class="no">nie</td><td class="no">nie</td></tr>
+    </tbody>
+  </table>
+
+  <!-- VARIÁCIE BEZ -->
+  <div class="type-head" id="t-vbez"><h2 class="c-v">Variácie bez opakovania</h2><span class="sym">V<sub>k</sub>(n)</span></div>
+  <p><b>Variácia k-tej triedy z n prvkov</b> je každá <mark>usporiadaná</mark> k-prvková skupina z n prvkov, v ktorej je každý prvok <mark class="p">najviac raz</mark>. „Variácie z n prvkov k-tej triedy.“</p>
+  <div class="qa"><div>Všetky prvky naraz?<b class="no">Nie</b></div><div>Záleží na poradí?<b class="yes">Áno</b></div><div>Môžu sa opakovať?<b class="no">Nie</b></div></div>
+  <div class="formula"><div class="lbl">vzorček</div>
+    <div class="eq">V<sub>k</sub>(n) = <span class="fr"><span>n!</span><span>(n − k)!</span></span> = n · (n − 1) · (n − 2) · … <span class="soft">(k činiteľov)</span></div>
+    <div class="soft">platí k ≤ n</div>
+  </div>
+  <div class="tip"><b>Rýchla cesta:</b> začni od n a násob smerom dole, kým nemáš <b>k</b> čísel. V<sub>3</sub>(28) = 28 · 27 · 26. Hotovo, bez faktoriálov.</div>
+
+  <details class="ex"><summary><b>8 farbičiek, 5 koloniek, farby sa neopakujú.</b> Koľko je možností?<span class="src">z tabule (IV. IST)</span></summary><div class="body">
+    <p>n = 8 (farbičky), k = 5 (kolonky). Záleží na poradí (iná farba v 1. kolonke = iné vyfarbenie), neopakujú sa.</p>
+    <div class="slots"><div class="slot"><i></i><span>8</span></div><span class="op">·</span><div class="slot"><i></i><span>7</span></div><span class="op">·</span><div class="slot"><i></i><span>6</span></div><span class="op">·</span><div class="slot"><i></i><span>5</span></div><span class="op">·</span><div class="slot"><i></i><span>4</span></div></div>
+    <p class="eq">V<sub>5</sub>(8) = <span class="fr"><span>8!</span><span>3!</span></span> = 8 · 7 · 6 · 5 · 4 = <span class="ans">6 720</span></p>
+  </div></details>
+  <details class="ex"><summary><b>IV. IST má 28 žiakov. Volíme predsedu, podpredsedu a pokladníka.</b><span class="src">z tabule</span></summary><div class="body">
+    <p>n = 28, k = 3. Záleží na poradí (byť predseda ≠ byť pokladník), jeden žiak nemôže mať dve funkcie.</p>
+    <p class="eq">V<sub>3</sub>(28) = 28 · 27 · 26 = <span class="ans">19 656</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Číslice 1–9: koľko 3-ciferných čísel, číslice sa neopakujú?</b><span class="src">z tabule + poznámky</span></summary><div class="body">
+    <div class="slots"><div class="slot"><i></i><span>9</span></div><span class="op">·</span><div class="slot"><i></i><span>8</span></div><span class="op">·</span><div class="slot"><i></i><span>7</span></div></div>
+    <p class="eq">V<sub>3</sub>(9) = 9 · 8 · 7 = <span class="ans">504</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Rozvrh: 12 predmetov, v pondelok je 6 hodín, každý predmet max. raz.</b><span class="src">pracovný list Variácie bez opakovania</span></summary><div class="body">
+    <p>n = 12, k = 6. Pri výpočte rozložím 12! tak, aby sa dalo krátiť 6!:</p>
+    <p class="eq">V<sub>6</sub>(12) = <span class="fr"><span>12!</span><span>6!</span></span> = <span class="fr"><span>12 · 11 · 10 · 9 · 8 · 7 · <span class="x">6!</span></span><span><span class="x">6!</span></span></span> = <span class="ans">665 280</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Turnaj: 5 tímov, hrá každý s každým aj odvetu.</b> Koľko zápasov?<span class="src">pracovný list</span></summary><div class="body">
+    <p>Zápas hrajú 2 tímy → k = 2, n = 5. Kvôli odvetám záleží na poradí (A doma proti B ≠ B doma proti A).</p>
+    <p class="eq">V<sub>2</sub>(5) = <span class="fr"><span>5!</span><span>3!</span></span> = 5 · 4 = <span class="ans">20</span></p>
+    <p class="soft">Pozor, v pracovnom liste je preklep „n = 6“. Tímov je 5.</p>
+  </div></details>
+  <details class="ex"><summary><b>Látka so 4 pásmi, máme 10 farieb, každý pás inou farbou.</b><span class="src">z tabule (úloha 10)</span></summary><div class="body">
+    <div class="slots"><div class="slot"><i></i><span>10</span></div><span class="op">·</span><div class="slot"><i></i><span>9</span></div><span class="op">·</span><div class="slot"><i></i><span>8</span></div><span class="op">·</span><div class="slot"><i></i><span>7</span></div></div>
+    <p class="eq">V<sub>4</sub>(10) = 10 · 9 · 8 · 7 = <span class="ans">5 040</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Koľko 4-ciferných čísel bez opakovania z číslic 0–9?</b> (nula nesmie byť na začiatku)<span class="src">pracovný list, úloha 10</span></summary><div class="body">
+    <p>Najprv spočítam všetky štvorice: V<sub>4</sub>(10). Medzi nimi sú aj „čísla“ ako <span class="m">0125</span>, ktoré sú v skutočnosti 3-ciferné. Tie odpočítam: 0 je pevne vpredu a za ňou vyberám 3 z ostatných 9 číslic, teda V<sub>3</sub>(9).</p>
+    <p class="eq">V<sub>4</sub>(10) − V<sub>3</sub>(9) = 10 · 9 · 8 · 7 − 9 · 8 · 7 = 5 040 − 504 = <span class="ans">4 536</span></p>
+    <p>Druhý spôsob čiarkami: na 1. miesto 9 možností (všetko okrem 0), potom 9, 8, 7.</p>
+    <div class="slots"><div class="slot r"><i></i><span>9</span><em>bez 0</em></div><span class="op">·</span><div class="slot"><i></i><span>9</span></div><span class="op">·</span><div class="slot"><i></i><span>8</span></div><span class="op">·</span><div class="slot"><i></i><span>7</span></div></div>
+    <p class="soft">Ak sú v zadaní len číslice 1–9 (bez nuly), je to len V<sub>4</sub>(9) = 9 · 8 · 7 · 6 = 3 024.</p>
+  </div></details>
+  <details class="ex"><summary><b>Číslice 1–9: 5-ciferné čísla deliteľné 2, číslice sa neopakujú.</b><span class="src">z tabule (úloha 7c)</span></summary><div class="body">
+    <p>Začínam od <b>posledného</b> miesta, lebo tam je podmienka: číslo je deliteľné 2, ak končí párnou číslicou. Z 1–9 sú párne 2, 4, 6, 8 → 4 možnosti. Na zvyšné miesta zostáva 8, 7, 6, 5.</p>
+    <div class="slots"><div class="slot"><i></i><span>8</span></div><span class="op">·</span><div class="slot"><i></i><span>7</span></div><span class="op">·</span><div class="slot"><i></i><span>6</span></div><span class="op">·</span><div class="slot"><i></i><span>5</span></div><span class="op">·</span><div class="slot r"><i></i><span>4</span><em>párna</em></div></div>
+    <p class="eq">8 · 7 · 6 · 5 · 4 = <span class="ans">6 720</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Číslice 1–9: 10-ciferné číslo, číslice sa neopakujú?</b><span class="src">z tabule (úloha 7f)</span></summary><div class="body">
+    <p>Mám len 9 rôznych číslic, ale potrebujem 10 miest. Bez opakovania sa to <b>nedá</b> (k &gt; n).</p>
+    <p class="res">0 možností (∅)</p>
+  </div></details>
+
+  <!-- VARIÁCIE S -->
+  <div class="type-head" id="t-vs"><h2 class="c-v">Variácie s opakovaním</h2><span class="sym">V′<sub>k</sub>(n)</span></div>
+  <p>Rovnako ako variácie, len prvky sa <mark>môžu opakovať</mark>. Na každé miesto mám zakaždým všetkých n možností. Preto tu k môže byť aj väčšie ako n.</p>
+  <div class="qa"><div>Všetky prvky naraz?<b class="no">Nie</b></div><div>Záleží na poradí?<b class="yes">Áno</b></div><div>Môžu sa opakovať?<b class="yes">Áno</b></div></div>
+  <div class="formula"><div class="lbl">vzorček</div><div class="eq">V′<sub>k</sub>(n) = n<sup>k</sup></div><div class="soft">n = z koľkých vyberám, k = koľko miest</div></div>
+  <div class="note"><b>Pozor na poradie v mocnine:</b> základ je <b>n</b> (z čoho), exponent je <b>k</b> (koľko miest). 5 farbičiek a 7 koloniek je 5<sup>7</sup>, nie 7<sup>5</sup>.</div>
+
+  <details class="ex"><summary><b>Kód na bicyklový zámok, 3 rady číslic po 10.</b><span class="src">pracovný list, úloha 1</span></summary><div class="body">
+    <div class="slots"><div class="slot"><i></i><span>10</span></div><span class="op">·</span><div class="slot"><i></i><span>10</span></div><span class="op">·</span><div class="slot"><i></i><span>10</span></div></div>
+    <p class="eq">V′<sub>3</sub>(10) = 10<sup>3</sup> = <span class="ans">1 000</span></p>
+    <p class="soft">Pravdepodobnosť, že to niekto uhádne na prvý pokus, je 1 : 1 000.</p>
+  </div></details>
+  <details class="ex"><summary><b>8 farbičiek, 5 koloniek, farby sa môžu opakovať.</b><span class="src">z tabule (1b)</span></summary><div class="body">
+    <div class="slots"><div class="slot"><i></i><span>8</span></div><span class="op">·</span><div class="slot"><i></i><span>8</span></div><span class="op">·</span><div class="slot"><i></i><span>8</span></div><span class="op">·</span><div class="slot"><i></i><span>8</span></div><span class="op">·</span><div class="slot"><i></i><span>8</span></div></div>
+    <p class="eq">V′<sub>5</sub>(8) = 8<sup>5</sup> = <span class="ans">32 768</span></p>
+  </div></details>
+  <details class="ex"><summary><b>5 farbičiek, 7 koloniek, s opakovaním.</b><span class="src">z tabule</span></summary><div class="body">
+    <p class="eq">V′<sub>7</sub>(5) = 5<sup>7</sup> = <span class="ans">78 125</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Z číslic 2, 3, 7, 8 vytvor 5-miestne čísla s opakovaním.</b><span class="src">z tabule</span></summary><div class="body">
+    <p>n = 4 (číslice), k = 5 (miesta). k &gt; n nevadí, lebo sa opakujú.</p>
+    <p class="eq">V′<sub>5</sub>(4) = 4<sup>5</sup> = <span class="ans">1 024</span></p>
+    <p>Podobne z 1, 2, 3, 4 dvojciferné: V′<sub>2</sub>(4) = 4<sup>2</sup> = 16.</p>
+  </div></details>
+  <details class="ex"><summary><b>Heslo do PC má 8 znakov.</b> Malé písmená (24), veľké (24), číslice (10), znaky (6).<span class="src">z tabule (úloha 6)</span></summary><div class="body">
+    <p>Na každé miesto môžem dať ktorýkoľvek znak: n = 24 + 24 + 10 + 6 = 64. (Sčítam, lebo na jedno miesto dám malé <i>alebo</i> veľké <i>alebo</i> číslicu…)</p>
+    <p class="eq">V′<sub>8</sub>(64) = <span class="ans">64<sup>8</sup></span></p>
+    <p class="soft">V starších poznámkach je verzia s 68 znakmi → 68<sup>8</sup>. Princíp je rovnaký.</p>
+  </div></details>
+  <details class="ex"><summary><b>Číslice 1–9: koľko 6-ciferných čísel s opakovaním?</b><span class="src">pracovný list, úloha 3</span></summary><div class="body">
+    <p class="eq">V′<sub>6</sub>(9) = 9<sup>6</sup> = <span class="ans">531 441</span></p>
+    <p><b>Ak by boli číslice 0–9</b>, musím odpočítať tie, čo začínajú nulou (0 vpredu, zvyšných 5 miest ľubovoľne):</p>
+    <p class="eq">V′<sub>6</sub>(10) − V′<sub>5</sub>(10) = 10<sup>6</sup> − 10<sup>5</sup> = 900 000</p>
+    <p class="soft">Rovnaký príklad je v pracovnom liste s telefónnymi číslami: 6-miestne, nezačínajú nulou → 900 000.</p>
+  </div></details>
+  <details class="ex"><summary><b>Číslice 1–9: 6-ciferné, deliteľné 5, s opakovaním.</b><span class="src">z tabule (7d)</span></summary><div class="body">
+    <p>Deliteľné 5 = končí na 0 alebo 5. Nula medzi 1–9 nie je, takže na konci môže byť len 5 → 1 možnosť.</p>
+    <div class="slots"><div class="slot"><i></i><span>9</span></div><span class="op">·</span><div class="slot"><i></i><span>9</span></div><span class="op">·</span><div class="slot"><i></i><span>9</span></div><span class="op">·</span><div class="slot"><i></i><span>9</span></div><span class="op">·</span><div class="slot"><i></i><span>9</span></div><span class="op">·</span><div class="slot r"><i></i><span>1</span><em>pätka</em></div></div>
+    <p class="eq">9<sup>5</sup> · 1 = <span class="ans">59 049</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Poznávacie značky: 3 písmená (24) a 2 čísla (10).</b><span class="src">pracovný list, úloha 9</span></summary><div class="body">
+    <p>Písmená a čísla sú dve samostatné časti, ktoré nastávajú <i>zároveň</i> → vynásobím.</p>
+    <div class="slots"><div class="slot o"><i></i><span>24</span></div><span class="op">·</span><div class="slot o"><i></i><span>24</span></div><span class="op">·</span><div class="slot o"><i></i><span>24</span></div><span class="op">·</span><div class="slot"><i></i><span>10</span></div><span class="op">·</span><div class="slot"><i></i><span>10</span></div></div>
+    <p class="eq">V′<sub>3</sub>(24) · V′<sub>2</sub>(10) = 24<sup>3</sup> · 10<sup>2</sup> = <span class="ans">1 382 400</span></p>
+    <p>Na hodine sme menili zadanie:</p>
+    <ul>
+      <li>4 písmená a 3 čísla: 24<sup>4</sup> · 10<sup>3</sup> = 331 776 000</li>
+      <li>3 čísla a 2 písmená: 10<sup>3</sup> · 24<sup>2</sup> = 576 000</li>
+      <li>ŠPZ „BA“ + 3 čísla + 2 písmená (27 písmen): 10<sup>3</sup> · 27<sup>2</sup> = 729 000</li>
+    </ul>
+  </div></details>
+  <details class="ex"><summary><b>Päťciferné čísla väčšie ako 30 000 z číslic 0, 1, 2, 3.</b><span class="src">pracovný list Variácie s opakovaním</span></summary><div class="body">
+    <p>Aby bolo číslo &gt; 30 000, na prvom mieste musí byť 3. Na zvyšné 4 miesta hocičo zo 4 číslic: V′<sub>4</sub>(4) = 4<sup>4</sup> = 256. Lenže medzi nimi je aj 30 000, ktoré nie je <i>väčšie</i> → odpočítam ho.</p>
+    <p class="eq">256 − 1 = <span class="ans">255</span></p>
+  </div></details>
+
+  <!-- PERMUTÁCIE BEZ -->
+  <div class="type-head" id="t-pbez"><h2 class="c-o">Permutácie bez opakovania</h2><span class="sym">P(n)</span></div>
+  <p>Permutácia je usporiadanie <mark>všetkých</mark> n prvkov. „Permutovať“ znamená obmieňať, teda prehadzovať poradie. Je to vlastne variácia, kde k = n.</p>
+  <div class="qa"><div>Všetky prvky naraz?<b class="yes">Áno</b></div><div>Záleží na poradí?<b class="yes">Áno</b></div><div>Môžu sa opakovať?<b class="no">Nie</b></div></div>
+  <div class="formula"><div class="lbl">vzorček</div><div class="eq">P(n) = n! = n · (n − 1) · … · 2 · 1</div></div>
+  <p>Napríklad z prvkov 1, 2, 3 sú permutácie: (1,2,3), (1,3,2), (2,1,3), (2,3,1), (3,1,2), (3,2,1). Spolu 3! = 6.</p>
+
+  <details class="ex"><summary><b>8 plavcov a 8 dráh.</b><span class="src">z tabule (5a)</span></summary><div class="body">
+    <div class="slots"><div class="slot"><i></i><span>8</span></div><span class="op">·</span><div class="slot"><i></i><span>7</span></div><span class="op">·</span><div class="slot"><i></i><span>6</span></div><span class="op">·</span><div class="slot"><i></i><span>5</span></div><span class="op">·</span><div class="slot"><i></i><span>4</span></div><span class="op">·</span><div class="slot"><i></i><span>3</span></div><span class="op">·</span><div class="slot"><i></i><span>2</span></div><span class="op">·</span><div class="slot"><i></i><span>1</span></div></div>
+    <p class="eq">P(8) = 8! = <span class="ans">40 320</span></p>
+  </div></details>
+  <details class="ex"><summary><b>6 bežcov do 6 dráh.</b><span class="src">poznámky</span></summary><div class="body"><p class="eq">P(6) = 6! = <span class="ans">720</span></p></div></details>
+  <details class="ex"><summary><b>8 dráh, plavec z ČR a zo SR musia byť vedľa seba.</b><span class="src">z tabule (5b)</span></summary><div class="body">
+    <p>Trik: dvojicu ČR+SR zlepím do <b>jedného balíka</b>. Potom usporadúvam 7 vecí (balík + 6 plavcov) → 7!. Ale v balíku môžu byť v poradí ČR·SR alebo SR·ČR → ×2.</p>
+    <p class="eq">2 · 7! = 2 · 5 040 = <span class="ans">10 080</span></p>
+    <p class="soft">To isté v kine: 5 ľudí, M + D chcú sedieť vedľa seba → 2 · 4! = 48.</p>
+  </div></details>
+  <details class="ex"><summary><b>Koľko päťciferných čísel z 1, 2, 3, 4, 5 (každá raz)? Koľko z nich začína 5?</b><span class="src">pracovný list Permutácie</span></summary><div class="body">
+    <p class="eq">P(5) = 5! = <span class="ans">120</span></p>
+    <p>Ak začína 5, prvé miesto je pevné a prehadzujem len 1, 2, 3, 4:</p>
+    <p class="eq">5 _ _ _ _ → P(4) = 4! = <span class="ans">24</span></p>
+  </div></details>
+  <details class="ex"><summary><b>V urne je 6 lístkov, ťahám všetky postupne. Koľko poradí?</b><span class="src">pracovný list</span></summary><div class="body"><p class="eq">P(6) = 6! = <span class="ans">720</span></p><p>A 7 detí do radu: P(7) = 7! = 5 040.</p></div></details>
+
+  <!-- PERMUTÁCIE S -->
+  <div class="type-head" id="t-ps"><h2 class="c-o">Permutácie s opakovaním</h2><span class="sym">P′<sub>k₁,k₂,…</sub>(n)</span></div>
+  <p>Používam všetky prvky, ale niektoré sú <mark>rovnaké</mark> (napr. písmeno A je v slove 3×). Prehodenie dvoch rovnakých písmen nedá nové slovo, preto delím počtom ich prehodení.</p>
+  <div class="formula"><div class="lbl">vzorček</div>
+    <div class="eq">P′<sub>k₁,k₂,…</sub>(n) = <span class="fr"><span>n!</span><span>k₁! · k₂! · k₃! · …</span></span></div>
+    <div class="soft">k₁ + k₂ + k₃ + … = n &nbsp;(spočítaj kontrolu!)</div>
+  </div>
+  <div class="tip"><b>Postup:</b> n = koľko je znakov spolu. Potom pre každý <b>rôzny</b> znak napíš, koľkokrát tam je. Jednotky (1!) môžeš pokojne vynechať, 1! = 1.</div>
+
+  <details class="ex"><summary><b>Číslice 2, 2, 3, 7, 7: koľko 5-ciferných čísel?</b><span class="src">z tabule</span></summary><div class="body">
+    <p>n = 5; dvojka 2× (k₁ = 2), trojka 1× (k₂ = 1), sedmička 2× (k₃ = 2). Kontrola: 2 + 1 + 2 = 5 ✓</p>
+    <p class="eq">P′<sub>2,1,2</sub>(5) = <span class="fr"><span>5!</span><span>2! · 1! · 2!</span></span> = <span class="fr"><span>120</span><span>4</span></span> = <span class="ans">30</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Číslo 7744455: koľko rôznych čísel z jeho číslic?</b><span class="src">z tabule (1)</span></summary><div class="body">
+    <p>n = 7; 7 je 2×, 4 je 3×, 5 je 2×.</p>
+    <p class="eq">P′<sub>2,3,2</sub>(7) = <span class="fr"><span>7!</span><span>2! · 3! · 2!</span></span> = <span class="fr"><span>7 · 6 · 5 · 4 · <span class="x">3!</span></span><span><span class="x">3!</span> · 2 · 2</span></span> = 7 · 6 · 5 = <span class="ans">210</span></p>
+  </div></details>
+  <details class="ex"><summary><b>ABBA</b><span class="src">z tabule (2)</span></summary><div class="body"><p class="eq">P′<sub>2,2</sub>(4) = <span class="fr"><span>4!</span><span>2! · 2!</span></span> = <span class="fr"><span>24</span><span>4</span></span> = <span class="ans">6</span></p></div></details>
+  <details class="ex"><summary><b>MATEMATIKA</b><span class="src">z tabule (3) + pracovný list</span></summary><div class="body">
+    <p>n = 10; A 3×, M 2×, T 2×, E, I, K po 1×. Kontrola: 3 + 2 + 2 + 1 + 1 + 1 = 10 ✓</p>
+    <p class="eq">P′<sub>3,2,2,1,1,1</sub>(10) = <span class="fr"><span>10!</span><span>3! · 2! · 2!</span></span> = <span class="fr"><span>3 628 800</span><span>24</span></span> = <span class="ans">151 200</span></p>
+  </div></details>
+  <details class="ex"><summary><b>ABRAKADABRA</b> (aj nezmyselné slová)<span class="src">pracovný list, úloha 6</span></summary><div class="body">
+    <p>n = 11; A 5×, B 2×, R 2×, K 1×, D 1×.</p>
+    <p class="eq">P′<sub>5,2,2,1,1</sub>(11) = <span class="fr"><span>11!</span><span>5! · 2! · 2!</span></span> = <span class="fr"><span>39 916 800</span><span>480</span></span> = <span class="ans">83 160</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Číslice 3, 3, 5, 5, 5: koľko 5-ciferných čísel?</b><span class="src">pracovný list, úloha 7</span></summary><div class="body"><p class="eq">P′<sub>2,3</sub>(5) = <span class="fr"><span>5!</span><span>2! · 3!</span></span> = <span class="fr"><span>120</span><span>12</span></span> = <span class="ans">10</span></p></div></details>
+  <details class="ex"><summary><b>PRAHA a MISSISSIPPI</b><span class="src">pracovný list Permutácie</span></summary><div class="body">
+    <p class="eq">PRAHA: P′<sub>2,1,1,1</sub>(5) = <span class="fr"><span>5!</span><span>2!</span></span> = <span class="ans">60</span></p>
+    <p class="eq">MISSISSIPPI: n = 11; S 4×, I 4×, P 2×, M 1× → <span class="fr"><span>11!</span><span>4! · 4! · 2!</span></span> = <span class="ans">34 650</span></p>
+    <p class="soft">V pracovnom liste je pri MISSISSIPPI preklep 340 650. Správne je 34 650.</p>
+  </div></details>
+
+  <!-- KOMBINÁCIE -->
+  <div class="type-head" id="t-kbez"><h2 class="c-g">Kombinácie bez opakovania</h2><span class="sym">C<sub>k</sub>(n)</span></div>
+  <p><b>Kombinácia k-tej triedy z n prvkov</b> je každá k-prvková <mark>podmnožina</mark>. Dvojice, trojice, …, n-tice, pri ktorých <mark class="p">nezáleží na poradí</mark> prvkov. Trojica {Adam, Boris, Cyril} je tá istá ako {Cyril, Adam, Boris}.</p>
+  <div class="qa"><div>Všetky prvky naraz?<b class="no">Nie</b></div><div>Záleží na poradí?<b class="no">Nie</b></div><div>Môžu sa opakovať?<b class="no">Nie</b></div></div>
+  <div class="formula"><div class="lbl">vzorček</div>
+    <div class="eq">C<sub>k</sub>(n) = <span class="fr"><span>n!</span><span>(n − k)! · k!</span></span> = <span style="display:inline-flex;align-items:center;font-size:1.1em">(<span class="fr" style="font-size:.9em"><span style="border:0">n</span><span>k</span></span>)</span></div>
+    <div class="soft">čítame „n nad k“ (kombinačné číslo), k ≤ n</div>
+  </div>
+  <div class="tip"><b>Vzťah s variáciami:</b> C<sub>k</sub>(n) = <span class="fr"><span>V<sub>k</sub>(n)</span><span>k!</span></span>. Najprv spočítam s poradím, potom vydelím počtom poradí (k!), lebo poradie ma nezaujíma. Napr. C<sub>3</sub>(10) = <span class="fr"><span>10 · 9 · 8</span><span>3 · 2 · 1</span></span> = 120.</div>
+  <div class="tip"><b>Šikovné vlastnosti:</b> C<sub>k</sub>(n) = C<sub>n−k</sub>(n) (vybrať 4 do súťaže = vybrať 24, čo nejdú) · C<sub>1</sub>(n) = n · C<sub>2</sub>(n) = <span class="fr"><span>n(n − 1)</span><span>2</span></span> · C<sub>0</sub>(n) = C<sub>n</sub>(n) = 1.</div>
+
+  <details class="ex"><summary><b>IV. IST, 28 žiakov, na súťaž AHY vyberáme 4.</b><span class="src">z tabule</span></summary><div class="body">
+    <p>n = 28, k = 4. Poradie nehrá rolu, štvorica je štvorica.</p>
+    <p class="eq">C<sub>4</sub>(28) = <span class="fr"><span>28!</span><span>24! · 4!</span></span> = <span class="fr"><span>28 · 27 · 26 · 25</span><span>4 · 3 · 2 · 1</span></span> = <span class="fr"><span>491 400</span><span>24</span></span> = <span class="ans">20 475</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Výtvarná súťaž: vybrať štvoricu z 33 výkresov.</b><span class="src">pracovný list, úloha 2</span></summary><div class="body"><p class="eq">C<sub>4</sub>(33) = <span class="fr"><span>33!</span><span>29! · 4!</span></span> = <span class="fr"><span>33 · 32 · 31 · 30</span><span>24</span></span> = <span class="ans">40 920</span></p></div></details>
+  <details class="ex"><summary><b>Športka: 6 čísel zo 49.</b><span class="src">z tabule (5) + pracovný list</span></summary><div class="body">
+    <p class="eq">C<sub>6</sub>(49) = <span class="fr"><span>49!</span><span>43! · 6!</span></span> = <span class="fr"><span>49 · 48 · 47 · 46 · 45 · 44</span><span>6 · 5 · 4 · 3 · 2 · 1</span></span> = 49 · 8 · 47 · 23 · 3 · 11 = <span class="ans">13 983 816</span></p>
+    <p class="soft">Krátenie ako na tabuli: 48 : 6 = 8, 46 : 2 = 23, 45 : (5 · 3) = 3, 44 : 4 = 11. Šanca na výhru je 1 : 13 983 816.</p>
+  </div></details>
+  <details class="ex"><summary><b>12 chlapcov a 10 dievčat: zmiešané skupiny</b><span class="src">z tabule (4)</span></summary><div class="body">
+    <p>Chlapcov vyberám z 12, dievčatá z 10. Oboje naraz → <b>vynásobím</b>.</p>
+    <table class="tbl"><tbody>
+      <tr><td>a) trojica 2 CH + 1 D</td><td>C<sub>2</sub>(12) · C<sub>1</sub>(10) = 66 · 10</td><td><span class="ans">660</span></td></tr>
+      <tr><td>b) trojica 2 D + 1 CH</td><td>C<sub>1</sub>(12) · C<sub>2</sub>(10) = 12 · 45</td><td><span class="ans">540</span></td></tr>
+      <tr><td>c) štvorica 2 CH + 2 D</td><td>C<sub>2</sub>(12) · C<sub>2</sub>(10) = 66 · 45</td><td><span class="ans">2 970</span></td></tr>
+      <tr><td>d) pätica 3 CH + 2 D</td><td>C<sub>3</sub>(12) · C<sub>2</sub>(10) = 220 · 45</td><td><span class="ans">9 900</span></td></tr>
+    </tbody></table>
+  </div></details>
+  <details class="ex"><summary><b>Trieda 3.A: 18 dievčat, 10 chlapcov. Skupina 3 D + 1 CH.</b><span class="src">pracovný list, úloha 5</span></summary><div class="body">
+    <p class="eq">C<sub>3</sub>(18) · C<sub>1</sub>(10) = <span class="fr"><span>18 · 17 · 16</span><span>6</span></span> · 10 = 816 · 10 = <span class="ans">8 160</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Pár chlapec + dievča: 7 chlapcov, 9 dievčat.</b><span class="src">pracovný list, úloha 11</span></summary><div class="body">
+    <p class="eq">C<sub>1</sub>(7) · C<sub>1</sub>(9) = 7 · 9 = <span class="ans">63</span></p>
+    <p class="soft">Rovnako 12 D a 18 CH → 18 · 12 = 216 párov; 5 chlapcov a 13 dievčat → 65.</p>
+  </div></details>
+  <details class="ex"><summary><b>Geometria: úsečky, trojuholníky, priamky</b><span class="src">pracovný list Kombinácie</span></summary><div class="body">
+    <p><b>6 bodov, žiadne 3 na priamke, koľko úsečiek?</b> Úsečka = dvojica bodov, AB = BA.</p>
+    <p class="eq">C<sub>2</sub>(6) = <span class="fr"><span>6 · 5</span><span>2</span></span> = <span class="ans">15</span></p>
+    <p><b>9 bodov na kružnici, koľko trojuholníkov?</b></p>
+    <p class="eq">C<sub>3</sub>(9) = <span class="fr"><span>9 · 8 · 7</span><span>6</span></span> = <span class="ans">84</span></p>
+    <p><b>6 bodov, z toho 3 ležia na jednej priamke, koľko priamok?</b> Všetky dvojice mínus dvojice z tých 3 bodov (tie dávajú len jednu priamku), plus tá jedna priamka.</p>
+    <p class="eq">C<sub>2</sub>(6) − C<sub>2</sub>(3) + 1 = 15 − 3 + 1 = <span class="ans">13</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Šachovnica 8×8: a) trojica políčok, b) trojica, ktorá neleží v jednom stĺpci</b><span class="src">pracovný list Kombinácie</span></summary><div class="body">
+    <p class="eq">a) C<sub>3</sub>(64) = <span class="fr"><span>64 · 63 · 62</span><span>6</span></span> = <span class="ans">41 664</span></p>
+    <p>b) Od všetkých odpočítam „zlé“ trojice. V jednom stĺpci (8 políčok) je C<sub>3</sub>(8) = 56 trojíc, stĺpcov je 8.</p>
+    <p class="eq">C<sub>3</sub>(64) − 8 · C<sub>3</sub>(8) = 41 664 − 448 = <span class="ans">41 216</span></p>
+  </div></details>
+
+  <h2 style="margin-top:46px"><span class="hl">Triky, čo sa opakujú v písomkách</span></h2>
+  <div class="note"><b>Nula na začiatku.</b> Ak sú v zadaní číslice s nulou, číslo nesmie začínať 0. Buď začni čiarkou bez nuly (9 namiesto 10), alebo spočítaj všetko a odpočítaj tie s nulou vpredu.</div>
+  <div class="note"><b>Deliteľnosť.</b> Deliteľné 2 → posledná číslica párna. Deliteľné 5 → posledná je 0 alebo 5. Vždy začni vypĺňať <b>posledné miesto</b>, kde je podmienka.</div>
+  <div class="note"><b>„Musia byť vedľa seba“.</b> Zlep ich do jedného balíka, usporiadaj balík s ostatnými a vynásob počtom poradí vnútri balíka.</div>
+  <div class="note"><b>„Aspoň jeden“.</b> Najľahšie je spočítať <i>všetky</i> možnosti a odpočítať tie, kde nie je <i>žiadny</i>. (Doplnok.)</div>
+  <div class="note"><b>„Najviac dva“</b> = 0 alebo 1 alebo 2 → spočítaj každý prípad zvlášť a sčítaj.</div>
+  <div class="note"><b>Delenie na dve rovnaké skupiny.</b> 12 hráčov do dvoch šestíc: C<sub>6</sub>(12) = 924, ale vydeliť 2, lebo družstvo A + B je to isté rozdelenie ako B + A → 462.</div>
+</section>
+
+<!-- ===================== ROZOZNAJ ===================== -->
+<section class="view" id="v-rozoznaj">
+  <h2><span class="hl">Ako zistím, ktorý vzorec?</span></h2>
+  <p>Najväčší problém na písomke nie je vypočítať, ale <b>vybrať správny typ</b>. Polož si tri otázky v tomto poradí. Skús si to na ľubovoľnom príklade:</p>
+
+  <div class="wizard" id="wiz" aria-live="polite"></div>
+
+  <h3>Kľúčové slová v zadaní</h3>
+  <table class="tbl"><thead><tr><th>V zadaní je…</th><th>Väčšinou to je</th></tr></thead><tbody>
+    <tr><td>„usporiadať“, „do radu“, „všetci“, „prehádzať“, „dráhy pre všetkých“</td><td><b class="c-o">Permutácie</b> P(n)</td></tr>
+    <tr><td>slovo z písmen, kde sa písmeno opakuje (ABBA, MATEMATIKA), číslice ako 3,3,5,5,5</td><td><b class="c-o">Permutácie s opak.</b></td></tr>
+    <tr><td>„predseda, podpredseda“, „1., 2., 3. miesto“, „rozvrh“, „čísla, číslice sa neopakujú“</td><td><b class="c-v">Variácie bez opak.</b></td></tr>
+    <tr><td>„kód“, „PIN“, „heslo“, „ŠPZ“, „môžu sa opakovať“, „s opakovaním“</td><td><b class="c-v">Variácie s opak.</b> n<sup>k</sup></td></tr>
+    <tr><td>„vybrať skupinu / dvojicu / trojicu / štvoricu“, „družstvo“, „športka“, „úsečky“, „trojuholníky“</td><td><b class="c-g">Kombinácie</b> C<sub>k</sub>(n)</td></tr>
+  </tbody></table>
+
+  <div class="tip"><b>Test „prehodím dvoch“:</b> Vyber si dve veci zo svojho výberu a vymeň ich. Vznikla iná možnosť? (Iné číslo 12 → 21, iný predseda.) → <b>záleží na poradí</b>. Zostalo to isté? (Tá istá trojica do súťaže.) → <b>nezáleží</b>, sú to kombinácie.</div>
+
+  <h3>Rýchly tréning: aký je to typ?</h3>
+  <p class="soft">Klikni na odpoveď. Ide len o typ, nič nepočítaj.</p>
+  <div id="sorter"></div>
+</section>
+
+<!-- ===================== FAKTORIÁL ===================== -->
+<section class="view" id="v-faktorial">
+  <h2><span class="hl">Faktoriál</span></h2>
+  <div class="formula"><div class="lbl">definícia</div>
+    <div class="eq">n! = 1 · 2 · 3 · … · (n − 1) · n</div>
+    <div class="eq"><b class="c-r">0! = 1</b> &nbsp;·&nbsp; 1! = 1</div>
+    <div class="soft">čítame „n faktoriál“; faktoriál je len pre celé čísla ≥ 0</div>
+  </div>
+  <p>Faktoriál rastie šialene rýchlo. 22! má už 22 cifier (≈ 1,124 · 10<sup>21</sup>). Preto ho na písomke takmer nikdy nevypočítavaš celý, ale <b>krátiš</b>.</p>
+  <div class="facts" id="facts"></div>
+
+  <h3>Hlavný trik: rozpisovanie smerom dole</h3>
+  <p>Väčší faktoriál vieš rozpísať tak, aby sa v ňom objavil menší:</p>
+  <div class="formula" style="border-color:var(--blue)"><div class="lbl" style="color:var(--blue)">rozpis</div>
+    <div class="eq">n! = n · (n − 1)! = n · (n − 1) · (n − 2)!</div>
+    <div class="eq">(n + 2)! = (n + 2) · (n + 1) · n!</div>
+    <div class="eq">10! = 10 · 9 · 8 · 7!</div>
+  </div>
+  <div class="axis" aria-hidden="true">
+    <span class="arrow" style="left:22%">← len na menšie</span>
+    <div class="ln"></div>
+    <div class="tk" style="left:6%">n−2</div><div class="tk" style="left:28%">n−1</div><div class="tk" style="left:50%">n</div><div class="tk" style="left:72%">n+1</div><div class="tk" style="left:94%">n+2</div>
+  </div>
+  <p>Na číselnej osi z tabule: z (n + 2)! sa vieš dostať k n! (rozpíšeš ho), ale z n! k (n + 2)! nie. Rozpisuješ teda vždy <b>ten väčší</b>, kým sa nezhoduje s menším.</p>
+  <div class="note"><b>Pozor:</b> (n + 1)! ≠ n! + 1 a (2n)! ≠ 2 · n!. A <span class="fr"><span>n!</span><span>k!</span></span> nie je (n : k)!. Faktoriál sa nedá „rozdeliť“ ani „roznásobiť“, len rozpísať.</div>
+
+  <h3>1. Krátenie čísel</h3>
+  <details class="ex" open><summary><b><span class="fr"><span>10!</span><span>7!</span></span>, <span class="fr"><span>12!</span><span>10!</span></span>, <span class="fr"><span>16!</span><span>14!</span></span></b><span class="src">poznámky</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span>10!</span><span>7!</span></span> = <span class="fr"><span>10 · 9 · 8 · <span class="x">7!</span></span><span><span class="x">7!</span></span></span> = <span class="ans">720</span> &nbsp;&nbsp; <span class="fr"><span>12!</span><span>10!</span></span> = 12 · 11 = <span class="ans">132</span> &nbsp;&nbsp; <span class="fr"><span>16!</span><span>14!</span></span> = 16 · 15 = <span class="ans">240</span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>11! · 4!</span><span>15!</span></span></b><span class="src">poznámky</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span><span class="x">11!</span> · 4 · 3 · 2 · 1</span><span>15 · 14 · 13 · 12 · <span class="x">11!</span></span></span> = <span class="fr"><span>24</span><span>32 760</span></span> = <span class="ans"><span class="fr"><span>1</span><span>1365</span></span></span></p>
+    <p class="soft">Krátenie: 4·3 so 12, 2 so 14 (ostane 7) → <span class="fr"><span>1</span><span>15 · 7 · 13</span></span> = <span class="fr"><span>1</span><span>1365</span></span>.</p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>20!</span><span>15! · 3! · 2!</span></span> a <span class="fr"><span>19!</span><span>15! · 4!</span></span></b><span class="src">poznámky</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span>20 · 19 · 18 · 17 · 16 · <span class="x">15!</span></span><span><span class="x">15!</span> · 6 · 2</span></span> = 20 · 19 · 3 · 17 · 8 = <span class="ans">155 040</span></p>
+    <p class="eq"><span class="fr"><span>19 · 18 · 17 · 16 · <span class="x">15!</span></span><span><span class="x">15!</span> · 24</span></span> = 19 · 3 · 17 · 4 = <span class="ans">3 876</span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>17! · 2! · 2!</span><span>21!</span></span></b><span class="src">poznámky</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span><span class="x">17!</span> · 2 · 2</span><span>21 · 20 · 19 · 18 · <span class="x">17!</span></span></span> = <span class="fr"><span>4</span><span>143 640</span></span> = <span class="ans"><span class="fr"><span>1</span><span>35 910</span></span></span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>40!</span><span>37! · 3!</span></span> a <span class="fr"><span>11!</span><span>12!</span></span></b><span class="src">poznámky</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span>40 · 39 · 38 · <span class="x">37!</span></span><span><span class="x">37!</span> · 6</span></span> = 20 · 13 · 38 = <span class="ans">9 880</span> &nbsp;&nbsp; <span class="fr"><span><span class="x">11!</span></span><span>12 · <span class="x">11!</span></span></span> = <span class="ans"><span class="fr"><span>1</span><span>12</span></span></span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>12!</span><span>8! · 4!</span></span> a <span class="fr"><span>24! · 0! · 6!</span><span>23! · 7!</span></span></b><span class="src">pracovný list, úlohy 16 a 24</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span>12 · 11 · 10 · 9 · <span class="x">8!</span></span><span><span class="x">8!</span> · 24</span></span> = <span class="fr"><span>11 880</span><span>24</span></span> = <span class="ans">495</span></p>
+    <p class="eq"><span class="fr"><span>24 · <span class="x">23!</span> · 1 · <span class="x">6!</span></span><span><span class="x">23!</span> · 7 · <span class="x">6!</span></span></span> = <span class="ans"><span class="fr"><span>24</span><span>7</span></span></span> &nbsp;<span class="soft">(0! = 1)</span></p>
+  </div></details>
+
+  <h3>2. Súčet a rozdiel: vyber menší faktoriál pred zátvorku</h3>
+  <p>Faktoriály sa nedajú sčítať priamo. Väčší rozpíšeš na menší a ten <b>vyberieš pred zátvorku</b>.</p>
+  <div class="formula" style="border-color:var(--orange)"><div class="lbl" style="color:var(--orange)">príklad</div>
+    <div class="eq"><span class="fr"><span>9! + 8!</span><span>9! − 8!</span></span> = <span class="fr"><span>9 · 8! + 8!</span><span>9 · 8! − 8!</span></span> = <span class="fr"><span><span class="x">8!</span> (9 + 1)</span><span><span class="x">8!</span> (9 − 1)</span></span> = <span class="fr"><span>10</span><span>8</span></span> = <span class="ans"><span class="fr"><span>5</span><span>4</span></span></span></div>
+  </div>
+  <details class="ex"><summary><b><span class="fr"><span>7! + 5!</span><span>5!</span></span> a <span class="fr"><span>6! − 5!</span><span>5!</span></span></b><span class="src">pracovný list, úlohy 19–20</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span>7 · 6 · 5! + 5!</span><span>5!</span></span> = <span class="fr"><span><span class="x">5!</span> (42 + 1)</span><span><span class="x">5!</span></span></span> = <span class="ans">43</span> &nbsp;&nbsp; <span class="fr"><span>6 · 5! − 5!</span><span>5!</span></span> = 6 − 1 = <span class="ans">5</span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>11!</span><span>12! + 11!</span></span> a <span class="fr"><span>8! + 7!</span><span>8! − 7!</span></span></b><span class="src">pracovný list, úlohy 21–22</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span>11!</span><span>11! (12 + 1)</span></span> = <span class="ans"><span class="fr"><span>1</span><span>13</span></span></span> &nbsp;&nbsp; <span class="fr"><span>7! (8 + 1)</span><span>7! (8 − 1)</span></span> = <span class="ans"><span class="fr"><span>9</span><span>7</span></span></span></p>
+  </div></details>
+  <details class="ex"><summary><b>5! + 0! − 3! + 4!</b> a <b>4! − (2 · 0,5)! + 0! + 3!</b><span class="src">pracovný list 18 + poznámky</span></summary><div class="body">
+    <p class="eq">120 + 1 − 6 + 24 = <span class="ans">139</span></p>
+    <p class="eq">24 − 1! + 1 + 6 = 24 − 1 + 1 + 6 = <span class="ans">30</span> &nbsp;<span class="soft">(2 · 0,5 = 1, takže (1)! = 1)</span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>1</span><span>11!</span></span> + <span class="fr"><span>2</span><span>12!</span></span></b> a <b><span class="fr"><span>2</span><span>8!</span></span> − <span class="fr"><span>3</span><span>7!</span></span></b><span class="src">pracovný list 17 + poznámky</span></summary><div class="body">
+    <p>Spoločný menovateľ je <b>väčší</b> faktoriál. Menší zlomok rozšírim tým, čo mu chýba (12! = 12 · 11!):</p>
+    <p class="eq"><span class="fr"><span>12 · 1</span><span>12!</span></span> + <span class="fr"><span>2</span><span>12!</span></span> = <span class="ans"><span class="fr"><span>14</span><span>12!</span></span></span></p>
+    <p class="eq"><span class="fr"><span>2</span><span>8!</span></span> − <span class="fr"><span>3 · 8</span><span>8!</span></span> = <span class="fr"><span>2 − 24</span><span>8!</span></span> = <span class="ans"><span class="fr"><span>−22</span><span>8!</span></span></span></p>
+  </div></details>
+  <details class="ex"><summary><b>Ktoré je väčšie? X = 17! + 20!, Y = 18! + 19!</b><span class="src">pracovný list, úloha 23</span></summary><div class="body">
+    <p>Upravím obe na rovnaký (najmenší) faktoriál 17!:</p>
+    <p class="eq">X = 17! + 20 · 19 · 18 · 17! = 17! · (1 + 6 840) = <b>17! · 6 841</b></p>
+    <p class="eq">Y = 18 · 17! + 19 · 18 · 17! = 17! · (18 + 342) = <b>17! · 360</b></p>
+    <p class="res">X &gt; Y</p>
+    <p class="soft">Rovnako dobrovoľná DÚ: x = 45! + 48! = 45! · 103 777, y = 46! + 47! = 45! · 2 208 → x je väčšie. A x = 51! + 54! = 51! · 148 825, y = 52! + 53! = 51! · 2 808.</p>
+  </div></details>
+  <details class="ex"><summary><b>10! − 9! + 8! − 7! + 6! − 5! + 4! − 3! + 2! − 1! + 0!</b><span class="src">dobrovoľná DÚ</span></summary><div class="body">
+    <p>Spáruj dvojice a z každej vyber menší faktoriál: 10! − 9! = 9! (10 − 1) = 9! · 9 atď.</p>
+    <p class="eq">9! · 9 + 7! · 7 + 5! · 5 + 3! · 3 + 1! · 1 + 0!</p>
+    <p class="eq">= 3 265 920 + 35 280 + 600 + 18 + 1 + 1 = <span class="ans">3 301 820</span></p>
+  </div></details>
+
+  <h3>3. Výrazy s n</h3>
+  <p>Postup je rovnaký ako s číslami. Spoločný menovateľ = <b>najväčší faktoriál</b>, ostatné zlomky rozšíriš tým, čo im chýba. Na konci roznásobíš čitateľa a skrátiš.</p>
+  <details class="ex" open><summary><b><span class="fr"><span>n!</span><span>(n + 1)!</span></span> a <span class="fr"><span>(n + 2)!</span><span>(n + 1)!</span></span></b><span class="src">tabuľa, úlohy 1–2</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span><span class="x">n!</span></span><span>(n + 1) · <span class="x">n!</span></span></span> = <span class="ans"><span class="fr"><span>1</span><span>n + 1</span></span></span> &nbsp;&nbsp; <span class="fr"><span>(n + 2) · <span class="x">(n + 1)!</span></span><span><span class="x">(n + 1)!</span></span></span> = <span class="ans">n + 2</span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>5</span><span>n!</span></span> + <span class="fr"><span>1</span><span>(n + 1)!</span></span></b><span class="src">tabuľa, úloha 3</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span>5 (n + 1)</span><span>(n + 1)!</span></span> + <span class="fr"><span>1</span><span>(n + 1)!</span></span> = <span class="fr"><span>5n + 5 + 1</span><span>(n + 1)!</span></span> = <span class="ans"><span class="fr"><span>5n + 6</span><span>(n + 1)!</span></span></span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>(n + 2)!</span><span>n!</span></span> − 2 · <span class="fr"><span>(n + 1)!</span><span>(n − 1)!</span></span> + <span class="fr"><span>n!</span><span>(n − 2)!</span></span></b><span class="src">tabuľa, úloha 4 („každý samostatne!“)</span></summary><div class="body">
+    <p>Každý zlomok skráť <b>samostatne</b>, nehľadaj spoločný menovateľ:</p>
+    <p class="eq">= (n + 2)(n + 1) − 2 (n + 1) n + n (n − 1)</p>
+    <p class="eq">= n² + 3n + 2 − 2n² − 2n + n² − n = <span class="ans">2</span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>4 − n²</span><span>(n + 2)!</span></span> + <span class="fr"><span>n</span><span>(n + 1)!</span></span></b><span class="src">tabuľa</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span>4 − n² + n (n + 2)</span><span>(n + 2)!</span></span> = <span class="fr"><span>4 − n² + n² + 2n</span><span>(n + 2)!</span></span> = <span class="fr"><span>2n + 4</span><span>(n + 2)!</span></span> = <span class="fr"><span>2 <span class="x">(n + 2)</span></span><span><span class="x">(n + 2)</span> (n + 1)!</span></span> = <span class="ans"><span class="fr"><span>2</span><span>(n + 1)!</span></span></span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>2</span><span>(n − 1)!</span></span> − <span class="fr"><span>2n² + n</span><span>(n + 1)!</span></span></b><span class="src">tabuľa</span></summary><div class="body">
+    <p>(n + 1)! = (n + 1) · n · (n − 1)!, takže prvý zlomok rozšírim (n + 1) · n:</p>
+    <p class="eq"><span class="fr"><span>2n (n + 1) − (2n² + n)</span><span>(n + 1)!</span></span> = <span class="fr"><span>2n² + 2n − 2n² − n</span><span>(n + 1)!</span></span> = <span class="fr"><span>n</span><span>(n + 1) · n · (n − 1)!</span></span> = <span class="ans"><span class="fr"><span>1</span><span>(n + 1) (n − 1)!</span></span></span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>n² − 9</span><span>(n + 3)!</span></span> + <span class="fr"><span>6</span><span>(n + 2)!</span></span> − <span class="fr"><span>1</span><span>(n + 1)!</span></span></b><span class="src">tabuľa</span></summary><div class="body">
+    <p>Spoločný menovateľ (n + 3)! = (n + 3)(n + 2)(n + 1)!</p>
+    <p class="eq"><span class="fr"><span>n² − 9 + 6 (n + 3) − (n + 3)(n + 2)</span><span>(n + 3)!</span></span> = <span class="fr"><span>n² − 9 + 6n + 18 − n² − 5n − 6</span><span>(n + 3)!</span></span> = <span class="fr"><span>n + 3</span><span>(n + 3)!</span></span> = <span class="ans"><span class="fr"><span>1</span><span>(n + 2)!</span></span></span></p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>1</span><span>n!</span></span> − <span class="fr"><span>3</span><span>(n + 1)!</span></span> − <span class="fr"><span>n² − 4</span><span>(n + 2)!</span></span></b><span class="src">tabuľa</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span>(n + 2)(n + 1) − 3 (n + 2) − (n² − 4)</span><span>(n + 2)!</span></span> = <span class="fr"><span>n² + 3n + 2 − 3n − 6 − n² + 4</span><span>(n + 2)!</span></span> = <span class="fr"><span>0</span><span>(n + 2)!</span></span> = <span class="ans">0</span></p>
+    <p class="soft">Pozor na mínus pred zlomkom: −(n² − 4) = −n² + 4.</p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>(n + 3)!</span><span>(n + 1)! · (n² − 4)</span></span></b><span class="src">tabuľa</span></summary><div class="body">
+    <p>n² − 4 je vzorec a² − b² = (n − 2)(n + 2).</p>
+    <p class="eq"><span class="fr"><span>(n + 3)(n + 2) <span class="x">(n + 1)!</span></span><span><span class="x">(n + 1)!</span> (n − 2)(n + 2)</span></span> = <span class="ans"><span class="fr"><span>n + 3</span><span>n − 2</span></span></span></p>
+  </div></details>
+
+  <h3>4. Rovnice s faktoriálom</h3>
+  <div class="formula" style="border-color:var(--red)"><div class="lbl" style="color:var(--red)">postup</div>
+    <div>1) <b>podmienky</b>: všetko vo faktoriáli musí byť celé ≥ 0 (pri (x − 3)! je x ≥ 3)</div>
+    <div>2) rozpíš väčšie faktoriály a skráť</div>
+    <div>3) vyrieš kvadratickú rovnicu</div>
+    <div>4) <b>vyhoď korene</b>, ktoré nespĺňajú podmienky (záporné, malé)</div>
+  </div>
+  <div class="tip"><b>Kvadratická rovnica</b> ax² + bx + c = 0: x = <span class="fr"><span>−b ± √(b² − 4ac)</span><span>2a</span></span>. Alebo Vieta: hľadám dve čísla so súčinom c a súčtom −b. x² − x − 6 = 0 → (x − 3)(x + 2) = 0.</div>
+  <details class="ex" open><summary><b>log (n + 6)! − log (n + 5)! = 2 · log n</b><span class="src">tabuľa, úloha 5</span></summary><div class="body">
+    <p>Rozdiel logaritmov = logaritmus podielu, 2 · log n = log n². Potom log zmizne z oboch strán:</p>
+    <p class="eq"><span class="fr"><span>(n + 6)!</span><span>(n + 5)!</span></span> = n² &nbsp;→&nbsp; n + 6 = n² &nbsp;→&nbsp; n² − n − 6 = 0</p>
+    <p class="eq">(n − 3)(n + 2) = 0 → <span class="ans">n = 3</span>, &nbsp; n = −2 <span class="c-r">✗</span> (logaritmus zo záporného nejde)</p>
+  </div></details>
+  <details class="ex"><summary><b>log x! − log (x − 2)! + log 5 = 1</b><span class="src">tabuľa</span></summary><div class="body">
+    <p>1 = log 10, preto presuniem log 5: log <span class="fr"><span>x!</span><span>(x − 2)!</span></span> = log 10 − log 5 = log <span class="fr"><span>10</span><span>5</span></span> = log 2</p>
+    <p class="eq"><span class="fr"><span>x (x − 1) <span class="x">(x − 2)!</span></span><span><span class="x">(x − 2)!</span></span></span> = 2 &nbsp;→&nbsp; x² − x − 2 = 0 &nbsp;→&nbsp; (x − 2)(x + 1) = 0</p>
+    <p class="eq"><span class="ans">x = 2</span> ✓, &nbsp; x = −1 <span class="c-r">✗</span> (podmienka x ≥ 2)</p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>(x − 3)! + (x − 1)!</span><span>(x − 2)!</span></span> = 3</b><span class="src">tabuľa</span></summary><div class="body">
+    <p>Najmenší je (x − 3)!. Rozpíšem: (x − 1)! = (x − 1)(x − 2)(x − 3)! a (x − 2)! = (x − 2)(x − 3)!</p>
+    <p class="eq"><span class="fr"><span><span class="x">(x − 3)!</span> [1 + (x − 1)(x − 2)]</span><span>(x − 2) <span class="x">(x − 3)!</span></span></span> = 3 &nbsp;→&nbsp; 1 + x² − 3x + 2 = 3 (x − 2)</p>
+    <p class="eq">x² − 3x + 3 = 3x − 6 &nbsp;→&nbsp; x² − 6x + 9 = 0 &nbsp;→&nbsp; (x − 3)² = 0 &nbsp;→&nbsp; <span class="ans">x = 3</span></p>
+    <p class="soft">Skúška: <span class="fr"><span>0! + 2!</span><span>1!</span></span> = 1 + 2 = 3 ✓</p>
+  </div></details>
+  <details class="ex"><summary><b><span class="fr"><span>(x − 1)!</span><span>(x − 3)!</span></span> − <span class="fr"><span>x!</span><span>(x − 1)!</span></span> = 79</b><span class="src">tabuľa</span></summary><div class="body">
+    <p class="eq">(x − 1)(x − 2) − x = 79 &nbsp;→&nbsp; x² − 3x + 2 − x − 79 = 0 &nbsp;→&nbsp; x² − 4x − 77 = 0</p>
+    <p class="eq">(x − 11)(x + 7) = 0 &nbsp;→&nbsp; <span class="ans">x = 11</span>, &nbsp; x = −7 <span class="c-r">✗</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Variácií z n prvkov druhej triedy bez opakovania je 650. Koľko je prvkov?</b><span class="src">pracovný list, úloha 12</span></summary><div class="body">
+    <p class="eq">V<sub>2</sub>(n) = <span class="fr"><span>n!</span><span>(n − 2)!</span></span> = n (n − 1) = 650 &nbsp;→&nbsp; n² − n − 650 = 0</p>
+    <p class="eq">(n − 26)(n + 25) = 0 &nbsp;→&nbsp; <span class="ans">n = 26</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Ak sa počet prvkov zväčší o 2, počet permutácií sa zväčší 30-krát.</b><span class="src">pracovný list, úloha 13</span></summary><div class="body">
+    <p class="eq">P(n + 2) = 30 · P(n) &nbsp;→&nbsp; (n + 2)! = 30 · n! &nbsp;→&nbsp; (n + 2)(n + 1) = 30</p>
+    <p class="eq">n² + 3n − 28 = 0 &nbsp;→&nbsp; (n + 7)(n − 4) = 0 &nbsp;→&nbsp; <span class="ans">n = 4</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Ak zväčšíme počet prvkov o 1, kombinácií 2. triedy pribudne 21.</b><span class="src">pracovný list, úloha 14</span></summary><div class="body">
+    <p class="eq">C<sub>2</sub>(n + 1) − C<sub>2</sub>(n) = 21 &nbsp;→&nbsp; <span class="fr"><span>(n + 1) n</span><span>2</span></span> − <span class="fr"><span>n (n − 1)</span><span>2</span></span> = 21</p>
+    <p class="eq"><span class="fr"><span>n² + n − n² + n</span><span>2</span></span> = <span class="fr"><span>2n</span><span>2</span></span> = n = 21 &nbsp;→&nbsp; <span class="ans">n = 21</span></p>
+  </div></details>
+  <details class="ex"><summary><b>Kombinácií z n prvkov druhej triedy je 120.</b><span class="src">pracovný list, úloha 15</span></summary><div class="body">
+    <p class="eq"><span class="fr"><span>n (n − 1)</span><span>2</span></span> = 120 &nbsp;→&nbsp; n² − n − 240 = 0 &nbsp;→&nbsp; (n − 16)(n + 15) = 0 &nbsp;→&nbsp; <span class="ans">n = 16</span></p>
+  </div></details>
+</section>
+
+<!-- ===================== PRECVIČOVANIE ===================== -->
+<section class="view" id="v-precvic">
+  <h2><span class="hl">Precvičovanie</span></h2>
+  <p>Úlohy z pracovných listov, ktoré sme v škole neriešili celé, plus pár podobných. Najprv to skús sám na papier, až potom klikni na výsledok. Postup si otvor, len keď sa zasekneš.</p>
+  <div id="practice"></div>
+</section>
+
+<!-- ===================== TESTY ===================== -->
+<section class="view" id="v-test">
+  <h2><span class="hl">Testy</span></h2>
+  <p>Vyber si úroveň. Pri každej otázke hneď uvidíš, či máš dobre, a postup. Výsledok sa na konci prepočíta na známku. Čísla píš normálne (aj s medzerami), zlomky ako <span class="m">1/13</span>.</p>
+  <div class="levels" id="levels"></div>
+  <div id="quiz"></div>
+</section>
+
+<!-- ===================== SKÚŠOBNÁ PÍSOMKA ===================== -->
+<section class="view" id="v-pisomka">
+  <h2><span class="hl">Skúšobná písomka</span></h2>
+  <p>Ako naozajstná písomka: 8 úloh naraz, bez okamžitej kontroly. Vypočítaj na papier, výsledky napíš a na konci odovzdaj. Každé generovanie dá iné zadanie.</p>
+  <div class="btns noprint" style="margin:12px 0">
+    <button class="btn pri" id="pis-new" type="button">Nové zadanie</button>
+    <button class="btn ghost" id="pis-print" type="button">Vytlačiť zadanie</button>
+    <span class="timer" id="pis-timer" hidden>0:00</span>
+  </div>
+  <div id="pisomka"></div>
+</section>
+
+<!-- ===================== KALKULAČKA ===================== -->
+<section class="view" id="v-kalk">
+  <h2><span class="hl">Kalkulačka na kontrolu</span></h2>
+  <p>Zadaj n a k a uvidíš všetky výsledky naraz. Hodí sa na kontrolu domácej úlohy. Na písomke ju mať nebudeš, tak ju nepoužívaj namiesto počítania.</p>
+  <div class="calc">
+    <div><label for="cn">n (z koľkých)</label><input id="cn" type="number" inputmode="numeric" min="0" max="200" value="8"></div>
+    <div><label for="ck">k (koľko vyberám)</label><input id="ck" type="number" inputmode="numeric" min="0" max="200" value="5"></div>
+  </div>
+  <div class="out" id="cout"></div>
+  <h3>Permutácie s opakovaním</h3>
+  <p class="soft">Napíš slovo alebo číslice (napr. <span class="m">MATEMATIKA</span> alebo <span class="m">2,2,3,7,7</span>) a spočítam to aj s rozpisom.</p>
+  <div class="calc"><div style="grid-column:1/-1"><label for="cw">slovo / číslice</label><input id="cw" type="text" value="MATEMATIKA" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></div>
+  <div class="out" id="cwout"></div>
+</section>
+
+<!-- ===================== ŤAHÁK ===================== -->
+<section class="view" id="v-tahak">
+  <h2><span class="hl">Ťahák na jednu stranu</span></h2>
+  <p class="soft noprint">Na posledné opakovanie pred písomkou. Dá sa aj vytlačiť. <button class="btn sm ghost" type="button" onclick="window.print()">Vytlačiť</button></p>
+  <div class="cheat">
+    <div class="card"><h4 class="c-v">Variácie bez opak.</h4><p class="eq">V<sub>k</sub>(n) = <span class="fr"><span>n!</span><span>(n − k)!</span></span></p><p>poradie <b class="yes">áno</b> · opakovanie <b class="no">nie</b><br>predseda/podpredseda, rozvrh, čísla bez opakovania</p></div>
+    <div class="card"><h4 class="c-v">Variácie s opak.</h4><p class="eq">V′<sub>k</sub>(n) = n<sup>k</sup></p><p>poradie <b class="yes">áno</b> · opakovanie <b class="yes">áno</b><br>PIN, kód, heslo, ŠPZ, tipovanie</p></div>
+    <div class="card"><h4 class="c-o">Permutácie bez opak.</h4><p class="eq">P(n) = n!</p><p>všetky prvky, len prehadzujem<br>do radu, dráhy, anagram rôznych písmen</p></div>
+    <div class="card"><h4 class="c-o">Permutácie s opak.</h4><p class="eq">P′(n) = <span class="fr"><span>n!</span><span>k₁! · k₂! · …</span></span></p><p>všetky prvky, niektoré rovnaké<br>MATEMATIKA, 7744455; k₁ + k₂ + … = n</p></div>
+    <div class="card"><h4 class="c-g">Kombinácie bez opak.</h4><p class="eq">C<sub>k</sub>(n) = <span class="fr"><span>n!</span><span>(n − k)! · k!</span></span></p><p>poradie <b class="no">nie</b> · opakovanie <b class="no">nie</b><br>skupina, družstvo, športka, úsečky</p></div>
+    <div class="card"><h4 class="c-r">Faktoriál</h4><p>0! = 1 · 1! = 1 · n! = n · (n − 1)!<br>krátim: rozpíš <b>väčší</b> na menší<br>súčet: <b>menší</b> pred zátvorku<br>rovnica: podmienky, skúška</p></div>
+    <div class="card"><h4>Rozhodovanie</h4><p>1. Všetky prvky? → <b>permutácie</b><br>2. Nezáleží na poradí? → <b>kombinácie</b><br>3. Záleží a opakujú sa? → <b>n<sup>k</sup></b><br>4. Záleží, neopakujú sa? → <b>V<sub>k</sub>(n)</b></p></div>
+    <div class="card"><h4>Pasce</h4><p>nula na začiatku → odpočítaj · deliteľnosť → začni od konca · „vedľa seba“ → balík × 2 · „aspoň jeden“ → všetky − žiadny · „a“ násobím, „alebo“ sčítam</p></div>
+    <div class="card"><h4>Malé faktoriály</h4><p class="m" style="line-height:1.8">3! = 6 · 4! = 24 · 5! = 120<br>6! = 720 · 7! = 5 040<br>8! = 40 320 · 9! = 362 880<br>10! = 3 628 800</p></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Kombinatorika a faktoriál · podľa materiálov a tabule z hodín matematiky, IV. IST · <a href="../index.html">späť na prehľad</a></div></footer>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('komb:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('komb:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- čísla ---------- */
+const big = n => BigInt(n);
+function fact(n) { let r = 1n; for (let i = 2n; i <= big(n); i++) r *= i; return r; }
+function V(n, k) { if (k > n) return 0n; let r = 1n; for (let i = 0; i < k; i++) r *= big(n - i); return r; }
+function C(n, k) { if (k > n || k < 0) return 0n; return V(n, k) / fact(k); }
+const fmt = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const fr = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+
+/* odpoveď → racionálne číslo {p,q} alebo null */
+function parseAns(s) {
+  s = String(s).trim().replace(/[\s  ]/g, '').replace(/[−–]/g, '-').replace(':', '/');
+  s = s.replace(/\.(?=\d{3}(\D|$))/g, '');
+  const m = s.match(/^(-?\d+)(?:\/(-?\d+))?$/);
+  if (!m) return null;
+  const p = BigInt(m[1]), q = m[2] ? BigInt(m[2]) : 1n;
+  if (q === 0n) return null;
+  return { p, q };
+}
+function same(a, b) { const x = parseAns(a), y = parseAns(b); return !!(x && y) && x.p * y.q === y.p * x.q; }
+
+/* ---------- režim zošit / tabuľa ---------- */
+const modeBtn = $('#mode');
+function setMode(m) { document.documentElement.dataset.mode = m; modeBtn.textContent = m === 'tabula' ? 'Zošit' : 'Tabuľa'; store.set('mode', m); }
+setMode(store.get('mode', 'zosit'));
+modeBtn.addEventListener('click', () => setMode(document.documentElement.dataset.mode === 'tabula' ? 'zosit' : 'tabula'));
+
+/* ---------- smerovanie ---------- */
+const VIEWS = ['teoria', 'rozoznaj', 'faktorial', 'precvic', 'test', 'pisomka', 'kalk', 'tahak'];
+function route() {
+  let h = location.hash.slice(1) || 'teoria', anchor = null;
+  if (!VIEWS.includes(h)) { const el = document.getElementById(h); anchor = el; const v = el && el.closest('section.view'); h = v ? v.id.slice(2) : 'teoria'; }
+  $$('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + h));
+  $$('.tabrow a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const cur = $('.tabrow a[aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (anchor) { if (anchor.tagName === 'DETAILS') anchor.open = true; setTimeout(() => anchor.scrollIntoView({ block: 'start' }), 30); }
+  else window.scrollTo({ top: Math.min(window.scrollY, $('nav.tabs').offsetTop) });
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- tabuľka faktoriálov ---------- */
+$('#facts').innerHTML = Array.from({ length: 13 }, (_, i) => '<div><b>' + i + '!</b> = ' + fmt(fact(i)) + '</div>').join('');
+
+/* ---------- rozhodovač ---------- */
+const TYPES = {
+  VB: { n: 'Variácie bez opakovania', f: 'V<sub>k</sub>(n) = ' + fr('n!', '(n − k)!'), ex: 'IV. IST, 28 žiakov: predseda, podpredseda, pokladník → 28 · 27 · 26', id: 't-vbez' },
+  VS: { n: 'Variácie s opakovaním', f: 'V′<sub>k</sub>(n) = n<sup>k</sup>', ex: 'PIN zo 4 číslic → 10<sup>4</sup>', id: 't-vs' },
+  PB: { n: 'Permutácie bez opakovania', f: 'P(n) = n!', ex: '8 plavcov do 8 dráh → 8!', id: 't-pbez' },
+  PS: { n: 'Permutácie s opakovaním', f: 'P′(n) = ' + fr('n!', 'k₁! · k₂! · …'), ex: 'ABBA → ' + fr('4!', '2! · 2!') + ' = 6', id: 't-ps' },
+  KB: { n: 'Kombinácie bez opakovania', f: 'C<sub>k</sub>(n) = ' + fr('n!', '(n − k)! · k!'), ex: '4 z 28 žiakov na súťaž → C<sub>4</sub>(28)', id: 't-kbez' }
+};
+const WIZ = {
+  a: { q: 'Používam (usporadúvam) všetky prvky naraz?', h: 'Napr. všetci plavci do všetkých dráh, všetky písmená slova.', y: 'b', n: 'c' },
+  b: { q: 'Sú niektoré prvky rovnaké (opakujú sa)?', h: 'Napr. v slove MATEMATIKA je A trikrát.', y: 'PS', n: 'PB' },
+  c: { q: 'Záleží na poradí?', h: 'Prehoď dva vybrané prvky. Vznikne niečo iné (iné číslo, iná funkcia)?', y: 'd', n: 'KB' },
+  d: { q: 'Môžu sa prvky opakovať?', h: 'Napr. v PIN-e môže byť 1111, v kóde sa číslice opakujú.', y: 'VS', n: 'VB' }
+};
+const wiz = $('#wiz');
+function wizRender(node, trail) {
+  if (TYPES[node]) {
+    const t = TYPES[node];
+    wiz.innerHTML = '<div class="step">výsledok</div><div class="verdict"><div class="name">' + t.n + '</div><p class="eq">' + t.f + '</p><p class="soft">Príklad: ' + t.ex + '</p></div>' +
+      '<div class="btns"><a class="btn pri" href="#' + t.id + '" style="text-decoration:none">Ukáž vysvetlenie</a><button class="btn ghost" type="button" data-restart>Znova</button></div>' +
+      '<div class="trail">' + trail.map(x => '<span>' + x + '</span>').join('') + '</div>';
+  } else {
+    const s = WIZ[node];
+    wiz.innerHTML = '<div class="step">otázka ' + (trail.length + 1) + '</div><div class="qtext">' + s.q + '</div><p class="soft" style="margin-top:-6px">' + s.h + '</p>' +
+      '<div class="btns"><button class="btn pri" type="button" data-go="' + s.y + '" data-t="' + s.q + ' Áno">Áno</button><button class="btn" type="button" data-go="' + s.n + '" data-t="' + s.q + ' Nie">Nie</button>' +
+      (trail.length ? '<button class="btn ghost" type="button" data-restart>Odznova</button>' : '') + '</div>' +
+      '<div class="trail">' + trail.map(x => '<span>' + x + '</span>').join('') + '</div>';
+  }
+  wiz.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.restart !== undefined) return wizRender('a', []);
+    const short = b.dataset.t.replace(/^(.*?)\?\s*/, (m, q) => ({ 'Používam (usporadúvam) všetky prvky naraz': 'všetky prvky', 'Sú niektoré prvky rovnaké (opakujú sa)': 'rovnaké prvky', 'Záleží na poradí': 'poradie', 'Môžu sa prvky opakovať': 'opakovanie' }[q] || q) + ': ');
+    wizRender(b.dataset.go, trail.concat(short));
+  };
+}
+wizRender('a', []);
+
+/* ---------- banka otázok ---------- */
+// typ: rozpoznaj typ úlohy
+const TYP = [
+  ['Koľko rôznych 4-miestnych PIN kódov existuje?', 'VS', 'Číslice sa môžu opakovať (1111) a záleží na poradí (1234 ≠ 4321).'],
+  ['Z 30 žiakov vyberáme 3 na brigádu.', 'KB', 'Trojica je trojica, nezáleží, koho vyberiem prvého.'],
+  ['Z 30 žiakov volíme predsedu, podpredsedu a pokladníka.', 'VB', 'Funkcie sú rôzne, takže záleží na poradí. Jeden žiak nemôže mať dve funkcie.'],
+  ['Koľkými spôsobmi sa 7 ľudí postaví do radu?', 'PB', 'Usporadúvam všetkých 7, nikto sa neopakuje.'],
+  ['Koľko slov vznikne prehádzaním písmen slova KAKAO?', 'PS', 'Používam všetky písmená a K aj A sú tam dvakrát.'],
+  ['Koľko 3-ciferných čísel z číslic 1–6, ak sa číslice neopakujú?', 'VB', 'Vyberám 3 zo 6, poradie áno (123 ≠ 321), bez opakovania.'],
+  ['Koľko 3-ciferných čísel z číslic 1–6, ak sa číslice môžu opakovať?', 'VS', 'Na každé miesto 6 možností → 6³.'],
+  ['Koľko úsečiek určí 10 bodov (žiadne 3 na priamke)?', 'KB', 'Úsečka AB = BA, takže nezáleží na poradí.'],
+  ['12 bežcov: koľko je možností na 1., 2. a 3. miesto?', 'VB', 'Zlato ≠ striebro, poradie záleží.'],
+  ['12 bežcov: do finále postupujú traja. Koľko je možných postupujúcich trojíc?', 'KB', 'Postupujúci sú len skupina, poradie medzi nimi nehrá rolu.'],
+  ['Hádžeme mincou 5-krát za sebou. Koľko je rôznych postupností?', 'VS', 'Na každý hod 2 možnosti, opakujú sa → 2⁵.'],
+  ['Koľkými spôsobmi rozsadíme 6 hostí na 6 stoličiek?', 'PB', 'Všetci hostia, všetky stoličky → 6!.'],
+  ['Koľko 5-ciferných čísel vytvorím z číslic 1, 1, 2, 2, 2?', 'PS', 'Všetky číslice, ale jednotka 2× a dvojka 3×.'],
+  ['Tiket: zaškrtnem 5 čísel z 35.', 'KB', 'Ako športka: na poradí zaškrtnutia nezáleží.'],
+  ['Vlajka z 3 vodorovných pruhov, máme 7 farieb, každý pruh inou farbou.', 'VB', 'Poradie pruhov záleží (iná vlajka), farby sa neopakujú.'],
+  ['Tipovanie 13 zápasov, pri každom tipujem 1, 0 alebo 2.', 'VS', 'Na každý zápas 3 možnosti, opakujú sa → 3¹³.'],
+  ['Zo 6 kníh si beriem 2 na dovolenku.', 'KB', 'Dvojica kníh, poradie nezáleží.'],
+  ['Koľko „slov“ vznikne prehádzaním písmen slova LOGIKA?', 'PB', 'Všetky písmená sú rôzne → 6!.'],
+  ['Heslo má 6 znakov, môžem použiť 26 písmen a 10 číslic.', 'VS', 'Znaky sa môžu opakovať a záleží na poradí → 36⁶.'],
+  ['Z 10 hráčov vyberáme 5 do základnej zostavy (bez určenia postov).', 'KB', 'Len skupina piatich.']
+];
+
+// číselné otázky: [otázka, odpoveď, postup]
+const FAKT = [
+  [fr('8!', '6!'), '56', '8 · 7 = 56'],
+  [fr('9!', '7! · 2!'), '36', fr('9 · 8', '2') + ' = 36'],
+  [fr('100!', '98!'), '9900', '100 · 99 = 9 900'],
+  [fr('6! + 5!', '5!'), '7', fr('5! (6 + 1)', '5!') + ' = 7'],
+  [fr('10! − 9!', '9!'), '9', fr('9! (10 − 1)', '9!') + ' = 9'],
+  [fr('5!', '3! · 2!'), '10', fr('5 · 4', '2') + ' = 10'],
+  [fr('7!', '5! · 2!'), '21', fr('7 · 6', '2') + ' = 21'],
+  ['0! + 1! + 2! + 3!', '10', '1 + 1 + 2 + 6 = 10'],
+  [fr('6!', '4!') + ' − ' + fr('4!', '2!'), '18', '6 · 5 − 4 · 3 = 30 − 12 = 18'],
+  [fr('13!', '11! · 2!'), '78', fr('13 · 12', '2') + ' = 78'],
+  [fr('5! + 4!', '5! − 4!'), '3/2', fr('4! (5 + 1)', '4! (5 − 1)') + ' = ' + fr('6', '4') + ' = ' + fr('3', '2')],
+  [fr('3! · 4!', '6!'), '1/5', fr('6 · 4!', '6 · 5 · 4!') + ' = ' + fr('1', '5')],
+  [fr('11!', '12! + 11!'), '1/13', fr('11!', '11! (12 + 1)') + ' = ' + fr('1', '13')],
+  [fr('8! + 7!', '8! − 7!'), '9/7', fr('7! (8 + 1)', '7! (8 − 1)') + ' = ' + fr('9', '7')],
+  ['5! + 0! − 3! + 4!', '139', '120 + 1 − 6 + 24 = 139'],
+  [fr('12!', '8! · 4!'), '495', fr('12 · 11 · 10 · 9', '24') + ' = 495']
+].map(([q, a, s]) => ({ q: 'Vypočítaj: <span class="eq" style="display:inline-block">' + q + '</span>', a, s }));
+
+// výrazy s n: výber z možností
+const VYRAZ = [
+  [fr('n!', '(n − 1)!'), 'n', ['n − 1', '1', fr('1', 'n')], fr('n · (n − 1)!', '(n − 1)!') + ' = n'],
+  [fr('(n + 1)!', '(n − 1)!'), 'n² + n', ['n + 1', '2', 'n² − n'], '(n + 1) · n = n² + n'],
+  ['(n + 1)! − n!', 'n · n!', ['1', '(n − 1)!', 'n!'], '(n + 1) · n! − n! = n! (n + 1 − 1) = n · n!'],
+  [fr('1', 'n!') + ' − ' + fr('1', '(n + 1)!'), fr('n', '(n + 1)!'), [fr('1', '(n + 1)!'), fr('−1', 'n!'), '0'], fr('(n + 1) − 1', '(n + 1)!') + ' = ' + fr('n', '(n + 1)!')],
+  [fr('(n + 3)!', '(n + 1)!'), 'n² + 5n + 6', ['n + 3', 'n² + 6', '2'], '(n + 3)(n + 2) = n² + 5n + 6'],
+  [fr('(2n)!', '(2n − 2)!'), '4n² − 2n', ['2n', '4n²', '2'], '2n · (2n − 1) = 4n² − 2n'],
+  [fr('5', 'n!') + ' + ' + fr('1', '(n + 1)!'), fr('5n + 6', '(n + 1)!'), [fr('6', '(n + 1)!'), fr('5n + 1', '(n + 1)!'), fr('6', 'n!')], fr('5(n + 1) + 1', '(n + 1)!') + ' = ' + fr('5n + 6', '(n + 1)!')],
+  [fr('(n + 3)!', '(n + 1)! · (n² − 4)'), fr('n + 3', 'n − 2'), [fr('n + 3', 'n + 2'), 'n + 3', fr('(n + 3)(n + 2)', 'n² − 4') + ' (nedá sa)'], fr('(n + 3)(n + 2)', '(n − 2)(n + 2)') + ' = ' + fr('n + 3', 'n − 2')]
+].map(([q, a, wrong, s]) => ({ q: 'Uprav výraz: <span class="eq" style="display:inline-block">' + q + '</span>', mc: shuffleKeep([a].concat(wrong)), a, s }));
+function shuffleKeep(a) { return a; }
+
+const SLOVNE = [
+  ['6 kamarátov si sadá do radu v kine. Koľko je možností?', '720', 'P(6) = 6! = 720'],
+  ['Koľko je rôznych 4-miestnych PIN kódov (číslice 0–9)?', '10000', 'V′<sub>4</sub>(10) = 10⁴ = 10 000'],
+  ['Z 10 žiakov vyberáme dvojicu na službu. Koľko možností?', '45', 'C<sub>2</sub>(10) = ' + fr('10 · 9', '2') + ' = 45'],
+  ['Z 10 žiakov volíme predsedu a podpredsedu. Koľko možností?', '90', 'V<sub>2</sub>(10) = 10 · 9 = 90'],
+  ['Koľko 3-ciferných čísel vytvoríme z číslic 1–5, ak sa číslice neopakujú?', '60', 'V<sub>3</sub>(5) = 5 · 4 · 3 = 60'],
+  ['Koľko 3-ciferných čísel vytvoríme z číslic 1–5, ak sa číslice môžu opakovať?', '125', 'V′<sub>3</sub>(5) = 5³ = 125'],
+  ['Koľko rôznych slov (aj nezmyselných) vznikne z písmen slova KAKAO?', '30', 'n = 5, K 2×, A 2×, O 1× → ' + fr('5!', '2! · 2!') + ' = 30'],
+  ['Koľko úsečiek určí 8 bodov, z ktorých žiadne 3 neležia na priamke?', '28', 'C<sub>2</sub>(8) = ' + fr('8 · 7', '2') + ' = 28'],
+  ['Koľko trojuholníkov určí 7 bodov na kružnici?', '35', 'C<sub>3</sub>(7) = ' + fr('7 · 6 · 5', '6') + ' = 35'],
+  ['Hodíme mincou 5-krát. Koľko je rôznych postupností (hlava/znak)?', '32', 'V′<sub>5</sub>(2) = 2⁵ = 32'],
+  ['Vlajka má 3 pruhy, máme 7 farieb, každý pruh inou farbou. Koľko vlajok?', '210', 'V<sub>3</sub>(7) = 7 · 6 · 5 = 210'],
+  ['Do pohára dávame 3 rôzne kopčeky z 8 príchutí (na poradí nezáleží). Koľko možností?', '56', 'C<sub>3</sub>(8) = ' + fr('8 · 7 · 6', '6') + ' = 56'],
+  ['Mám 4 košele, 3 nohavice a 2 páry topánok. Koľko rôznych oblečení?', '24', 'Pravidlo súčinu: 4 · 3 · 2 = 24'],
+  ['Koľko „slov“ vznikne prehádzaním písmen slova LOGIKA?', '720', 'Všetky písmená sú rôzne → P(6) = 720'],
+  ['Z mesta A do B vedú 4 cesty, z B do C 5 ciest. Koľko je ciest z A do C cez B?', '20', '4 · 5 = 20'],
+  ['Koľko rôznych čísel vznikne z číslic 7, 7, 4, 4, 4, 5, 5?', '210', fr('7!', '2! · 3! · 2!') + ' = 210'],
+  ['V triede je 30 žiakov. Koľkými spôsobmi vyberieme 4 na vyskúšanie?', '27405', 'C<sub>4</sub>(30) = ' + fr('30 · 29 · 28 · 27', '24') + ' = 27 405']
+].map(([q, a, s]) => ({ q, a, s }));
+
+const TAZKE = [
+  ['Koľko 4-ciferných čísel s rôznymi číslicami vytvoríme z číslic 0–9?', '4536', 'Na 1. miesto nesmie ísť 0 → 9 · 9 · 8 · 7 = 4 536 (alebo V<sub>4</sub>(10) − V<sub>3</sub>(9) = 5 040 − 504)'],
+  ['Koľko párnych 4-ciferných čísel s rôznymi číslicami vytvoríme z číslic 1–7?', '360', 'Koniec: 2, 4 alebo 6 → 3 možnosti. Zvyšok 6 · 5 · 4. Spolu 6 · 5 · 4 · 3 = 360'],
+  ['Koľko 4-ciferných čísel deliteľných 5 vytvoríme z číslic 1–9, ak sa môžu opakovať?', '729', 'Na konci musí byť 5 (nula tu nie je). 9 · 9 · 9 · 1 = 729'],
+  ['6 ľudí sa postaví do radu, Adam a Bea chcú stáť vedľa seba. Koľko možností?', '240', 'Balík AB + 4 ľudia = 5 vecí → 5!, krát 2 (AB alebo BA) = 240'],
+  ['6 ľudí sa postaví do radu, Adam a Bea NESMÚ stáť vedľa seba. Koľko možností?', '480', 'Všetky − vedľa seba = 6! − 2 · 5! = 720 − 240 = 480'],
+  ['Z 8 chlapcov a 6 dievčat vyberáme skupinu 3 chlapcov a 2 dievčat. Koľko možností?', '840', 'C<sub>3</sub>(8) · C<sub>2</sub>(6) = 56 · 15 = 840'],
+  ['Z 10 ľudí vyberáme 4-členný výbor a Jana v ňom musí byť. Koľko možností?', '84', 'Jana je istá, zvyšné 3 miesta z 9 ľudí: C<sub>3</sub>(9) = 84'],
+  ['Z 5 chlapcov a 4 dievčat vyberáme trojicu, v ktorej je aspoň jedno dievča.', '74', 'Všetky − bez dievčat: C<sub>3</sub>(9) − C<sub>3</sub>(5) = 84 − 10 = 74'],
+  ['Koľko slov vznikne z písmen slova MISSISSIPPI?', '34650', fr('11!', '4! · 4! · 2!') + ' = 34 650'],
+  ['V krabici je 10 výrobkov, 3 sú chybné. Vyberáme 5 tak, aby bol práve 1 chybný.', '105', 'C<sub>1</sub>(3) · C<sub>4</sub>(7) = 3 · 35 = 105'],
+  ['Koľkými spôsobmi rozdelíme 12 hráčov na dve šesťčlenné družstvá?', '462', 'C<sub>6</sub>(12) / 2 = 924 / 2 = 462 (A+B je to isté ako B+A)'],
+  ['Lístok má 9 okienok, strojček prederaví 3 alebo 4 z nich. Koľko rôznych kódov?', '210', 'C<sub>3</sub>(9) + C<sub>4</sub>(9) = 84 + 126 = 210'],
+  ['Hokejisti: 13 útočníkov, 5 obrancov, 2 brankári. Zostava je 3 útočníci, 2 obrancovia, 1 brankár.', '5720', 'C<sub>3</sub>(13) · C<sub>2</sub>(5) · C<sub>1</sub>(2) = 286 · 10 · 2 = 5 720'],
+  ['ŠPZ má 2 písmená (24 možností) a 3 číslice (0–9). Koľko značiek?', '576000', '24² · 10³ = 576 · 1 000 = 576 000'],
+  ['8 plavcov, 8 dráh, plavci z ČR a SR musia byť vedľa seba.', '10080', '2 · 7! = 10 080'],
+  ['Zo 7 mužov a 4 žien vyberáme 6-člennú skupinu, v ktorej sú aspoň 3 ženy.', '161', '3 ženy: C<sub>3</sub>(4) · C<sub>3</sub>(7) = 140; 4 ženy: C<sub>4</sub>(4) · C<sub>2</sub>(7) = 21; spolu 161'],
+  ['Koľko 5-ciferných čísel väčších ako 30 000 vytvoríme z číslic 0, 1, 2, 3 (s opakovaním)?', '255', 'Prvá musí byť 3: 4⁴ = 256, mínus samotné 30 000 → 255']
+].map(([q, a, s]) => ({ q, a, s }));
+
+const ROVNICE = [
+  ['V<sub>2</sub>(n) = 56. Koľko je prvkov n?', '8', 'n (n − 1) = 56 → n² − n − 56 = 0 → (n − 8)(n + 7) = 0 → n = 8'],
+  ['C<sub>2</sub>(n) = 45. Koľko je prvkov n?', '10', fr('n (n − 1)', '2') + ' = 45 → n² − n − 90 = 0 → n = 10'],
+  [fr('n!', '(n − 2)!') + ' = 30. Nájdi n.', '6', 'n (n − 1) = 30 → (n − 6)(n + 5) = 0 → n = 6'],
+  [fr('(n + 1)!', '(n − 1)!') + ' = 42. Nájdi n.', '6', '(n + 1) n = 42 → n² + n − 42 = 0 → (n + 7)(n − 6) = 0 → n = 6'],
+  ['P(n + 1) = 7 · P(n). Nájdi n.', '6', '(n + 1)! = 7 · n! → n + 1 = 7 → n = 6'],
+  ['C<sub>2</sub>(n) = 28. Koľko je prvkov n?', '8', 'n (n − 1) = 56 → n = 8'],
+  [fr('(n + 2)!', 'n!') + ' = 72. Nájdi n.', '7', '(n + 2)(n + 1) = 72 → n² + 3n − 70 = 0 → (n + 10)(n − 7) = 0 → n = 7'],
+  ['V<sub>2</sub>(n) − C<sub>2</sub>(n) = 15. Nájdi n.', '6', 'n (n − 1) − ' + fr('n (n − 1)', '2') + ' = ' + fr('n (n − 1)', '2') + ' = 15 → n (n − 1) = 30 → n = 6'],
+  ['C<sub>2</sub>(n + 1) − C<sub>2</sub>(n) = 9. Nájdi n.', '9', 'Rozdiel sa zjednoduší na n (viď úlohu 14 z listu) → n = 9'],
+  [fr('(x − 1)!', '(x − 3)!') + ' − ' + fr('x!', '(x − 1)!') + ' = 79. Nájdi x.', '11', '(x − 1)(x − 2) − x = 79 → x² − 4x − 77 = 0 → x = 11 (x = −7 nevyhovuje)'],
+  ['log (n + 6)! − log (n + 5)! = 2 · log n. Nájdi n.', '3', 'n + 6 = n² → (n − 3)(n + 2) = 0 → n = 3'],
+  ['Ak sa počet prvkov zväčší o 2, počet permutácií sa zväčší 56-krát. Koľko je prvkov?', '6', '(n + 2)(n + 1) = 56 → n² + 3n − 54 = 0 → (n + 9)(n − 6) = 0 → n = 6']
+].map(([q, a, s]) => ({ q, a, s }));
+
+const TYP_Q = TYP.map(([q, a, s]) => ({ q: '<span class="soft" style="font-weight:400">Aký je to typ?</span><br>' + q, mc: ['VB', 'VS', 'PB', 'PS', 'KB'].map(k => TYPES[k].n), a: TYPES[a].n, s: s + ' → <b>' + TYPES[a].n + '</b>' }));
+
+/* ---------- generátor náhodných úloh ---------- */
+const WORDS = [['KOKOS', 'K 2×, O 2×, S 1×', [2, 2, 1]], ['ANANAS', 'A 3×, N 2×, S 1×', [3, 2, 1]], ['BANANA', 'A 3×, N 2×, B 1×', [3, 2, 1]], ['TATRA', 'T 2×, A 2×, R 1×', [2, 2, 1]], ['ALABAMA', 'A 4×, L, B, M po 1×', [4, 1, 1, 1]], ['MAMA', 'M 2×, A 2×', [2, 2]], ['KAJAK', 'K 2×, A 2×, J 1×', [2, 2, 1]], ['PAPAPA', 'P 3×, A 3×', [3, 3]], ['OTTO', 'O 2×, T 2×', [2, 2]], ['ABRAKADABRA', 'A 5×, B 2×, R 2×, K, D', [5, 2, 2, 1, 1]]];
+const GEN = [
+  () => { const n = rnd(6, 14), k = rnd(2, 4); return { q: 'Na pretekoch beží ' + n + ' bežcov. Koľko je možností na obsadenie 1. až ' + k + '. miesta?', a: String(V(n, k)), s: 'Záleží na poradí, nikto nemôže byť 2×: V<sub>' + k + '</sub>(' + n + ') = ' + Array.from({ length: k }, (_, i) => n - i).join(' · ') + ' = ' + fmt(V(n, k)) }; },
+  () => { const n = pick([2, 3, 4, 5, 6, 10]), k = rnd(3, 6); const what = n === 10 ? 'číslic 0–9' : n === 2 ? 'symbolov (0 alebo 1)' : n + ' rôznych symbolov'; return { q: 'Kód má ' + k + ' miest, na každom môže byť ktorýkoľvek z ' + what + '. Koľko kódov?', a: String(big(n) ** big(k)), s: 'S opakovaním: V′<sub>' + k + '</sub>(' + n + ') = ' + n + '<sup>' + k + '</sup> = ' + fmt(big(n) ** big(k)) }; },
+  () => { const n = rnd(4, 9); return { q: 'Koľkými spôsobmi sa ' + n + ' ľudí postaví do radu?', a: String(fact(n)), s: 'P(' + n + ') = ' + n + '! = ' + fmt(fact(n)) }; },
+  () => { const w = pick(WORDS); const n = w[0].length; let den = 1n; w[2].forEach(x => den *= fact(x)); const r = fact(n) / den; return { q: 'Koľko rôznych slov (aj nezmyselných) vznikne z písmen slova ' + w[0] + '?', a: String(r), s: 'n = ' + n + '; ' + w[1] + ' → ' + fr(n + '!', w[2].filter(x => x > 1).map(x => x + '!').join(' · ')) + ' = ' + fmt(r) }; },
+  () => { const n = rnd(6, 20), k = rnd(2, 4); return { q: 'Z ' + n + ' žiakov vyberáme ' + k + '-člennú skupinu na súťaž. Koľko možností?', a: String(C(n, k)), s: 'Nezáleží na poradí: C<sub>' + k + '</sub>(' + n + ') = ' + fr(Array.from({ length: k }, (_, i) => n - i).join(' · '), k + '!') + ' = ' + fmt(C(n, k)) }; },
+  () => { const ch = rnd(5, 14), d = rnd(5, 14), a = rnd(1, 3), b = rnd(1, 3); const r = C(ch, a) * C(d, b); return { q: 'V triede je ' + ch + ' chlapcov a ' + d + ' dievčat. Vyberáme skupinu: ' + a + ' ' + (a === 1 ? 'chlapec' : 'chlapci') + ' a ' + b + ' ' + (b === 1 ? 'dievča' : 'dievčatá') + '. Koľko možností?', a: String(r), s: 'C<sub>' + a + '</sub>(' + ch + ') · C<sub>' + b + '</sub>(' + d + ') = ' + fmt(C(ch, a)) + ' · ' + fmt(C(d, b)) + ' = ' + fmt(r) }; },
+  () => { const n = rnd(5, 12); return { q: 'Koľko úsečiek určí ' + n + ' bodov, z ktorých žiadne tri neležia na jednej priamke?', a: String(C(n, 2)), s: 'C<sub>2</sub>(' + n + ') = ' + fr(n + ' · ' + (n - 1), '2') + ' = ' + C(n, 2) }; },
+  () => { const a = rnd(5, 15), b = a + rnd(1, 3); return { q: 'Vypočítaj ' + fr(b + '!', a + '!') + '.', a: String(fact(b) / fact(a)), s: Array.from({ length: b - a }, (_, i) => b - i).join(' · ') + ' = ' + fmt(fact(b) / fact(a)) }; },
+  () => { const n = rnd(4, 15); const v = n * (n - 1); return { q: 'Variácií druhej triedy z n prvkov (bez opakovania) je ' + v + '. Koľko je prvkov?', a: String(n), s: 'n (n − 1) = ' + v + ' → n² − n − ' + v + ' = 0 → (n − ' + n + ')(n + ' + (n - 1) + ') = 0 → n = ' + n }; },
+  () => { const m = rnd(5, 9), n = rnd(4, 7); const r = big(m) ** big(n - 1); return { q: 'Z číslic 1 až ' + m + ' tvoríme ' + n + '-ciferné čísla deliteľné 5, číslice sa môžu opakovať. Koľko ich je?', a: String(r), s: 'Deliteľné 5 = na konci 0 alebo 5; nula tu nie je, takže na konci je 5 (1 možnosť). Ostatných ' + (n - 1) + ' miest ľubovoľne: ' + m + '<sup>' + (n - 1) + '</sup> · 1 = ' + fmt(r) }; }
+];
+
+/* ---------- kvíz ---------- */
+const LEVELS = [
+  { id: 'typ', name: 'Rozpoznaj typ', d: 'Len vybrať správny vzorec. 10 otázok.', pool: () => shuffle(TYP_Q).slice(0, 10) },
+  { id: 'fakt', name: 'Faktoriál', d: 'Krátenie a súčty faktoriálov, 10 otázok.', pool: () => shuffle(FAKT).slice(0, 10) },
+  { id: 'vyraz', name: 'Výrazy s n', d: 'Úpravy výrazov, vyber správnu možnosť.', pool: () => shuffle(VYRAZ).map(q => Object.assign({}, q, { mc: shuffle(q.mc) })) },
+  { id: 'slovne', name: 'Slovné úlohy', d: 'Klasika z písomiek, 10 otázok.', pool: () => shuffle(SLOVNE).slice(0, 10) },
+  { id: 'tazke', name: 'Ťažšie slovné', d: 'Nula, deliteľnosť, „aspoň“, „vedľa seba“.', pool: () => shuffle(TAZKE).slice(0, 10) },
+  { id: 'rovnice', name: 'Rovnice', d: 'Nájdi n alebo x. 8 otázok.', pool: () => shuffle(ROVNICE).slice(0, 8) },
+  { id: 'mix', name: 'Mix všetkého', d: '15 otázok zo všetkých častí.', pool: () => shuffle([].concat(shuffle(TYP_Q).slice(0, 3), shuffle(FAKT).slice(0, 3), shuffle(VYRAZ).slice(0, 2).map(q => Object.assign({}, q, { mc: shuffle(q.mc) })), shuffle(SLOVNE).slice(0, 3), shuffle(TAZKE).slice(0, 2), shuffle(ROVNICE).slice(0, 2))) },
+  { id: 'gen', name: 'Nekonečný generátor', d: 'Stále nové čísla. Ide sa, kým nechceš prestať.', pool: () => null }
+];
+const grade = p => p >= 90 ? 1 : p >= 75 ? 2 : p >= 50 ? 3 : p >= 30 ? 4 : 5;
+function renderLevels() {
+  const best = store.get('best', {});
+  $('#levels').innerHTML = LEVELS.map(l => '<button class="lvl" type="button" data-l="' + l.id + '"><b>' + l.name + '</b><span>' + l.d + '</span>' + (best[l.id] != null ? '<span class="best">najlepšie: ' + best[l.id] + (l.id === 'gen' ? ' v rade' : ' %') + '</span>' : '') + '</button>').join('');
+}
+renderLevels();
+$('#levels').addEventListener('click', e => { const b = e.target.closest('.lvl'); if (b) startQuiz(b.dataset.l); });
+
+let Q = null;
+function startQuiz(id) {
+  const lvl = LEVELS.find(l => l.id === id);
+  Q = { lvl, items: lvl.pool(), i: 0, ok: 0, answers: [], streak: 0, gen: id === 'gen' };
+  if (Q.gen) Q.items = [pick(GEN)()];
+  showQ();
+  $('#quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function showQ() {
+  const it = Q.items[Q.i], total = Q.gen ? null : Q.items.length;
+  const head = '<div class="qtop"><span><b>' + Q.lvl.name + '</b></span><span>' + (Q.gen ? 'v rade: <b>' + Q.streak + '</b> · správne ' + Q.ok + ' z ' + Q.i : (Q.i + 1) + ' / ' + total) + '</span></div>' +
+    '<div class="bar"><i style="width:' + (Q.gen ? Math.min(100, Q.streak * 10) : (Q.i / total * 100)) + '%"></i></div>';
+  let body = '<p class="qq">' + it.q + '</p>';
+  if (it.mc) body += '<div class="opts">' + it.mc.map((o, j) => '<button class="opt" type="button" data-j="' + j + '">' + o + '</button>').join('') + '</div>';
+  else body += '<form class="inrow" autocomplete="off"><input type="text" inputmode="text" placeholder="tvoj výsledok" aria-label="Odpoveď"><button class="btn pri" type="submit">Skontrolovať</button></form>';
+  body += '<div class="fb"></div><div class="qnav"><button class="btn ghost sm" type="button" data-stop>Ukončiť</button><button class="btn pri" type="button" data-next hidden>' + (Q.gen || Q.i + 1 < total ? 'Ďalšia →' : 'Výsledok') + '</button></div>';
+  const box = $('#quiz'); box.innerHTML = '<div class="quiz">' + head + body + '</div>';
+  const inp = $('input', box); if (inp && matchMedia('(hover:hover)').matches) inp.focus();
+  box.onclick = e => {
+    const o = e.target.closest('.opt');
+    if (o && !o.disabled) { answer(it.mc[+o.dataset.j], o); return; }
+    if (e.target.closest('[data-next]')) { Q.i++; if (Q.gen) { Q.items.push(pick(GEN)()); showQ(); } else if (Q.i < Q.items.length) showQ(); else finish(); }
+    if (e.target.closest('[data-stop]')) { if (Q.gen || Q.i > 0) finish(true); else { box.innerHTML = ''; } }
+  };
+  const form = $('form', box);
+  if (form) form.onsubmit = e => { e.preventDefault(); if (!form.dataset.done) answer(inp.value, inp); };
+}
+function answer(val, el) {
+  const it = Q.items[Q.i], box = $('#quiz');
+  if (!it.mc && !String(val).trim()) return;
+  const ok = it.mc ? val === it.a : same(val, it.a);
+  if (ok) { Q.ok++; Q.streak++; } else Q.streak = 0;
+  Q.answers.push({ q: it.q, a: it.a, you: it.mc ? val : String(val), ok, s: it.s });
+  if (it.mc) { $$('.opt', box).forEach(b => { b.disabled = true; const v = it.mc[+b.dataset.j]; if (v === it.a) b.classList.add('ok'); else if (b === el) b.classList.add('no'); }); }
+  else { el.classList.add(ok ? 'ok' : 'no'); el.readOnly = true; $('form', box).dataset.done = 1; $('form button', box).disabled = true; }
+  const fb = $('.fb', box);
+  fb.innerHTML = '<div class="v ' + (ok ? 'ok">Správne!' : 'no">Nie celkom.') + '</div>' + (ok ? '' : '<p>Správne: <b>' + (it.mc ? it.a : fmtAns(it.a)) + '</b></p>') + '<p class="soft" style="margin:4px 0 0">' + it.s + '</p>';
+  fb.classList.add('on');
+  const nx = $('[data-next]', box); nx.hidden = false; nx.focus({ preventScroll: true });
+  if (Q.gen) { const best = store.get('best', {}); if (Q.streak > (best.gen || 0)) { best.gen = Q.streak; store.set('best', best); } }
+}
+function fmtAns(a) { return /^\d+$/.test(a) ? fmt(a) : a; }
+function finish(stopped) {
+  const n = Q.answers.length, box = $('#quiz');
+  if (!n) { box.innerHTML = ''; return; }
+  const pct = Math.round(Q.ok / n * 100);
+  if (!Q.gen && !stopped) { const best = store.get('best', {}); if (pct > (best[Q.lvl.id] || -1)) { best[Q.lvl.id] = pct; store.set('best', best); } }
+  box.innerHTML = '<div class="quiz score"><div class="soft">' + Q.lvl.name + '</div><div class="pct">' + pct + ' %</div><div>' + Q.ok + ' z ' + n + ' správne</div><div class="grade">' + grade(pct) + '</div>' +
+    '<div class="btns" style="justify-content:center"><button class="btn pri" type="button" data-again>Znova</button><button class="btn ghost" type="button" data-levels>Iná úroveň</button></div>' +
+    '<div class="review">' + Q.answers.map((r, i) => '<div class="it"><b class="' + (r.ok ? 'ok">✓' : 'no">✗') + '</b> ' + (i + 1) + '. ' + r.q + (r.ok ? '' : '<br><span class="soft">tvoja: ' + (r.you || '—') + ' · správne: <b>' + (r.a.length < 40 ? fmtAns(r.a) : r.a) + '</b></span>') + '<div class="soft" style="font-size:14px">' + r.s + '</div></div>').join('') + '</div></div>';
+  box.onclick = e => { if (e.target.closest('[data-again]')) startQuiz(Q.lvl.id); if (e.target.closest('[data-levels]')) { box.innerHTML = ''; $('#levels').scrollIntoView({ behavior: 'smooth' }); } };
+  renderLevels();
+}
+
+/* ---------- rýchly triedič na stránke Ako to rozoznať ---------- */
+(function sorter() {
+  const items = shuffle(TYP).slice(0, 8);
+  const keys = ['VB', 'VS', 'PB', 'PS', 'KB'];
+  const short = { VB: 'V bez', VS: 'V s (nᵏ)', PB: 'P bez', PS: 'P s', KB: 'C (komb.)' };
+  $('#sorter').innerHTML = items.map(([q, a, s], i) => '<div class="card" data-a="' + a + '"><p style="margin-top:0"><b>' + (i + 1) + '.</b> ' + q + '</p><div class="btns">' + keys.map(k => '<button class="btn sm" type="button" data-k="' + k + '">' + short[k] + '</button>').join('') + '</div><p class="soft" hidden style="margin-bottom:0">' + s + '</p></div>').join('') +
+    '<p><button class="btn ghost" type="button" id="sorter-more">Iné príklady</button> <a href="#test" class="btn ghost" style="text-decoration:none">Celý test na typy →</a></p>';
+  $('#sorter').onclick = e => {
+    if (e.target.id === 'sorter-more') return sorter();
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    const card = b.closest('.card'); if (card.dataset.done) return; card.dataset.done = 1;
+    $$('[data-k]', card).forEach(x => { if (x.dataset.k === card.dataset.a) { x.style.background = 'var(--hl-g)'; x.style.borderColor = 'var(--green)'; } else if (x === b) { x.style.background = 'var(--hl-p)'; x.style.borderColor = 'var(--red)'; } else x.style.opacity = .45; });
+    $('p[hidden]', card).hidden = false;
+  };
+})();
+
+/* ---------- precvičovanie (úlohy z listov) ---------- */
+const PRACT = [
+  { h: 'Kombinácie: neriešené úlohy z pracovného listu', items: [
+    ['Koľkými spôsobmi môžeme náhodne vybrať 4 výrobky z 30 kusov?', '27 405', 'C<sub>4</sub>(30) = ' + fr('30 · 29 · 28 · 27', '4 · 3 · 2 · 1') + ' = 27 405'],
+    ['Na trati beží 8 súťažiacich, do finále postupujú prví traja. Koľko je možností na postupujúcu trojicu?', '56', 'Postupujúca trojica je len skupina (nezáleží, kto bol prvý): C<sub>3</sub>(8) = 56. <span class="soft">Ak by išlo o poradie na stupňoch víťazov, bolo by to V<sub>3</sub>(8) = 336.</span>'],
+    ['Koľkými spôsobmi môžeme rozdeliť 12 hráčov na dve šesťčlenné družstvá?', '462', 'Vyberiem prvú šesticu, druhú tvoria zvyšní: C<sub>6</sub>(12) = 924. Rozdelenie {A, B} je rovnaké ako {B, A}, preto / 2 = 462'],
+    ['Skúšajúci má 20 príkladov z aritmetiky a 30 z geometrie. a) 3 aritmetické + 2 geometrické, b) 1 aritmetický + 2 geometrické. Koľko zadaní?', 'a) 495 900 · b) 8 700', 'a) C<sub>3</sub>(20) · C<sub>2</sub>(30) = 1 140 · 435 = 495 900<br>b) C<sub>1</sub>(20) · C<sub>2</sub>(30) = 20 · 435 = 8 700'],
+    ['Zo 7 mužov a 4 žien vyberáme 6-člennú skupinu, v ktorej sú aspoň 3 ženy.', '161', '„Aspoň 3“ = 3 alebo 4 ženy (viac ich nie je).<br>3 ženy + 3 muži: C<sub>3</sub>(4) · C<sub>3</sub>(7) = 4 · 35 = 140<br>4 ženy + 2 muži: C<sub>4</sub>(4) · C<sub>2</sub>(7) = 1 · 21 = 21<br>Spolu 140 + 21 = 161'],
+    ['Na brigáde je 15 chlapcov a 20 dievčat. Služba = 2 chlapci a 1 dievča. Koľko rôznych služieb?', '2 100', 'C<sub>2</sub>(15) · C<sub>1</sub>(20) = 105 · 20 = 2 100'],
+    ['Cestovný lístok má 9 okienok, strojček prederaví 3 alebo 4 okienka. Koľko rôznych kódov?', '210', '„alebo“ → sčítam: C<sub>3</sub>(9) + C<sub>4</sub>(9) = 84 + 126 = 210'],
+    ['Hokejové družstvo: 13 útočníkov, 5 obrancov, 2 brankári. Zostava: 3 útočníci, 2 obrancovia, 1 brankár.', '5 720', 'C<sub>3</sub>(13) · C<sub>2</sub>(5) · C<sub>1</sub>(2) = 286 · 10 · 2 = 5 720'],
+    ['4 dievčatá a 8 chlapcov rozdeľujeme na dve šesťčlenné volejbalové družstvá, v každom 2 dievčatá a 4 chlapci.', '210', 'Prvé družstvo: C<sub>2</sub>(4) · C<sub>4</sub>(8) = 6 · 70 = 420. Druhé je tým určené. Družstvá sú rovnocenné → / 2 = 210'],
+    ['Zo skupiny 10 dievčat a 5 chlapcov vyberáme trojicu: 2 dievčatá a 1 chlapec.', '225', 'C<sub>2</sub>(10) · C<sub>1</sub>(5) = 45 · 5 = 225']
+  ]},
+  { h: '20 detí, medzi nimi Alena a Jana. Vyberáme 8 detí tak, aby…', items: [
+    ['a) medzi vybranými bola Jana', '50 388', 'Jana je istá, zvyšných 7 vyberám z 19: C<sub>7</sub>(19) = 50 388'],
+    ['b) nebola Jana', '75 582', 'Jana vypadne, vyberám 8 z 19: C<sub>8</sub>(19) = 75 582'],
+    ['c) bola Jana aj Alena', '18 564', 'Obe isté, zvyšných 6 z 18: C<sub>6</sub>(18) = 18 564'],
+    ['d) bolo aspoň jedno z dievčat Alena, Jana', '82 212', 'Všetky − ani jedna: C<sub>8</sub>(20) − C<sub>8</sub>(18) = 125 970 − 43 758 = 82 212'],
+    ['e) bolo najviac jedno z dievčat Alena, Jana', '107 406', 'Všetky − obe naraz: C<sub>8</sub>(20) − C<sub>6</sub>(18) = 125 970 − 18 564 = 107 406'],
+    ['f) nebola ani Jana, ani Alena', '43 758', 'C<sub>8</sub>(18) = 43 758']
+  ]},
+  { h: 'V krabici je 10 výrobkov, 3 sú chybné. Vyberáme 5 tak, aby…', items: [
+    ['a) žiadny nebol chybný', '21', 'Všetkých 5 z 7 dobrých: C<sub>5</sub>(7) = 21'],
+    ['b) práve jeden bol chybný', '105', 'C<sub>1</sub>(3) · C<sub>4</sub>(7) = 3 · 35 = 105'],
+    ['c) najviac jeden bol chybný', '126', '0 chybných + 1 chybný = 21 + 105 = 126'],
+    ['d) práve dva boli chybné', '105', 'C<sub>2</sub>(3) · C<sub>3</sub>(7) = 3 · 35 = 105'],
+    ['e) najviac dva boli chybné', '231', '21 + 105 + 105 = 231 (alebo všetky 252 − tri chybné 21)'],
+    ['f) aspoň dva boli chybné', '126', '2 chybné + 3 chybné = 105 + C<sub>3</sub>(3) · C<sub>2</sub>(7) = 105 + 21 = 126']
+  ]},
+  { h: 'Číslice 1–9 (z tabule, úloha 7 a 2. úloha z poznámok)', items: [
+    ['Koľko vyrobíme 1-ciferných čísel?', '9', '9 číslic = 9 čísel'],
+    ['4-ciferné, číslice sa môžu opakovať', '6 561', '9 · 9 · 9 · 9 = 9⁴ = 6 561'],
+    ['7-ciferné, číslice sa môžu opakovať', '4 782 969', '9⁷ = 4 782 969'],
+    ['9-ciferné, číslice sa môžu opakovať', '387 420 489', '9⁹ = 387 420 489'],
+    ['9-ciferné, číslice sa neopakujú', '362 880', 'Použijem všetkých 9 číslic → P(9) = 9! = 362 880']
+  ]},
+  { h: 'Faktoriál: na zahriatie', items: [
+    ['<span class="fr"><span>8!</span><span>5! · 3!</span></span>', '56', fr('8 · 7 · 6', '6') + ' = 56'],
+    ['<span class="fr"><span>7! − 6!</span><span>6!</span></span>', '6', fr('6! (7 − 1)', '6!') + ' = 6'],
+    ['<span class="fr"><span>(n − 1)!</span><span>(n + 1)!</span></span>', '<span class="fr"><span>1</span><span>n (n + 1)</span></span>', fr('(n − 1)!', '(n + 1) · n · (n − 1)!') + ' = ' + fr('1', 'n² + n')],
+    ['<span class="fr"><span>n!</span><span>(n − 2)!</span></span> + <span class="fr"><span>(n − 1)!</span><span>(n − 2)!</span></span>', '(n − 1)(n + 1) = n² − 1', 'n (n − 1) + (n − 1) = (n − 1)(n + 1) = n² − 1'],
+    ['Riešte: <span class="fr"><span>(n + 1)!</span><span>(n − 1)!</span></span> = 20', 'n = 4', 'n (n + 1) = 20 → n² + n − 20 = 0 → (n + 5)(n − 4) = 0 → n = 4']
+  ]}
+];
+$('#practice').innerHTML = PRACT.map(g => '<h3>' + g.h + '</h3>' + g.items.map(([q, a, s]) => '<div class="card"><p style="margin-top:0">' + q + '</p><div class="btns noprint"><button class="btn sm" type="button" data-show="a">Výsledok</button><button class="btn sm ghost" type="button" data-show="s">Postup</button></div><p data-a hidden><span class="ans">' + a + '</span></p><p data-s hidden class="eq" style="font-size:17px">' + s + '</p></div>').join('')).join('');
+$('#practice').addEventListener('click', e => { const b = e.target.closest('[data-show]'); if (!b) return; const card = b.closest('.card'); const t = $('[data-' + b.dataset.show + ']', card); t.hidden = !t.hidden; if (b.dataset.show === 's' && !t.hidden) $('[data-a]', card).hidden = false; });
+
+/* ---------- skúšobná písomka ---------- */
+let timer = null, t0 = 0, P = null;
+function newPisomka() {
+  const items = [].concat(shuffle(FAKT).slice(0, 2), shuffle(ROVNICE).slice(0, 1), shuffle(SLOVNE).slice(0, 3), shuffle(TAZKE).slice(0, 2));
+  const pts = [1, 1, 2, 1, 1, 1, 2, 2];
+  P = { items, pts };
+  $('#pisomka').innerHTML = '<div class="quiz paper-test"><div class="qtop"><span><b>Písomka: kombinatorika</b></span><span>' + pts.reduce((a, b) => a + b) + ' bodov</span></div><ol>' +
+    items.map((it, i) => '<li><div>' + it.q + ' <span class="pts">(' + pts[i] + ' b)</span></div><div class="inrow noprint" style="margin-top:6px"><input type="text" data-i="' + i + '" placeholder="výsledok" aria-label="Výsledok úlohy ' + (i + 1) + '"></div><div class="fb" data-fb="' + i + '"></div></li>').join('') +
+    '</ol><div class="btns noprint"><button class="btn pri" type="button" id="pis-submit">Odovzdať</button></div><div id="pis-res"></div></div>';
+  $('#pis-submit').onclick = submitPisomka;
+  clearInterval(timer); t0 = Date.now(); const tm = $('#pis-timer'); tm.hidden = false;
+  timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); tm.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+}
+function submitPisomka() {
+  clearInterval(timer);
+  let got = 0; const max = P.pts.reduce((a, b) => a + b);
+  P.items.forEach((it, i) => {
+    const inp = $('input[data-i="' + i + '"]'); const ok = same(inp.value, it.a);
+    if (ok) got += P.pts[i];
+    inp.classList.add(ok ? 'ok' : 'no'); inp.readOnly = true;
+    const fb = $('[data-fb="' + i + '"]'); fb.classList.add('on');
+    fb.innerHTML = '<span class="v ' + (ok ? 'ok">✓ ' : 'no">✗ ') + '</span> správne: <b>' + fmtAns(it.a) + '</b><div class="soft" style="font-size:15px">' + it.s + '</div>';
+  });
+  const pct = Math.round(got / max * 100);
+  $('#pis-res').innerHTML = '<div class="score"><div class="pct">' + got + ' / ' + max + '</div><div>' + pct + ' % · čas ' + $('#pis-timer').textContent + '</div><div class="grade">' + grade(pct) + '</div></div>';
+  $('#pis-submit').disabled = true;
+  $('#pis-res').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+$('#pis-new').onclick = newPisomka;
+$('#pis-print').onclick = () => { if (!P) newPisomka(); window.print(); };
+
+/* ---------- kalkulačka ---------- */
+function calc() {
+  const n = Math.max(0, Math.min(200, parseInt($('#cn').value, 10) || 0)), k = Math.max(0, Math.min(200, parseInt($('#ck').value, 10) || 0));
+  const row = (name, f, v) => '<div><div class="k">' + name + '</div><div class="v">' + v + '</div><div class="f">' + f + '</div></div>';
+  $('#cout').innerHTML =
+    row('Variácie bez opak.', 'V' + k + '(' + n + ') = ' + n + '!/(' + n + '−' + k + ')!', k > n ? '0 (k > n)' : fmt(V(n, k))) +
+    row('Variácie s opak.', 'V′' + k + '(' + n + ') = ' + n + '^' + k, fmt(big(n) ** big(k))) +
+    row('Kombinácie', 'C' + k + '(' + n + ') = ' + n + '!/((' + n + '−' + k + ')!·' + k + '!)', k > n ? '0 (k > n)' : fmt(C(n, k))) +
+    row('Permutácie', 'P(' + n + ') = ' + n + '!', fmt(fact(n))) +
+    row('Faktoriál k', k + '!', fmt(fact(k)));
+}
+function calcWord() {
+  const raw = $('#cw').value.toUpperCase();
+  const parts = raw.includes(',') || raw.includes(' ') ? raw.split(/[\s,;]+/).filter(Boolean) : [...raw.replace(/\s/g, '')];
+  if (!parts.length || parts.length > 60) { $('#cwout').innerHTML = ''; return; }
+  const cnt = {}; parts.forEach(p => cnt[p] = (cnt[p] || 0) + 1);
+  const ks = Object.values(cnt).sort((a, b) => b - a); let den = 1n; ks.forEach(x => den *= fact(x));
+  const n = parts.length, r = fact(n) / den;
+  $('#cwout').innerHTML = '<div><div class="k">n = ' + n + '</div><div class="f" style="font-size:14px">' + Object.entries(cnt).map(([a, b]) => a + ' ' + b + '×').join(', ') + '</div></div>' +
+    '<div><div class="k">P′<sub>' + ks.join(',') + '</sub>(' + n + ')</div><div class="v">' + fmt(r) + '</div><div class="f">' + n + '! / (' + ks.filter(x => x > 1).map(x => x + '!').join('·') + (ks.some(x => x > 1) ? '' : '1') + ')</div></div>';
+}
+['#cn', '#ck'].forEach(s => $(s).addEventListener('input', calc));
+$('#cw').addEventListener('input', calcWord);
+calc(); calcWord();
+
+route();
+})();
+</script>
+</body>
+</html>
