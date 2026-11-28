@@ -231,7 +231,7 @@ function render() {
         field('Názov', 'title', t.title, 'wide') +
         field('Predmet', 'subject', t.subject, '', 'subjects') +
         '<label class="f"><span>Termín písomky</span><input type="date" data-k="date" value="' + esc(t.date || '') + '"></label>' +
-        field('Druh (napr. Ťahák · autor)', 'kind', t.kind) +
+        field('Druh (napr. Príprava na písomku · autor)', 'kind', t.kind) +
         field('Súbor (cesta)', 'url', t.url) +
         '<label class="f wide"><span>Popis</span><textarea data-k="desc">' + esc(t.desc || '') + '</textarea></label>' +
         '<label class="f wide"><span>Kľúčové slová na hľadanie (oddeľ čiarkou)</span><textarea data-k="tags" style="min-height:54px">' + esc((t.tags || []).join(', ')) + '</textarea></label>' +

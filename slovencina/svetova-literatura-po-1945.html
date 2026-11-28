@@ -1,0 +1,1773 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Svetová literatúra po roku 1945 – príprava na písomku</title>
+<meta name="theme-color" content="#F1ECE2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Dizajn: povojnová medzinárodná (švajčiarska) typografia 50. a 60. rokov – papier, čierna, mriežka, čísla.
+   Farby nesú význam: modrá = Západ, červená = Východ, štyri skupiny západných smerov majú vlastný odtieň. */
+:root{
+  --paper:#F1ECE2; --paper2:#E7E0D1; --card:#F8F5EE; --ink:#15140F; --muted:#615B4F; --rule:rgba(21,20,15,.15); --rule2:rgba(21,20,15,.32);
+  --west:#1E4E8C; --east:#C8281C;
+  --g-real:#94661A; --g-revolt:#B4462B; --g-exp:#2D6A56; --g-play:#6A4A98;
+  --ok:#2D6A56; --bad:#C8281C; --hl:#F3D46B;
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --paper:#131311; --paper2:#1C1B18; --card:#1A1916; --ink:#ECE7DC; --muted:#A49E91; --rule:rgba(236,231,220,.13); --rule2:rgba(236,231,220,.3);
+  --west:#7CA4E4; --east:#F06A5E;
+  --g-real:#D4A24E; --g-revolt:#E7795D; --g-exp:#69B79B; --g-play:#A88BDA;
+  --ok:#69B79B; --bad:#F06A5E; --hl:#6B5A17;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px;background:var(--paper)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);font-variation-settings:"wdth" 100}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+b,strong{font-weight:700}
+.mono{font-family:var(--mono)}
+::selection{background:var(--hl)}
+
+/* ---------- horná lišta ---------- */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px max(18px,env(safe-area-inset-left));min-height:54px}
+.home{font:600 13px/1 var(--mono);text-decoration:none;letter-spacing:.02em;white-space:nowrap;opacity:.8}
+.home:hover{opacity:1}
+.bar .ttl{font-weight:800;font-variation-settings:"wdth" 80;font-size:15px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .2s}
+.bar.scrolled .ttl{opacity:1}
+.bar .sp{flex:1}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--ink);width:0}
+.ibtn{appearance:none;border:1px solid var(--rule2);background:transparent;color:var(--ink);border-radius:999px;height:34px;min-width:34px;padding:0 12px;font:600 13px/1 var(--mono);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ibtn:hover{background:var(--paper2)}
+.ibtn svg{width:16px;height:16px}
+
+/* ---------- mriežka strany ---------- */
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;padding:0 max(18px,env(safe-area-inset-left)) 120px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:28px 0 20px;scrollbar-width:thin}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc>ol>li{border-top:1px solid var(--rule)}
+.toc a{display:flex;gap:10px;padding:7px 0;text-decoration:none;font-size:14.5px;line-height:1.3;color:var(--muted)}
+.toc a .n{font:500 12px/1.6 var(--mono);min-width:22px}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on .n{color:var(--east)}
+.toc ol ol{padding:0 0 8px 32px}
+.toc ol ol a{padding:3px 0;font-size:13.5px}
+.toc ol ol a .dot{width:7px;height:7px;border-radius:2px;margin-top:5px;flex:none}
+main{min-width:0}
+@media (max-width:1000px){
+  .wrap{grid-template-columns:1fr;gap:0}
+  .toc{position:sticky;top:54px;z-index:20;max-height:none;overflow-x:auto;overflow-y:hidden;padding:0;margin:0 calc(-1*max(18px,env(safe-area-inset-left)));background:var(--paper);border-bottom:1px solid var(--rule);scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc>ol{display:flex;padding:0 14px}
+  .toc>ol>li{border:0}
+  .toc ol ol{display:none}
+  .toc a{white-space:nowrap;padding:11px 9px;font-size:14px}
+  .toc a .n{display:none}
+  .toc a.on{box-shadow:inset 0 -2px 0 var(--ink)}
+  html{scroll-padding-top:110px}
+}
+
+/* ---------- úvod ---------- */
+.hero{padding:44px 0 26px;border-bottom:2px solid var(--ink)}
+.kicker{font:500 12.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hero .big{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;margin:10px 0 18px}
+.yr{font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(112px,19vw,248px);line-height:.78;letter-spacing:-.035em;margin:0}
+.yr span{color:var(--east)}
+.hero h1{font-weight:800;font-variation-settings:"wdth" 82;font-size:clamp(34px,5.2vw,62px);line-height:.98;letter-spacing:-.015em;margin:0 0 6px;max-width:12ch}
+.lede{font-size:clamp(17px,1.9vw,20px);max-width:62ch;margin:0 0 22px}
+.split{display:grid;grid-template-columns:1fr 6px 1fr;height:44px;margin:8px 0 10px;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.split .w{background:var(--west);display:flex;align-items:center;padding:0 14px}
+.split .e{background:var(--east);display:flex;align-items:center;justify-content:flex-end;padding:0 14px}
+.split .c{background:repeating-linear-gradient(180deg,var(--ink) 0 5px,transparent 5px 9px)}
+.splitcap{display:flex;justify-content:space-between;gap:12px;font:500 12px/1.4 var(--mono);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule2);border-radius:999px;padding:6px 12px;font:500 13px/1.2 var(--mono)}
+.chip.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip i{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+/* ---------- sekcie ---------- */
+section.s{padding:64px 0 8px}
+.sh{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:26px}
+.sh .num{font:500 13px/1 var(--mono);color:var(--east)}
+.sh h2{margin:0;font-weight:800;font-variation-settings:"wdth" 80;font-size:clamp(30px,4vw,46px);line-height:1;letter-spacing:-.012em}
+.sh p{grid-column:2;margin:6px 0 0;color:var(--muted);max-width:66ch}
+h3{font-weight:800;font-variation-settings:"wdth" 88;font-size:22px;line-height:1.15;margin:30px 0 10px;letter-spacing:-.005em}
+h4{font:600 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+p{margin:0 0 12px}
+ul.b{margin:0 0 12px;padding:0;list-style:none}
+ul.b>li{position:relative;padding-left:18px;margin:5px 0}
+ul.b>li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--ink)}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--rule);padding:18px 20px}
+.panel h3:first-child,.panel h4:first-child{margin-top:0}
+.note{border-left:3px solid var(--east);padding:10px 14px;background:var(--card);margin:14px 0;font-size:15.5px}
+.note.blue{border-color:var(--west)}
+.note b.t{display:block;font:600 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.tag{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px;color:#fff;vertical-align:2px}
+.q{font-style:normal;background:color-mix(in srgb,var(--hl) 55%,transparent);padding:0 3px}
+
+/* zadanie od učiteľky */
+.todo{counter-reset:t;list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.todo li{counter-increment:t;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.todo li::before{content:"0" counter(t);font:500 13px/1 var(--mono);color:var(--east)}
+.todo .go{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.todo .go a{font:500 12.5px/1 var(--mono);border:1px solid var(--rule2);padding:6px 9px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.todo .go a:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:640px){.todo li{grid-template-columns:34px 1fr}.todo .go{grid-column:2;justify-content:flex-start}}
+
+/* kontext */
+.ctx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule2);border-left:1px solid var(--rule2)}
+.ctx>div{border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2);padding:18px 18px 14px}
+.ctx .n{font:900 56px/1 var(--sans);font-variation-settings:"wdth" 62;color:var(--east)}
+.ctx h3{margin:6px 0 8px}
+@media (max-width:760px){.ctx{grid-template-columns:1fr}}
+
+/* časová os */
+.tl{position:relative;margin:24px 0 8px}
+.tl-head{display:grid;grid-template-columns:64px 1fr 1fr;gap:14px;font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.tl-row{display:grid;grid-template-columns:64px 1fr 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4}
+.tl-row .y{font:600 14px/1.4 var(--mono)}
+.tl-row .lit b{font-weight:700}
+.tl-row .lit .tag{margin-right:6px}
+@media (max-width:640px){.tl-head{display:none}.tl-row{grid-template-columns:52px 1fr}.tl-row .his,.tl-row .lit{grid-column:2}.tl-row .his:empty,.tl-row .lit:empty{display:none}.tl-row .his{color:var(--muted)}}
+
+/* Západ × Východ */
+.blocs{display:grid;grid-template-columns:minmax(0,1.45fr) 10px minmax(0,1fr);gap:0;margin-top:8px}
+.bloc{padding:0}
+.bloc .bh{color:#fff;padding:14px 16px 12px}
+.bloc.w .bh{background:var(--west)}
+.bloc.e .bh{background:var(--east)}
+.bloc .bh .kicker{color:rgba(255,255,255,.82)}
+.bloc .bh h3{margin:2px 0 0;color:#fff;font-size:26px}
+.bloc .bb{border:1px solid var(--rule2);border-top:0;padding:14px 16px;background:var(--card)}
+.curtain{background:repeating-linear-gradient(180deg,var(--ink) 0 7px,transparent 7px 12px);margin:0 2px}
+@media (max-width:860px){.blocs{grid-template-columns:1fr}.curtain{height:10px;margin:4px 0;background:repeating-linear-gradient(90deg,var(--ink) 0 7px,transparent 7px 12px)}}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.grp{border:1px solid var(--rule);border-top:4px solid var(--c);padding:10px 12px;background:var(--paper)}
+.grp b{display:block;font-size:15px}
+.grp a{display:inline-block;margin:4px 6px 0 0;font:500 12.5px/1.3 var(--mono);text-decoration:none;border-bottom:1px solid var(--c)}
+@media (max-width:520px){.groups{grid-template-columns:1fr}}
+.tree{margin:10px 0 6px;padding:0;list-style:none}
+.tree>li{padding:10px 12px;border:1px solid var(--rule);margin-bottom:8px;background:var(--paper)}
+.tree>li b{display:block}
+
+/* znaky tvorby */
+.signs{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--rule2)}
+.signs li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,.8fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.signs li::before{content:counter(s);font:900 36px/1 var(--sans);font-variation-settings:"wdth" 62}
+.signs .wh{font-size:14.5px;color:var(--muted)}
+.signs .wh b{color:var(--ink);font-weight:600}
+@media (max-width:700px){.signs li{grid-template-columns:40px 1fr}.signs .wh{grid-column:2}}
+
+/* smery – karty */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;font:500 13px/1.3 var(--mono)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.smer{border-top:6px solid var(--c);background:var(--card);border-left:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 34px;scroll-margin-top:80px}
+@media (max-width:1000px){.smer{scroll-margin-top:112px}}
+.smer-h{display:grid;grid-template-columns:auto 1fr;gap:0 18px;padding:18px 22px 14px;border-bottom:1px solid var(--rule)}
+.smer-h .nn{font:900 64px/0.85 var(--sans);font-variation-settings:"wdth" 62;color:var(--c);grid-row:span 2}
+.smer-h h3{margin:0;font-size:clamp(26px,3.2vw,36px);font-variation-settings:"wdth" 78;line-height:1}
+.smer-h .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font:500 13px/1.3 var(--mono);color:var(--muted)}
+.smer-h .meta .tag{background:var(--c)}
+.smer-b{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0}
+.smer-b>div{padding:16px 22px}
+.smer-b>div+div{border-left:1px solid var(--rule)}
+@media (max-width:820px){.smer-b{grid-template-columns:minmax(0,1fr)}.smer-b>div+div{border-left:0;border-top:1px solid var(--rule)}.smer-h{padding:16px}.smer-b>div{padding:14px 16px}}
+.smer-b h4:first-child{margin-top:0}
+.aut{list-style:none;margin:0;padding:0}
+.aut li{padding:6px 0;border-bottom:1px dashed var(--rule)}
+.aut li:last-child{border-bottom:0}
+.aut b{display:block}
+.aut em{font-style:italic}
+.spot{background:color-mix(in srgb,var(--c) 10%,transparent);border-left:3px solid var(--c);padding:10px 12px;font-size:15px}
+.spot h4{margin:0 0 6px;color:var(--c)}
+.spot ul.b>li::before{background:var(--c)}
+.work{border-top:1px solid var(--rule);padding:18px 22px}
+@media (max-width:820px){.work{padding:16px}}
+.work>h4:first-child{margin-top:0}
+.work h3{margin-top:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin:10px 0 14px}
+.facts>div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:9px 11px;font-size:14.5px;line-height:1.35}
+.facts>div span{display:block;font:600 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+details.more{border-top:1px solid var(--rule)}
+details.more>summary{cursor:pointer;list-style:none;padding:13px 22px;font:600 13px/1.3 var(--mono);display:flex;align-items:center;gap:10px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";font:600 18px/1 var(--mono);width:16px;color:var(--c,var(--ink))}
+details.more[open]>summary::before{content:"–"}
+details.more>summary:hover{background:var(--paper2)}
+details.more .in{padding:2px 22px 18px}
+@media (max-width:820px){details.more>summary{padding:13px 16px}details.more .in{padding:2px 16px 16px}}
+.pitfall{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:12px 22px;border-top:1px solid var(--rule);background:var(--paper)}
+.pitfall b.t{font:700 11px/1.7 var(--mono);letter-spacing:.08em;color:var(--east);flex:none}
+@media (max-width:820px){.pitfall{padding:12px 16px}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(st);position:absolute;left:0;top:7px;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 12.5px/1 var(--mono)}
+table.t{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 14px}
+table.t th{text-align:left;font:600 11px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 10px 6px 0}
+table.t td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+table.t td:first-child{font-weight:700}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table{min-width:560px}
+
+/* Salinger */
+.sal{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px}
+@media (max-width:900px){.sal{grid-template-columns:minmax(0,1fr)}}
+.link-card{display:block;border:2px solid var(--ink);padding:16px 18px;text-decoration:none;background:var(--card)}
+.link-card:hover{background:var(--ink);color:var(--paper)}
+.link-card .kicker{color:inherit;opacity:.7}
+.link-card b{display:block;font-size:22px;font-variation-settings:"wdth" 82;font-weight:800;margin:4px 0}
+.phase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin:10px 0}
+.phase>div{padding:10px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.phase>div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.phase .n{font:900 30px/1 var(--sans);font-variation-settings:"wdth" 62;color:var(--g-revolt)}
+.phase b{display:block;margin:4px 0}
+.phase p{font-size:14.5px;margin:0}
+@media (max-width:760px){.phase{grid-template-columns:1fr 1fr}.phase>div:nth-child(3){padding-left:0;border-left:0}}
+
+/* pojmy */
+.search{display:flex;gap:10px;align-items:center;margin:0 0 16px}
+.search input{flex:1;max-width:420px;font:400 16px/1 var(--sans);padding:11px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:0}
+.search input:focus{outline:2px solid var(--west);outline-offset:1px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0;border-top:1px solid var(--rule2);border-left:1px solid var(--rule2)}
+.gloss>div{border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2);padding:13px 15px;background:var(--card)}
+.gloss b{display:block;font-size:17px;font-variation-settings:"wdth" 88;margin-bottom:3px}
+.gloss p{font-size:14.5px;margin:0 0 5px;line-height:1.45}
+.gloss .ex{font:500 12.5px/1.4 var(--mono);color:var(--muted)}
+.gloss .ex::before{content:"→ "}
+
+/* trenažér a test */
+.trainer{border:2px solid var(--ink);background:var(--card)}
+.tr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--rule2);font:500 13px/1.3 var(--mono)}
+.tr-text{padding:20px 22px;font-size:17px;line-height:1.6;white-space:pre-line;font-family:Georgia,'Times New Roman',serif;border-bottom:1px solid var(--rule)}
+.tr-text.poem{white-space:pre;overflow-x:auto}
+.tr-text.drama{white-space:pre-line}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 16px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{appearance:none;text-align:left;border:1.5px solid var(--rule2);background:var(--paper);color:var(--ink);padding:11px 13px;font:500 15.5px/1.3 var(--sans);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt .k{font:600 12px/1.6 var(--mono);opacity:.6}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--paper))}
+.opt:disabled{cursor:default}
+.fb{padding:0 16px 14px;font-size:15.5px}
+.fb .v{font:700 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.fb .v.ok{color:var(--ok)} .fb .v.bad{color:var(--bad)}
+.tr-nav{display:flex;justify-content:flex-end;gap:8px;padding:0 16px 16px}
+.btn{appearance:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 16px;font:600 14px/1 var(--mono);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{opacity:.88}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.fbtn{appearance:none;border:1px solid var(--rule2);background:transparent;color:var(--ink);padding:7px 11px;font:500 13px/1 var(--mono);cursor:pointer;border-radius:999px}
+.fbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.meter{flex:1;min-width:120px;height:6px;background:var(--rule);position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);width:0;transition:width .3s}
+.qtext{padding:18px 20px 4px;font-size:19px;font-weight:600;line-height:1.35}
+.done{padding:26px 20px;text-align:center}
+.done .big{font:900 64px/1 var(--sans);font-variation-settings:"wdth" 62}
+
+/* ťahák */
+.cheat{border:2px solid var(--ink);background:var(--card);padding:20px 22px}
+.cheat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.cheat h3{margin:0;font-size:28px;font-variation-settings:"wdth" 78}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule2);border-left:1px solid var(--rule2);margin:12px 0}
+.cg>div{border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2);padding:10px 12px;border-top:4px solid var(--c);font-size:13.8px;line-height:1.4}
+.cg b.h{display:block;font-size:16px;font-variation-settings:"wdth" 85;font-weight:800}
+.cg .w{font:500 11.5px/1.4 var(--mono);color:var(--muted);display:block;margin:1px 0 4px}
+.cg .a{display:block;margin-bottom:4px}
+.cg .k{display:flex;flex-wrap:wrap;gap:4px}
+.cg .k span{font:500 11.5px/1.3 var(--mono);border:1px solid var(--rule2);padding:2px 5px}
+@media (max-width:900px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.cg{grid-template-columns:1fr}}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:14px}
+.mini h4{margin-top:4px}
+.mini ul.b>li{margin:3px 0}
+@media (max-width:820px){.mini{grid-template-columns:1fr}}
+
+footer{border-top:2px solid var(--ink);margin-top:70px;padding-top:16px;font:500 12.5px/1.6 var(--mono);color:var(--muted)}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:25;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+
+/* tlač: len ťahák */
+@media print{
+  body.print-cheat .bar, body.print-cheat .toc, body.print-cheat main > *:not(#tahak), body.print-cheat #tahak .sh, body.print-cheat .totop, body.print-cheat footer, body.print-cheat .noprint{display:none!important}
+  body.print-cheat .wrap{display:block;padding:0}
+  body.print-cheat #tahak{padding:0}
+  body.print-cheat .cheat{border:0;padding:0}
+  body.print-cheat .cg{grid-template-columns:repeat(3,1fr)}
+  body.print-cheat .mini{grid-template-columns:repeat(3,1fr)}
+  body{background:#fff;color:#000;font-size:11px}
+  .smer,.panel{break-inside:avoid}
+  @page{margin:10mm}
+}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="home" href="../index.html">← Príprava na písomky</a>
+    <span class="ttl">Svetová literatúra po roku 1945</span>
+    <span class="sp"></span>
+    <button class="ibtn" id="themeBtn" type="button" aria-label="Prepnúť tmavý režim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="Obsah">
+  <ol>
+    <li><a href="#zadanie"><span class="n">00</span>Čo bude na písomke</a></li>
+    <li><a href="#kontext"><span class="n">01</span>Kontext</a></li>
+    <li><a href="#bloky"><span class="n">02</span>Západ × Východ</a></li>
+    <li><a href="#znaky"><span class="n">03</span>Znaky tvorby</a></li>
+    <li><a href="#smery"><span class="n">04</span>Smery a autori</a>
+      <ol>
+        <li><a href="#s-neorealizmus"><i class="dot" style="background:var(--g-real)"></i>Neorealizmus</a></li>
+        <li><a href="#s-existencializmus"><i class="dot" style="background:var(--g-revolt)"></i>Existencializmus</a></li>
+        <li><a href="#s-beatnici"><i class="dot" style="background:var(--g-revolt)"></i>Beatnici</a></li>
+        <li><a href="#s-rozhnevani"><i class="dot" style="background:var(--g-revolt)"></i>Rozhnevaní mladí muži</a></li>
+        <li><a href="#s-absurdna"><i class="dot" style="background:var(--g-exp)"></i>Absurdná dráma</a></li>
+        <li><a href="#s-epicke"><i class="dot" style="background:var(--g-exp)"></i>Epické divadlo</a></li>
+        <li><a href="#s-novy-roman"><i class="dot" style="background:var(--g-exp)"></i>Nový román</a></li>
+        <li><a href="#s-fantasticka"><i class="dot" style="background:var(--g-play)"></i>Fantastická lit. · Orwell</a></li>
+        <li><a href="#s-magicky"><i class="dot" style="background:var(--g-play)"></i>Magický realizmus</a></li>
+        <li><a href="#s-postmoderna"><i class="dot" style="background:var(--g-play)"></i>Postmoderna</a></li>
+        <li><a href="#s-solzenicyn"><i class="dot" style="background:var(--east)"></i>Solženicyn</a></li>
+      </ol>
+    </li>
+    <li><a href="#salinger"><span class="n">05</span>Salinger</a></li>
+    <li><a href="#autori"><span class="n">06</span>Ďalší autori</a></li>
+    <li><a href="#pojmy"><span class="n">07</span>Literárne pojmy</a></li>
+    <li><a href="#ukazky"><span class="n">08</span>Práca s textom</a></li>
+    <li><a href="#test"><span class="n">09</span>Test</a></li>
+    <li><a href="#tahak"><span class="n">10</span>Ťahák</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<!-- ===================== ÚVOD ===================== -->
+<div class="hero">
+  <div class="kicker">Slovenčina · literatúra · príprava na písomku</div>
+  <div class="big">
+    <p class="yr" aria-hidden="true">19<span>45</span></p>
+    <h1>Svetová literatúra po roku 1945</h1>
+  </div>
+  <p class="lede">Svet po vojne sa rozdelil na dva bloky a literatúra s ním. Na Západe vzniklo naraz veľa smerov, na Východe smel byť len jeden. Tu je všetko, čo chce učiteľka: kontext, každý smer so znakmi a autormi, Salinger, pojmy a nácvik práce s ukážkou.</p>
+  <div class="split" aria-hidden="true"><div class="w">Západný blok</div><div class="c"></div><div class="e">Východný blok</div></div>
+  <div class="splitcap"><span>sloboda tvorby · veľa smerov naraz</span><span>železná opona</span><span>cenzúra · socialistický realizmus</span></div>
+  <div class="chips">
+    <span class="chip dark" id="countdown">Písomka: streda 2. 12. 2026</span>
+    <span class="chip">11 smerov a autorov</span>
+    <span class="chip">12 ukážok na nácvik</span>
+    <span class="chip">test + ťahák na konci</span>
+  </div>
+</div>
+
+<!-- ===================== 00 ZADANIE ===================== -->
+<section class="s" id="zadanie">
+  <div class="sh"><span class="num">00</span><h2>Čo bude na písomke</h2><p>Presne podľa správy od učiteľky. Pri každom bode sú odkazy na časti stránky, kde to nájdeš.</p></div>
+  <ol class="todo">
+    <li><div><b>Všeobecná charakteristika obdobia</b><br><span class="muted small">historický a spoločenský kontext, rozdelenie vývoja literatúry v západnom a východnom bloku, znaky literárnej tvorby po roku 1945</span></div><div class="go"><a href="#kontext">kontext</a><a href="#bloky">Západ × Východ</a><a href="#znaky">znaky</a></div></li>
+    <li><div><b>Literárne smery a formy a ich znaky</b><br><span class="muted small">vedieť ich identifikovať, vyhľadať v texte a dokázať na základe ukážky: neorealizmus (Moravia), existencializmus (Sartre), beatnici (Ferlinghetti), rozhnevaní mladí muži, absurdná dráma (Beckett), epické divadlo, nový román (Robbe-Grillet), fantastická literatúra (Orwell), magický realizmus (Márquez), postmoderna (Eco), A. Solženicyn</span></div><div class="go"><a href="#smery">smery</a><a href="#ukazky">nácvik</a></div></li>
+    <li><div><b>Salinger: Kto chytá v žite</b> <span class="tag" style="background:var(--east)">detailne</span><br><span class="muted small">rozbor, postavy, dej, symboly</span></div><div class="go"><a href="#salinger">Salinger</a></div></li>
+    <li><div><b>Práca s textom a použitie literárnych pojmov</b><br><span class="muted small">nájsť znak v ukážke a doložiť ho citátom</span></div><div class="go"><a href="#pojmy">pojmy</a><a href="#ukazky">práca s textom</a></div></li>
+  </ol>
+  <div class="note blue"><b class="t">Ako sa to učiť</b>Najprv si prečítaj kontext a rozdelenie na Západ a Východ. Potom smery: pri každom si zapamätaj <b>krajinu, autora, dielo a 3 znaky</b> a pozri si rámček <b>„Spoznáš to v ukážke podľa“</b>. Nakoniec si to over v časti <a href="#ukazky">Práca s textom</a> (tipuješ smer z ukážky) a v <a href="#test">teste</a>. Ťahák v bodoch je úplne na konci.</div>
+  <div class="note"><b class="t">Učiteľka zdôrazňuje</b>Odpovede formuluj sám a <b>každé tvrdenie dolož miestom v texte</b>. Ukážky zo <i>Sto rokov samoty</i>, z bítnikov, z existencializmu a z <i>Čakania na Godota</i> sú aj v maturitných otázkach.</div>
+</section>
+
+<!-- ===================== 01 KONTEXT ===================== -->
+<section class="s" id="kontext">
+  <div class="sh"><span class="num">01</span><h2>Historický a spoločenský kontext</h2><p>Mimoliterárne vplyvy, teda problémy spoločnosti, ktoré literatúru po roku 1945 formovali. Na písomke ich vymenuj v tomto poradí.</p></div>
+  <div class="ctx">
+    <div>
+      <div class="n">01</div>
+      <h3>Druhá svetová vojna</h3>
+      <ul class="b small">
+        <li>koniec vojny 1945, <b>použitie atómovej bomby</b> (Hirošima, Nagasaki)</li>
+        <li>holokaust, milióny mŕtvych → trauma, pocity viny</li>
+        <li><b>prehodnocovanie minulosti</b>, strata viery v rozum a pokrok</li>
+        <li>otázka: ako mohol človek urobiť toto človeku?</li>
+      </ul>
+    </div>
+    <div>
+      <div class="n">02</div>
+      <h3>Bipolarita sveta</h3>
+      <ul class="b small">
+        <li>svet rozdelený na <b>západný blok</b> (USA, západná Európa) a <b>východný blok</b> (ZSSR a krajiny pod jeho vplyvom, aj ČSR po roku 1948)</li>
+        <li>hranica medzi nimi = <b>železná opona</b></li>
+        <li>politické hranice ovplyvnili <b>slobodu tvorby, kontrolu kultúry aj podobu literatúry</b></li>
+      </ul>
+    </div>
+    <div>
+      <div class="n">03</div>
+      <h3>Studená vojna</h3>
+      <ul class="b small">
+        <li>napätie medzi veľmocami bez priamej vojny medzi nimi</li>
+        <li><b>vojna v Kórei</b>, <b>vojna vo Vietname</b>, kubánska kríza</li>
+        <li>pretekanie v zbrojení, <b>hrozba jadrovej vojny</b></li>
+        <li>koniec: pád berlínskeho múru 1989, rozpad ZSSR 1991</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Časová os: dejiny a knihy vedľa seba</h3>
+  <p class="muted small">Vľavo, čo sa dialo vo svete. Vpravo diela, ktoré treba poznať. Farba štítku = skupina smeru (legenda je pri smeroch).</p>
+  <div class="tl" id="timeline">
+    <div class="tl-head"><span>Rok</span><span>Vo svete</span><span>V literatúre</span></div>
+  </div>
+</section>
+
+<!-- ===================== 02 ZÁPAD × VÝCHOD ===================== -->
+<section class="s" id="bloky">
+  <div class="sh"><span class="num">02</span><h2>Západ × Východ</h2><p>Rozdelenie vývoja literatúry. Toto je najčastejšia otázka z „charakteristiky obdobia“.</p></div>
+  <div class="blocs">
+    <div class="bloc w">
+      <div class="bh"><div class="kicker">sloboda tvorby</div><h3>Západný blok</h3></div>
+      <div class="bb">
+        <p>Autori môžu písať slobodne, ale v literatúre je <b>strach z ďalšej vojny</b>, <b>neschopnosť komunikovať</b> a kríza hodnôt. Naraz vzniká <b>veľa smerov</b> (pluralita). Podľa prezentácie z hodiny sa delia do štyroch skupín:</p>
+        <div class="groups">
+          <div class="grp" style="--c:var(--g-real)"><b>Pokračovanie tradície realizmu</b><a href="#s-neorealizmus">neorealizmus</a></div>
+          <div class="grp" style="--c:var(--g-revolt)"><b>Negatívne pocity, vzbura</b><a href="#s-existencializmus">existencializmus</a><a href="#s-beatnici">beatnici</a><a href="#s-rozhnevani">rozhnevaní mladí muži</a><a href="#salinger">(Salinger)</a></div>
+          <div class="grp" style="--c:var(--g-exp)"><b>Experiment</b><a href="#s-novy-roman">nový román</a><a href="#s-absurdna">absurdná dráma</a><a href="#s-epicke">epické divadlo</a></div>
+          <div class="grp" style="--c:var(--g-play)"><b>Hra a fantázia</b><a href="#s-postmoderna">postmodernizmus</a><a href="#s-fantasticka">fantastická literatúra</a><a href="#s-magicky">magický realizmus</a></div>
+        </div>
+        <p class="small muted">V zošite je to isté ako zoznam: existencializmus, neorealizmus, magický realizmus, postmodernizmus, nový román, absurdná dráma, epické divadlo, beatnici, rozhnevaní mladí muži.</p>
+      </div>
+    </div>
+    <div class="curtain" aria-hidden="true"></div>
+    <div class="bloc e">
+      <div class="bh"><div class="kicker">cenzúra</div><h3>Východný blok</h3></div>
+      <div class="bb">
+        <p>Jediný povolený smer je <b>socialistický realizmus</b>. Literatúra má slúžiť politike strany. Všetko ostatné zakazuje <b>cenzúra</b>. Literatúra sa delí na tri prúdy:</p>
+        <ul class="tree">
+          <li><b>a) oficiálna tvorba</b><span class="small">prešla cenzúrou, vychádza legálne a podporuje režim</span></li>
+          <li><b>b) exilová tvorba</b><span class="small">autori, ktorí emigrovali, píšu a vydávajú v zahraničí</span></li>
+          <li><b>c) samizdatová tvorba</b><span class="small">„podpultová“: zakázané texty sa opisujú na stroji a tajne šíria</span></li>
+        </ul>
+        <h4>Znaky socialistického realizmu</h4>
+        <ul class="b small">
+          <li>schematizmus, čierno-biele postavy</li>
+          <li>kladný hrdina: robotník, roľník, komunista</li>
+          <li>optimizmus, budovanie socializmu, triedny boj</li>
+          <li>literatúra ako nástroj propagandy</li>
+        </ul>
+        <p class="small">Prenasledovaní autori: <b>Boris Pasternak</b>, <b>Alexander Solženicyn</b> (<a href="#s-solzenicyn">viac</a>). Naopak, Orwellove <i>1984</i> a <i>Zvieracia farma</i> boli na Východe zakázané.</p>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b class="t">Nepomýľ si</b><b>Neorealizmus</b> (Taliansko, Západ) nie je <b>socialistický realizmus</b> (Východ). Neorealizmus ukazuje biedu bez prikrášľovania a autor nehodnotí. Socialistický realizmus má kladného hrdinu, optimizmus a politický cieľ.</div>
+</section>
+
+<!-- ===================== 03 ZNAKY ===================== -->
+<section class="s" id="znaky">
+  <div class="sh"><span class="num">03</span><h2>Znaky literárnej tvorby po roku 1945</h2><p>Sedem znakov druhej polovice 20. storočia. Vpravo je, v ktorých smeroch a dielach ich uvidíš. To sa hodí, keď máš znak doložiť príkladom.</p></div>
+  <ol class="signs">
+    <li><div><b>Vplyv druhej svetovej vojny</b><br><span class="small">trauma, pocity viny, ale aj pátos a politicky uvedomelý pohľad na vojnu</span></div><div class="wh"><b>Solženicyn</b> (tábory), <b>Ferlinghetti</b> (atómová bomba), Heller, Mailer, Brecht</div></li>
+    <li><div><b>Kríza v medziľudských vzťahoch</b><br><span class="small">pocity úzkosti a ohrozenia (existencializmus), neschopnosť komunikovať</span></div><div class="wh"><b>Sartre: Múr</b>, <b>Beckett: Čakanie na Godota</b> (antidialóg)</div></li>
+    <li><div><b>Diferenciácia vrstiev obyvateľstva</b><br><span class="small">revolta zameraná proti spoločnosti a konvenciám</span></div><div class="wh"><b>beatnici</b>, <b>rozhnevaní mladí muži</b>, <b>Holden Caulfield</b></div></li>
+    <li><div><b>Experimentovanie, vzbura</b><br><span class="small">proti tradičnej forme: dej, hrdina, zápletka zmiznú</span></div><div class="wh"><b>nový román</b>, <b>absurdná dráma</b>, <b>epické divadlo</b></div></li>
+    <li><div><b>Oživenie starých mýtov a legiend</b></div><div class="wh"><b>magický realizmus</b> (Márquez)</div></li>
+    <li><div><b>Katastrofické vízie sveta, smerovanie k fantastike</b></div><div class="wh"><b>Orwell: 1984</b>, sci-fi, antiutópia</div></li>
+    <li><div><b>Rozmach populárnej literatúry</b><br><span class="small">zhovievavý postoj ku gýču, slabne hranica medzi vysokým a nízkym umením</span></div><div class="wh"><b>postmoderna</b> (Eco: detektívka v historickom románe)</div></li>
+  </ol>
+  <div class="grid2" style="margin-top:22px">
+    <div class="panel">
+      <h4>Nové podoby žánrov</h4>
+      <p class="small">Autori 2. polovice 20. storočia <b>zachovali formu žánru</b> (román, dráma), ale <b>odstránili jeho základné atribúty</b>: dej, hrdinu, zápletku. Tak vznikli antiromán (nový román) a antidráma (absurdná dráma).</p>
+    </div>
+    <div class="panel">
+      <h4>Synkretizmus</h4>
+      <p class="small"><b>Kríženie literárnych druhov.</b> Napríklad epické divadlo dá do drámy rozprávača (prvok epiky), postmoderna mieša žánre (detektívka + historický + filozofický román).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 SMERY ===================== -->
+<section class="s" id="smery">
+  <div class="sh"><span class="num">04</span><h2>Smery, autori a diela</h2><p>Poradie ako v správe od učiteľky. Pri každom smere: kde a kedy, kto a čo napísal, znaky, ako ho spoznáš v ukážke a dielo, ktoré treba poznať. Úlohy z učebnice sú v rozbaľovacích častiach.</p></div>
+  <div class="legend">
+    <span><i style="background:var(--g-real)"></i>pokračovanie realizmu</span>
+    <span><i style="background:var(--g-revolt)"></i>negatívne pocity, vzbura</span>
+    <span><i style="background:var(--g-exp)"></i>experiment</span>
+    <span><i style="background:var(--g-play)"></i>hra a fantázia</span>
+    <span><i style="background:var(--east)"></i>východný blok</span>
+  </div>
+
+  <!-- 1 NEOREALIZMUS -->
+  <article class="smer" id="s-neorealizmus" style="--c:var(--g-real)">
+    <div class="smer-h">
+      <div class="nn">01</div>
+      <h3>Neorealizmus</h3>
+      <div class="meta"><span class="tag">realizmus</span><span>Taliansko</span><span>30. – 50. roky 20. st.</span><span>próza + film</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Znaky</h4>
+        <ul class="b">
+          <li>nadväzuje na <b>realistické tradície</b></li>
+          <li><b>sociálne problémy povojnového Talianska</b> (chudoba, nezamestnanosť); spoločenská a politická situácia je <b>iba v pozadí</b></li>
+          <li>hrdinovia sú <b>jednoduchí ľudia</b>: chudobní vidiečania alebo mešťania, ich bežné starosti a problémy</li>
+          <li><b>ľudový jazyk a prostredie</b>, nekomplikovaný a jasný dej</li>
+          <li><b>kritika sociálnych a spoločenských nedostatkov, ale bez analýzy</b>: autor ukáže, nehodnotí</li>
+          <li>silné prepojenie s <b>filmom</b> (taliansky neorealistický film, F. Fellini)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Predstavitelia</h4>
+        <ul class="aut">
+          <li><b>Alberto Moravia <span class="muted" style="font-weight:400">(1907 – 1990)</span></b><em>Rimanka</em> (1947), <em>Ľahostajní</em>, <em>Rímske poviedky</em></li>
+          <li><b>Film</b>Federico Fellini, Vittorio De Sica, Roberto Rossellini</li>
+        </ul>
+        <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
+          <ul class="b small">
+            <li>obyčajná, chudobná postava (robotníčka, vodič, prostitútka)</li>
+            <li>konkrétne mesto a ulica, peniaze, nájom, práca, jedlo</li>
+            <li>jednoduchý, hovorový jazyk, žiadna fantázia ani experiment</li>
+            <li>autor nič nekomentuje ani nepoučuje</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Dielo na písomku</h4>
+      <h3>Alberto Moravia: Rimanka (1947)</h3>
+      <div class="facts"><div><span>Druh / žáner</span>epika, román</div><div><span>Rozprávač</span>1. osoba – Adriana</div><div><span>Miesto, čas</span>Rím, obdobie fašizmu</div><div><span>Téma</span>život chudobnej ženy na okraji spoločnosti</div></div>
+      <p>Adriana je krásne dievča z chudobnej rímskej rodiny. Matka, švadlena, ju tlačí, aby zarábala krásou: pózuje maliarom a má si nájsť bohatého muža. Adriana sa zamiluje do šoféra <b>Gina</b> a chce sa vydať, no ukáže sa, že je ženatý. Sklamaná sa stane <b>prostitútkou</b>. Stretáva <b>Astaritu</b> (úradníka politickej polície), násilníka <b>Sonzogna</b> a študenta <b>Mina</b>, antifašistu, ktorý pri výsluchu zradí kamarátov a spácha samovraždu. Na konci je Adriana tehotná a rozhodne sa dieťa vychovať.</p>
+      <p class="small muted">Fašizmus a politika sú len v pozadí, v popredí je Adrianin obyčajný život. Presne to je neorealizmus. Na hodine ste pozerali aj filmové spracovanie (Rimanka, 1. – 3. časť na YouTube).</p>
+    </div>
+    <div class="pitfall"><b class="t">POZOR</b><span>Neorealizmus ≠ socialistický realizmus. A neorealizmus nie je experiment: forma je tradičná, nové sú len témy a hrdinovia.</span></div>
+  </article>
+
+  <!-- 2 EXISTENCIALIZMUS -->
+  <article class="smer" id="s-existencializmus" style="--c:var(--g-revolt)">
+    <div class="smer-h">
+      <div class="nn">02</div>
+      <h3>Existencializmus</h3>
+      <div class="meta"><span class="tag">vzbura</span><span>Francúzsko</span><span>po 2. svetovej vojne (40. – 50. roky)</span><span>filozofia + literatúra</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Znaky</h4>
+        <ul class="b">
+          <li>umelecký smer (literárny aj filozofický) vo Francúzsku po 2. svetovej vojne</li>
+          <li><b>otázka bytia</b>: analýza správania človeka v <b>hraničných situáciách</b> (smrť, vojna, väzenie)</li>
+          <li>existencia človeka z hľadiska jeho <b>individuality</b> aj <b>spoločenských vzťahov</b></li>
+          <li>zdôraznenie <b>slobody jednotlivca a vlastnej voľby</b> → človek je za seba zodpovedný</li>
+          <li><b>pocit nezmyselnosti, absurdity</b></li>
+          <li><b>pocit samoty, opustenosti, odcudzenia</b></li>
+          <li><b>blízkosť smrti</b>, úzkosť</li>
+        </ul>
+        <div class="note blue small" style="margin-bottom:0"><b class="t">Sartre v jednej vete</b>„Existencia predchádza esenciu“: človek sa najprv narodí a až svojimi voľbami si vytvára, kým je. Preto je „odsúdený na slobodu“ a nesie za ňu zodpovednosť.</div>
+      </div>
+      <div>
+        <h4>Predstavitelia</h4>
+        <ul class="aut">
+          <li><b>Jean-Paul Sartre <span class="muted" style="font-weight:400">(1905 – 1980)</span></b><em>Múr</em> (poviedky, 1939), <em>Nevoľnosť</em> (román). Nobelovu cenu (1964) odmietol.</li>
+          <li><b>Albert Camus</b><em>Cudzinec</em>, <em>Mor</em>, <em>Mýtus o Sisyfovi</em></li>
+          <li><b>Antoine de Saint-Exupéry</b><em>Malý princ</em> (uvedený v prezentácii z hodiny)</li>
+        </ul>
+        <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
+          <ul class="b small">
+            <li>postava v hraničnej situácii (čaká na popravu, je vo väzení, vo vojne)</li>
+            <li>premýšľa o smrti, o zmysle, cíti sa cudzia sama sebe aj ostatným</li>
+            <li>všetko, na čom jej záležalo, zrazu stratí cenu</li>
+            <li>dej je logický, ale dôležitejšie sú úvahy a pocity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Dielo na písomku</h4>
+      <h3>Jean-Paul Sartre: Múr (poviedka)</h3>
+      <div class="facts"><div><span>Žáner</span>poviedka (zbierka <i>Múr</i>)</div><div><span>Rozprávač</span>1. osoba – Pablo Ibbieta</div><div><span>Miesto, čas</span>Španielsko, občianska vojna</div><div><span>Hraničná situácia</span>noc pred popravou</div></div>
+      <p>Pabla Ibbietu a ďalších dvoch väzňov, <b>Toma</b> a <b>Juana</b>, odsúdia na zastrelenie. Noc strávia v cele s belgickým lekárom, ktorý ich pozoruje. Pablo zisťuje, že jeho telo sa bojí samo (potí sa, hoci je zima) a že mu odrazu nezáleží na ničom, ani na milovanej žene, ani na vlastnom živote. Ráno Toma a Juana zastrelia. Pablovi ponúknu život, ak prezradí, kde sa skrýva <b>Ramón Gris</b>. Chce ich zosmiešniť, a tak si vymyslí, že je na <b>cintoríne</b>. Gris sa však medzitým naozaj presťahoval na cintorín, chytia ho a zastrelia. Pablo prežije a smeje sa, až mu tečú slzy.</p>
+      <p class="small"><b>Absurdita:</b> klamstvom chcel Grisa chrániť, a práve tým ho zabil. <b>Múr</b> = smrť, hranica, za ktorú človek nevidí, a zároveň stena, pri ktorej strieľajú. Učiteľ odporúčal radšej si poviedku prečítať, ako sa biflovať znaky.</p>
+    </div>
+    <div class="pitfall"><b class="t">POZOR</b><span>Existencializmus aj absurdná dráma hovoria o absurdite. Existencializmus je však hlavne <b>próza s logickým dejom a úvahami postavy</b>, absurdná dráma je <b>divadlo bez deja</b> s nelogickými replikami.</span></div>
+  </article>
+
+  <!-- 3 BEATNICI -->
+  <article class="smer" id="s-beatnici" style="--c:var(--g-revolt)">
+    <div class="smer-h">
+      <div class="nn">03</div>
+      <h3>Beatnici (beat generation)</h3>
+      <div class="meta"><span class="tag">vzbura</span><span>USA (San Francisco, New York)</span><span>50. roky 20. st.</span><span>hlavne poézia</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Znaky</h4>
+        <ul class="b">
+          <li>prvá generácia, ktorá vedome konala <b>proti puritánskej Amerike</b>: pokrytectvo, konzum, studená vojna, jadrová hrozba, rasová segregácia, neskôr Vietnam</li>
+          <li><b>sloboda, neviazanosť všetkých zmyslov</b>, nihilizmus, anarchia, mysticizmus (orientálne náboženstvá, zen)</li>
+          <li><b>voľný verš</b> (vzor Walt Whitman), často bez interpunkcie, schodovité odsadenie veršov</li>
+          <li><b>nezvyčajné metafory</b>, prúd asociácií (vplyv surrealizmu), naturalistické scény</li>
+          <li><b>jazyk ulice</b>, hovorové a vulgárne slová, tabuizované témy</li>
+          <li>rečnícky pátos, <b>rytmus prispôsobený džezu</b>: básne recitovali v džezových kluboch</li>
+          <li><b>mladý rebel</b> nespokojný so staršou generáciou nastavuje zrkadlo falošnej morálke spoločnosti</li>
+        </ul>
+        <p class="small"><b>Názov:</b> <i>beat</i> = zbitý, unavený aj rytmus (džez); <i>beatitude</i> = blaženosť, ktorú hľadali v drogách, erotike a meditácii. Na bítnikov v 60. rokoch nadviazalo hnutie <b>hippies</b>.</p>
+      </div>
+      <div>
+        <h4>Predstavitelia</h4>
+        <ul class="aut">
+          <li><b>Lawrence Ferlinghetti <span class="muted" style="font-weight:400">(1919 – 2021)</span></b><em>Lunapark mysle</em> (1958, aj <em>Kolotoč v hlave</em>)</li>
+          <li><b>Allen Ginsberg</b><em>Kvílenie</em> (1956)</li>
+          <li><b>Jack Kerouac</b><em>Na ceste</em> (1957) – kultový román, próza</li>
+          <li><b>Gregory Corso</b>, William S. Burroughs</li>
+        </ul>
+        <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
+          <ul class="b small">
+            <li>voľný verš, chýbajú bodky a čiarky, verše odsadené do schodov</li>
+            <li>hovorové až vulgárne slová, americké reálie</li>
+            <li>vymenúvanie problémov sveta, irónia, protest</li>
+            <li>opakovaný refrén, rytmus ako džezová improvizácia</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Autor a ukážka na písomku</h4>
+      <h3>Lawrence Ferlinghetti: Lunapark mysle (1958)</h3>
+      <div class="grid2">
+        <div>
+          <p class="small"><b>Život:</b> narodil sa v New Yorku, detstvo prežil vo Francúzsku, vyštudoval žurnalistiku. V 2. svetovej vojne velil lodi pri invázii v Normandii. Po vojne videl <b>Nagasaki</b> po atómovej bombe a stal sa z neho doživotný <b>pacifista</b>. Prekladal francúzskych surrealistov.</p>
+          <p class="small"><b>City Lights</b> (1953, San Francisco): knihkupectvo a vydavateľstvo lacných paperbackov. Vydal takmer všetky dôležité knihy bítnikov, aj Ginsbergovo <i>Kvílenie</i>, pre ktoré bol súdny spor o obscénnosť. Sám sa za bítnika nepovažoval, iba ich vydával.</p>
+          <p class="small"><b>Postoj:</b> básnik má byť kritikom štátu, poézia nesmie byť služkou štátu.</p>
+        </div>
+        <div>
+          <p class="small"><b>Ukážka 10 (str. 104 – 105):</b> báseň vo voľnom verši so schodovitým odsadením. Stále sa vracia veta o tom, že svet je úžasné miesto na narodenie sa (<b>refrén, návratný motív</b>). Básnik svet navonok chváli, ale popri tom vymenúva smrť, hlad, bomby, segregáciu, politikov, policajtov a kňazov → <b>irónia</b>. Posledná strofa oslavuje radosti života, ktoré nečakane preruší usmievavý „funebrák“, teda smrť (<b>carpe diem</b> a zároveň kritika).</p>
+        </div>
+      </div>
+    </div>
+    <details class="more"><summary>Úlohy k ukážke 10 (str. 105) – riešenia</summary><div class="in small">
+      <p><b>1 · Javy, proti ktorým protestuje mládež aj dnes:</b> vojna a jadrová hrozba, rasová diskriminácia, politici odtrhnutí od ľudí, násilie a represia (polícia), vplyv cirkvi, chudoba a hlad, ľahostajnosť k utrpeniu iných, pokrytecká konzumná spoločnosť.</p>
+      <p><b>2 · Bítnici vs. hippies:</b></p>
+      <div class="tscroll"><table class="t"><tr><th></th><th>Bítnici</th><th>Hippies</th></tr>
+        <tr><td>Kedy, kde</td><td>50. roky, USA</td><td>60. roky, USA, potom celý svet</td></tr>
+        <tr><td>Povaha</td><td>umelecké, literárne hnutie intelektuálov</td><td>masové hnutie mládeže („deti kvetov“)</td></tr>
+        <tr><td>Revolta</td><td>poézia, recitácie s džezom, cestovanie, provokácia, drogy</td><td>komunity, festivaly (Woodstock), rock, dlhé vlasy, voľná láska, drogy</td></tr>
+        <tr><td>Cieľ</td><td>slobodný život, pravdivá výpoveď, „beatitude“</td><td>mier a láska (<i>Kvety, nie zbrane!</i>), život s prírodou</td></tr>
+        <tr><td>Nálada</td><td>nespokojnosť, neskôr dezilúzia</td><td>optimizmus, viera v pokojnú zmenu</td></tr>
+      </table></div>
+      <p><b>4b · Návratný motív a džez:</b> refrén (svet ako úžasné miesto na narodenie) sa vracia vo variáciách na začiatku strof. Funguje ako téma v džeze, ktorú hudobník opakuje a obmieňa; strofy sú ako improvizované sóla. Pomáha poslucháčovi orientovať sa pri recitácii.</p>
+      <p><b>5 · Irónia:</b> vzniká z kontrastu medzi tým, čo sa hovorí, a tým, čo sa myslí. Básnik svet chváli, no vážne veci (smrť, hlad, bomba) podáva ako maličkosti a dodá, že to nie je až také zlé, pokiaľ sa to netýka nás. Tak odhaľuje ľahostajnosť a egoizmus spoločnosti.</p>
+      <p><b>6a · Metafory:</b> „zadrhne sa“ = nešťastia a zlo v živote podané ako drobná porucha stroja. Bomba, ktorá „prekrúti ciferník“ = jadrová hrozba, ktorá môže zastaviť čas a život, povedané ironicky banálne. <b>6b · Posledná strofa:</b> svet ponúka veľa krásy (spev, láska, prechádzky, kvety), človek má žiť naplno, no uprostred toho príde smrť (funebrák). Pominuteľnosť života, <i>carpe diem</i>.</p>
+      <p><b>5 znakov spoločných s avantgardou:</b> 1. voľný verš bez rýmu a metra, 2. grafická podoba textu (schodovité verše ako v kaligramoch), 3. provokácia a protest proti autoritám, 4. surrealistický prúd asociácií, 5. hra so slovom a hovorový jazyk (neologizmy, expresívne slová).</p>
+    </div></details>
+    <div class="pitfall"><b class="t">POZOR</b><span>Ferlinghetti nenapísal <i>Kvílenie</i> (to je Ginsberg), iba ho vydal. <i>Na ceste</i> je Kerouac.</span></div>
+  </article>
+
+  <!-- 4 ROZHNEVANÍ -->
+  <article class="smer" id="s-rozhnevani" style="--c:var(--g-revolt)">
+    <div class="smer-h">
+      <div class="nn">04</div>
+      <h3>Rozhnevaní mladí muži</h3>
+      <div class="meta"><span class="tag">vzbura</span><span>Anglicko</span><span>50. roky 20. st.</span><span>dráma a próza</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Znaky</h4>
+        <ul class="b">
+          <li><b>pocity povojnovej generácie</b>: mladí muži bez perspektívy</li>
+          <li><b>bezvýchodiskovosť, hnev, nihilistická kritika</b></li>
+          <li><b>pohŕdanie a odmietanie všetkého</b>, neveria už v nič</li>
+          <li><b>ostrá kritika spoločnosti</b>: anglický triedny systém, establishment, maloburžoázna slušnosť</li>
+          <li>hrdina býva z nižšej vrstvy, často vzdelaný, ale bez šance uplatniť sa</li>
+          <li>forma je <b>realistická</b>: vzbura je v obsahu, nie v experimente</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Predstavitelia</h4>
+        <ul class="aut">
+          <li><b>John Osborne</b><em>Obzri sa v hneve</em> (1956, dráma) – podľa nej dostala skupina meno</li>
+          <li><b>John Wain</b>, <b>John Braine</b>, Kingsley Amis</li>
+        </ul>
+        <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
+          <ul class="b small">
+            <li>anglické prostredie (čaj, nedeľa, malý byt, priemyselné mesto)</li>
+            <li>mladý muž nadáva na všetko a všetkých, sarkazmus</li>
+            <li>hnev bez cieľa, nič nemá cenu</li>
+            <li>bez drog a ciest – vzbura doma, v slovách</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Dielo</h4>
+      <h3>John Osborne: Obzri sa v hneve (1956)</h3>
+      <p class="small">Hrdina <b>Jimmy Porter</b> má vysokoškolské vzdelanie, ale predáva sladkosti na trhu. Žije v malom podkrovnom byte s manželkou <b>Alison</b>, ktorá pochádza z vyššej vrstvy, a s kamarátom Cliffom. Jimmy neustále útočí slovami na manželku, jej rodinu, cirkev, politiku aj celé Anglicko. Jeho hnev nemá cieľ ani riešenie: je to výkrik generácie, ktorá nevie, za čo by mala bojovať.</p>
+      <p class="small muted">Na str. 98 je to zaradené do línie „revolta ako prejav spoločenskej angažovanosti“: britskí rozhnevaní, americká „záchranárska“ línia (Salinger) a mondénne postavy (Capote: <i>Raňajky u Tiffanyho</i>).</p>
+    </div>
+    <div class="work" style="padding-top:10px">
+      <h4>Beatnici vs. rozhnevaní – rozdiely</h4>
+      <div class="tscroll"><table class="t"><tr><th></th><th>Beatnici</th><th>Rozhnevaní mladí muži</th></tr>
+        <tr><td>Krajina</td><td>USA</td><td>Anglicko</td></tr>
+        <tr><td>Hlavný druh</td><td>poézia (aj próza)</td><td>dráma a próza</td></tr>
+        <tr><td>Forma</td><td>experiment: voľný verš, bez interpunkcie, džez</td><td>tradičná, realistická</td></tr>
+        <tr><td>Reakcia</td><td>útek: cesty, drogy, zen, „beatitude“</td><td>hnev, sarkazmus, odmietanie všetkého</td></tr>
+        <tr><td>Kľúčové dielo</td><td>Ferlinghetti, Ginsberg, Kerouac</td><td>Osborne: <i>Obzri sa v hneve</i></td></tr>
+      </table></div>
+    </div>
+  </article>
+
+  <!-- 5 ABSURDNÁ DRÁMA -->
+  <article class="smer" id="s-absurdna" style="--c:var(--g-exp)">
+    <div class="smer-h">
+      <div class="nn">05</div>
+      <h3>Absurdná dráma</h3>
+      <div class="meta"><span class="tag">experiment</span><span>Francúzsko (Paríž)</span><span>50. roky 20. st.</span><span>antidráma, antihra</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Znaky</h4>
+        <ul class="b">
+          <li>reakcia na hrôzy vojny a studenú vojnu: <b>úzkosť, bezmocnosť, strata zmyslu</b></li>
+          <li><b>nihilistická koncepcia človeka a života</b>, nezmyselnosť života</li>
+          <li><b>chýba súvislý dej</b>, často aj zápletka, motivácia konania postáv, rozuzlenie</li>
+          <li><b>hrdina je osamelý, neschopný komunikovať</b> (antihrdina), len vypĺňa priestor</li>
+          <li><b>nelogické monológy, repliky nenadväzujú</b> (antidialóg)</li>
+          <li><b>cyklickosť</b>: opakujú sa slová, situácie, motívy</li>
+          <li>neurčitý čas a priestor, málo postáv, zbytočný pohyb</li>
+          <li>myšlienka je dôležitejšia ako dej; pesimizmus zľahčuje humor, groteska, slovné hry</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Predstavitelia</h4>
+        <ul class="aut">
+          <li><b>Samuel Beckett <span class="muted" style="font-weight:400">(1906 – 1989)</span></b>Ír, píše po francúzsky, Nobelova cena 1969. <em>Čakanie na Godota</em>, <em>Koniec hry</em>, romány <em>Molloy</em>, <em>Malone umiera</em></li>
+          <li><b>Eugène Ionesco</b><em>Plešatá speváčka</em>, <em>Stoličky</em>, <em>Nosorožec</em></li>
+          <li><b>Friedrich Dürrenmatt <span class="muted" style="font-weight:400">(v prezentácii)</span></b><em>Návšteva starej dámy</em>, <em>Fyzici</em></li>
+          <li><b>Slovensko</b>Lasica a Satinský, divadlá Astorka Korzo '90 a Stoka</li>
+        </ul>
+        <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
+          <ul class="b small">
+            <li>je to dráma (repliky, scénické poznámky), ale nič sa nedeje</li>
+            <li>odpovede nesedia na otázky, rozhovor skáče</li>
+            <li>„Pauza.“, opakované repliky, márne činnosti</li>
+            <li>nevieme kde ani kedy, postavy nemajú minulosť</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Dielo na písomku</h4>
+      <h3>Samuel Beckett: Čakanie na Godota</h3>
+      <div class="facts"><div><span>Vznik</span>napísané 1949, premiéra 1953 v Paríži</div><div><span>Žáner</span>absurdná dráma, 2 dejstvá</div><div><span>Miesto, čas</span>poľná cesta, strom, večer</div><div><span>Na Slovensku</span>premiéra 1968, Divadlo na korze</div></div>
+      <p>Dvaja tuláci, <b>Estragon</b> a <b>Vladimír</b>, čakajú pri strome na pána <b>Godota</b>. Nevedia, kto to je, čo od neho chcú, ani či príde. Čas si krátia nezmyselnými rečami, hádkami, objímaním a márnym vyzúvaním topánky. Prídu <b>Pozzo</b> (pán) a <b>Lucky</b> (sluha na lane). Na konci príde <b>chlapec</b> a oznámi, že Godot dnes nepríde, ale určite zajtra. <b>Druhé dejstvo je takmer rovnaké</b>, len strom má pár listov. Postavy sa dohodnú, že odídu, ale ostanú stáť.</p>
+      <div class="grid2">
+        <div><h4>Kto je Godot?</h4><p class="small">Boh (angl. <i>God</i>), smrť (nem. <i>Tod</i>), spása, zmysel života. Godot = God + Tod: opozitá v jednom mene. Beckett sám povedal, že nevie, kto je Godot. Každý výklad je správny, ak nie je úplne mimo.</p></div>
+        <div><h4>Mená postáv</h4><p class="small">Z rôznych jazykov → <b>všeľudské zovšeobecnenie</b>: Estragon (fr., horká bylinka), Vladimír (slovanské), Pozzo (tal. studňa), Lucky (angl. šťastný – ironicky pre týraného sluhu). Dvaja tuláci = celé ľudstvo (<b>synekdocha</b>).</p></div>
+      </div>
+    </div>
+    <details class="more"><summary>Úlohy k ukážke 7 (str. 93 – 94) – riešenia</summary><div class="in small">
+      <p><b>1 · Znaky absurdnej drámy v ukážke:</b></p>
+      <ul class="b">
+        <li><b>a) repliky na seba nenadväzujú</b> – Estragon pochváli miesto a hneď chce odísť; reč o strome sa zvrhne na „krík“ a „stromček“</li>
+        <li><b>b) pesimizmus</b> – márne čakanie, svet bez východu („sme obkľúčení“)</li>
+        <li><b>c) osud jedného ako synekdocha osudu ľudstva</b> – dvaja tuláci bez minulosti zastupujú ľudstvo, ktoré čaká na zmysel</li>
+        <li><b>d) neurčitý čas a priestor</b> – poľná cesta, strom, večer; nevieme kde ani kedy</li>
+        <li><b>e) rozbitá dejová línia</b> – nič sa nevyvíja, 2. dejstvo opakuje 1.</li>
+        <li><b>f) zbytočný pohyb</b> – márne vyzúvanie topánky, chodenie, pády</li>
+        <li><b>g) nezodpovedané otázky</b> – kto je Godot, príde, čo od neho chcú?</li>
+      </ul>
+      <p><b>2 · Situácia postáv:</b> čakajú na človeka, ktorého nepoznajú, nevedia, či príde, a chcú odísť, ale nemôžu. Čakanie je celý ich život.</p>
+      <p><b>4 · Beckettov citát (nevie, kto je Godot):</b> divák nemá hľadať jeden umelý výklad, ale prežiť prázdnotu a neistotu postáv. Možné výklady: Boh, spása, smrť, zmysel života; prosba a Godotova vyhýbavá odpoveď pripomínajú modlitbu, na ktorú nik neodpovedá; strom = život a nádej.</p>
+      <p><b>5 · Texty A a B:</b> a) cyklickosť – rovnaké miesto, čas, motívy (topánky, objatie, „zas si tu“); b) ďalší deň ukazuje, že dni sú rovnaké a čakanie márne.</p>
+      <p><b>6 · Čo zľahčuje pesimizmus:</b> humor a groteska (topánka, pády), slovné hry, priateľstvo Vladimíra a Estragona, nádej (Godot príde zajtra, listy na strome).</p>
+    </div></details>
+  </article>
+
+  <!-- 6 EPICKÉ DIVADLO -->
+  <article class="smer" id="s-epicke" style="--c:var(--g-exp)">
+    <div class="smer-h">
+      <div class="nn">06</div>
+      <h3>Epické divadlo</h3>
+      <div class="meta"><span class="tag">experiment</span><span>Nemecko</span><span>od 20. – 30. rokov, po vojne Berliner Ensemble (1949)</span><span>dráma + epika</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Znaky</h4>
+        <ul class="b">
+          <li><b>príbeh je prerušovaný výkladom, komentovaním rozprávača alebo postáv</b></li>
+          <li>v dráme je <b>rozprávač</b> – experiment, klasická dráma ho nemá (kríženie epiky a drámy = synkretizmus)</li>
+          <li><b>netradičné inscenačné techniky</b>: film premietaný na plátno, titulky a tabule s nápismi, predstavenie scén vopred, <b>songy</b></li>
+          <li>snaha vzbudiť <b>nielen emócie, ale aj racionálne myslenie</b>: divák sa nemá do postavy vcítiť, má o nej uvažovať (tzv. efekt odcudzenia)</li>
+          <li><b>divák má byť aktívny</b>: pýtajú sa ho na názor, zapájajú ho, môže sedieť aj na javisku</li>
+          <li>spoločensko-kritické, poučné hry</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Predstaviteľ</h4>
+        <ul class="aut">
+          <li><b>Bertolt Brecht <span class="muted" style="font-weight:400">(1898 – 1956)</span></b><em>Matka Guráž a jej deti</em>, <em>Trojgrošová opera</em>, <em>Život Galileiho</em>, <em>Kaukazský kriedový kruh</em></li>
+        </ul>
+        <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
+          <ul class="b small">
+            <li>postava alebo rozprávač oslovuje publikum („vy“)</li>
+            <li>scénické poznámky o nápisoch, projekcii, hudbe</li>
+            <li>dej sa zastaví a niekto ho komentuje alebo spieva</li>
+            <li>dopredu prezradí, čo sa stane – napätie nie je dôležité, dôležité je premýšľať</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Dielo</h4>
+      <h3>Bertolt Brecht: Matka Guráž a jej deti</h3>
+      <p class="small">Počas tridsaťročnej vojny ťahá markytánka <b>Anna Fierlingová</b>, prezývaná Matka Guráž, voz s tovarom za armádou a zarába na vojne. Postupne príde o všetky tri deti (synov Eilifa a Švajčiarskeho syra a nemú dcéru Katrin). Na konci ťahá voz sama ďalej. <b>Nepoučí sa</b> – a práve to má divák pochopiť on sám: kto chce na vojne zarábať, platí za to.</p>
+    </div>
+    <div class="pitfall"><b class="t">POZOR</b><span><b>Epické</b> tu neznamená „veľkolepé“. Znamená, že dráma preberá prvky epiky: rozprávača a rozprávanie.</span></div>
+  </article>
+
+  <!-- 7 NOVÝ ROMÁN -->
+  <article class="smer" id="s-novy-roman" style="--c:var(--g-exp)">
+    <div class="smer-h">
+      <div class="nn">07</div>
+      <h3>Nový román (antiromán)</h3>
+      <div class="meta"><span class="tag">experiment</span><span>Francúzsko</span><span>50. roky 20. st.</span><span>„realita bez psychológie“</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Znaky</h4>
+        <ul class="b">
+          <li><b>odmietnutie fabuly (deja)</b>, tradičnej kompozície románu a <b>tradičného epického hrdinu</b></li>
+          <li>autorom ide o <b>formu, nie obsah</b></li>
+          <li><b>román opisu</b> namiesto románu rozprávania: <b>opisná metóda</b></li>
+          <li><b>racionálnosť bez uplatnenia fantázie</b>: presné, chladné, takmer geometrické opisy predmetov, vzdialeností a polôh</li>
+          <li><b>vyzdvihnutie dialógov a odmietnutie vnútorných monológov</b>: bez psychológie postáv, čitateľ si ju domýšľa z rozhovorov</li>
+          <li>rozprávač <b>„oko kamery“</b>: objektívny, neosobný, vidí len <b>výsek reality</b>, nevidí do vnútra postáv</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Predstavitelia</h4>
+        <ul class="aut">
+          <li><b>Alain Robbe-Grillet <span class="muted" style="font-weight:400">(1922 – 2008)</span></b>spisovateľ, teoretik, režisér. <em>Gumy</em>, <em>Žiarlivosť</em> (1957); filmy <em>Vlani v Marienbade</em>, <em>Muž, ktorý klame</em></li>
+          <li><b>Nathalie Sarrautová</b>, <b>Michel Butor</b></li>
+        </ul>
+        <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
+          <ul class="b small">
+            <li>veľa čísel, mier a polôh („vľavo“, „tri štvrtiny“, „meter“)</li>
+            <li>opisy predmetov, svetla, tieňa; žiadne pocity</li>
+            <li>skratky namiesto mien (A.), skrytý pozorovateľ</li>
+            <li>nič sa nedeje, len mikroudalosti</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Dielo na písomku</h4>
+      <h3>Alain Robbe-Grillet: Žiarlivosť (1957)</h3>
+      <div class="facts"><div><span>Miesto</span>banánová plantáž v trópoch</div><div><span>Postavy</span>A. (manželka), Franck (sused), sluha</div><div><span>Rozprávač</span>skrytý manžel, „oko kamery“</div><div><span>Názov</span>fr. <i>jalousie</i> = žiarlivosť aj žalúzia</div></div>
+      <p>Manžel cez <b>žalúzie</b> pozoruje svoju ženu <b>A.</b> a suseda <b>Francka</b>. Nikdy nepovie „ja“ a nepomenuje svoje city. Deja niet, sú len opisy mikroudalostí (príchod auta, aperitív, obed, čítanie na terase), ktoré sa opakujú. Žiarlivosť sa prezrádza iba tým, ako posadnuto meria vzdialenosť medzi A. a Franckom.</p>
+    </div>
+    <details class="more"><summary>Úlohy k ukážke 5 (str. 85 – 87) – riešenia</summary><div class="in small">
+      <p><b>1 · Situácia:</b> pozorovateľ cez okno a žalúzie sleduje, ako A. a Franck vystúpia z auta, vojdú do domu a Franck odíde; potom A. prežíva deň (kúpeľ, obed, čítanie na terase). Je to len záznam okamihov.</p>
+      <p><b>2 · Postavy a rozprávač:</b> A., Franck (a sluha). Rozprávač je nepomenovaný skrytý manžel – „oko kamery“, nehovorí v 1. osobe a nevidí do postáv.</p>
+      <p><b>3 · Predmet pozorovania:</b> pohyby, gestá a polohy A. a Francka (ich vzdialenosť), predmety, svetlo a tieň.</p>
+      <p><b>4 · Obmedzený výhľad:</b> vety o miestami nepriehľadnom skle, o balíčku, ktorý zmizne za nepriehľadným miestom tabule, o Franckovej silue, ktorá zakryje A., o žalúziách spustených do troch štvrtín.</p>
+      <p><b>5 · Spôsob opisu:</b> objektívne, chladne, zvonku, geometricky – len to, čo vidno a počuť, bez pocitov a motívov.</p>
+      <p><b>6 · Slovné spojenia:</b> a) presne pomenúvajú (modrasté auto, kovová konštrukcia potiahnutá plátnom), b) presne lokalizujú (ľavé krídlo prvého okna jedálne, pred kapotou), c) udávajú mieru (metrová vzdialenosť, do troch štvrtín).</p>
+      <p><b>7 · Vnemy:</b> a) vizuálne: modrasté, nepriehľadné, šedivý kameň, biely oblek; b) sluchové: počuť ich smiech, kroky na dlaždiciach.</p>
+      <p><b>8 · Úloha žalúzií:</b> fyzicky obmedzujú pohľad na výseky reality a skrývajú pozorovateľa; symbolicky – <i>jalousie</i> je aj žiarlivosť, cez ne žiarlivý manžel špehuje.</p>
+      <p><b>Navyše:</b> skratka mena A. = anonymizácia, strata identity (ako u Kafku). Porovnanie s Balzacom: realistický román má vševediaceho rozprávača a psychológiu, nový román len vonkajšie fakty.</p>
+    </div></details>
+  </article>
+
+  <!-- 8 FANTASTICKÁ LITERATÚRA -->
+  <article class="smer" id="s-fantasticka" style="--c:var(--g-play)">
+    <div class="smer-h">
+      <div class="nn">08</div>
+      <h3>Fantastická literatúra · Orwell</h3>
+      <div class="meta"><span class="tag">hra a fantázia</span><span>korene v 19. st., boom v 2. pol. 20. st.</span><span>sci-fi · fantasy · horor</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Znaky</h4>
+        <ul class="b">
+          <li>dielo obsahuje <b>fantastické, vymyslené, neskutočné prvky</b>, ktoré popierajú zákonitosti reálneho sveta</li>
+          <li>vymyslený svet v minulosti alebo v budúcnosti</li>
+          <li>čerpá z mýtov, povestí, sna, utópie</li>
+          <li><b>alegória, utópia a fantastika ako prostriedok kritiky spoločnosti</b></li>
+          <li>v 20. a 21. storočí je to fenomén, vznikajú nové žánre (fantastický horor – Stephen King)</li>
+        </ul>
+        <h4>Pojmy, ktoré treba vedieť vysvetliť</h4>
+        <ul class="b small">
+          <li><b>Alegória (inotaj)</b> – nepriame pomenovanie s utajeným preneseným významom; vo fantastike je dôležitý skrytý význam</li>
+          <li><b>Utópia</b> – vo filozofii miesto, ktoré neexistuje, s ideálnou spoločnosťou (neuskutočniteľný ideál); v literatúre prozaický žáner, ktorý ukazuje autorovu predstavu ideálnej spoločnosti, akoby existovala</li>
+          <li><b>Antiutópia (dystópia)</b> – opak utópie, obraz <b>totalitnej spoločnosti</b>; román s prvkami antiutópie = autorova vízia fiktívnej totality</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tri druhy fantastiky</h4>
+        <ul class="aut">
+          <li><b>Sci-fi (vedecká fantastika)</b>budúcnosť, vesmír, veda a technika, vedecké hypotézy; budúcnosť je alegóriou na reálny svet. Podžáner kyberpunk. J. Verne, K. Čapek: <em>Vojna s mlokmi</em> (alegória na nacizmus), <em>Solaris</em>, <em>Votrelec</em>, <em>Hviezdne vojny</em>, K. Zeman: <em>Cesta do praveku</em></li>
+          <li><b>Fantasy</b>mágia, nadprirodzené javy, stredoveké prostredie bez modernej techniky (hrady, lesy, meče); elfovia, draci, škriatkovia, hobiti. <em>Pán prsteňov</em>, <em>Hobit</em>, <em>Narnia</em>, <em>Zaklínač</em></li>
+          <li><b>Horor</b>nemusí tvoriť nové svety, cieľ je vyvolať strach; postavy sú individualizované (Drakula, Frankensteinovo monštrum). B. Stoker: <em>Drakula</em>, M. Shelleyová, E. A. Poe, Stephen King</li>
+        </ul>
+        <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
+          <ul class="b small">
+            <li>budúcnosť alebo vymyslený svet, neznáme technológie, nové slová</li>
+            <li>totalitný štát, sledovanie, propaganda, strach (antiutópia)</li>
+            <li>za príbehom je skrytá kritika reálnej spoločnosti (alegória)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Autor a dielo na písomku</h4>
+      <h3>George Orwell: 1984 (1949)</h3>
+      <div class="grid2">
+        <div>
+          <p class="small"><b>George Orwell</b> (1903 – 1950), vlastným menom Eric Arthur Blair, britský spisovateľ. Bol znechutený britským kolonializmom (slúžil v koloniálnej polícii), bojoval v Španielsku, bol <b>odporcom fašizmu aj stalinského komunizmu</b>, presvedčený (demokratický) socialista. <i>Zvieracia farma</i> (1945, satira) a <i>1984</i> boli <b>zakázané vo východnom bloku</b>.</p>
+          <div class="facts"><div><span>Žáner</span>antiutopický (dystopický) román, politický, sci-fi</div><div><span>Miesto</span>Londýn, Oceánia</div><div><span>Rozprávanie</span>3. osoba, z pohľadu Winstona</div><div><span>Členenie</span>3 časti</div></div>
+          <p class="small"><b>Svet:</b> tri superštáty s diktatúrami vo večnej vojne – <b>Oceánia</b> (Amerika, Británia, Austrália, južná Afrika), <b>Eurázia</b> (Európa, severná Ázia), <b>Východoázia</b>; o Afriku sa neustále bojuje. V Oceánii vládne jediná ideológia, všemocná <b>Strana</b> a diktátor <b>Veľký brat</b>. Spoločnosť: Vnútorná strana (elita), Vonkajšia strana (úradníci), proléti (masy bez práv).</p>
+        </div>
+        <div>
+          <div class="tscroll"><table class="t"><tr><th>Ministerstvo</th><th>Čo robí v skutočnosti</th></tr>
+            <tr><td>pravdy</td><td>prepisuje históriu – cenzúra, propaganda</td></tr>
+            <tr><td>mieru</td><td>vedie večnú vojnu</td></tr>
+            <tr><td>lásky</td><td>polícia: väzní a mučí</td></tr>
+            <tr><td>hojnosti</td><td>zabezpečuje nedostatok</td></tr>
+          </table></div>
+          <p class="small"><b>Postavy:</b> <b>Winston Smith</b> (39, Vonkajšia strana, na Ministerstve pravdy prepisuje noviny, tajne píše denník), <b>Júlia</b> (milenka, búri sa), <b>O'Brien</b> (Vnútorná strana, tvári sa ako spojenec, je mučiteľ), <b>Goldstein</b> (údajný nepriateľ), <b>pán Charrington</b> (starožitník, agent), Parsons, Syme.</p>
+        </div>
+      </div>
+      <h4>Dej v troch častiach</h4>
+      <div class="phase" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><div class="n" style="color:var(--g-play)">1</div><b>Denník</b><p>Winston žije pod teleobrazovkami, začne tajne písať denník („myšlienkový zločin“) a pochybuje o oficiálnej histórii.</p></div>
+        <div><div class="n" style="color:var(--g-play)">2</div><b>Júlia</b><p>Láska ako odpor. Stretávajú sa v izbe nad Charringtonovým obchodom, veria O'Brienovi. Zatknutie – izba bola odpočúvaná.</p></div>
+        <div><div class="n" style="color:var(--g-play)">3</div><b>Ministerstvo lásky</b><p>Mučenie, „2 + 2 = 5“, <b>Miestnosť 101</b> s potkanmi. Winston zradí Júliu a na konci naozaj miluje Veľkého brata.</p></div>
+      </div>
+      <div class="grid2">
+        <div><h4>Znaky totality v románe</h4><ul class="b small"><li>jedna ideológia, kult osobnosti (Veľký brat)</li><li>cenzúra a propaganda, prepisovanie dejín</li><li>sledovanie (teleobrazovky, Myšlienková polícia)</li><li>ovládanie más, obmedzenie myslenia (newspeak), povinné nadšenie</li><li>strach a mučenie ako nástroj moci</li></ul></div>
+        <div><h4>Pojmy a symboly</h4><ul class="b small"><li><b>newspeak</b> – jazyk, ktorý zužuje slovník, aby sa nedalo kriticky myslieť</li><li><b>doublethink</b> – veriť naraz dvom protichodným veciam</li><li><b>Dve minúty nenávisti</b>, <b>pamäťová diera</b></li><li>heslá: „Vojna je mier. Sloboda je otroctvo. Nevedomosť je sila.“</li><li>„kto ovláda minulosť, ovláda budúcnosť“</li></ul></div>
+      </div>
+      <p class="small"><b>Myšlienka:</b> varovanie pred totalitou, ktorá potláča slobodu, manipuluje pravdu a ničí individualitu. Inšpiráciou boli stalinizmus a nacizmus. Názov vraj vznikol prehodením číslic roku 1948.</p>
+    </div>
+    <div class="pitfall"><b class="t">POZOR</b><span><b>Magický realizmus nie je druh fantastickej literatúry</b> – je to samostatný smer. Fantastika vytvára vymyslený svet, magický realizmus vkladá zázraky do reálneho sveta.</span></div>
+  </article>
+
+  <!-- 9 MAGICKÝ REALIZMUS -->
+  <article class="smer" id="s-magicky" style="--c:var(--g-play)">
+    <div class="smer-h">
+      <div class="nn">09</div>
+      <h3>Magický realizmus</h3>
+      <div class="meta"><span class="tag">hra a fantázia</span><span>Latinská Amerika</span><span>2. pol. 20. st.</span><span>realita + fantázia</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Znaky</h4>
+        <ul class="b">
+          <li>pomenúva diela z Latinskej Ameriky; nadväzuje na spôsob života národov, ktoré <b>veria na zázraky</b></li>
+          <li><b>prelínanie reality</b> (svet živých, história) <b>a ireálnych prvkov</b> (svet mŕtvych, mýty, sny, halucinácie)</li>
+          <li>magické prvky sú <b>prirodzené</b>, postavy sa im nečudujú, hoci sa nedajú rozumovo vysvetliť</li>
+          <li><b>vplyv folklóru</b>, povery, staré civilizácie, božstvá</li>
+          <li><b>čas plynie v kruhu</b>: opakovanie minulosti v prítomnosti, prelínanie viacerých časových rovín</li>
+          <li><b>obrátenie príčiny a následku</b> (postava trpí ešte pred tragédiou)</li>
+          <li>udalosti z rôznych uhlov pohľadu, <b>osobitá metafora</b>, silný poetický náboj</li>
+          <li>predznak postmoderny</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Predstavitelia</h4>
+        <ul class="aut">
+          <li><b>Gabriel García Márquez <span class="muted" style="font-weight:400">(1927 – 2014)</span></b>Kolumbia, Nobelova cena 1982. <em>Sto rokov samoty</em> (1967), <em>Kronika vopred ohlásenej smrti</em>, <em>Láska v čase cholery</em></li>
+          <li><b>Jorge Luis Borges</b>Argentína, poviedky. Treba ho vedieť zaradiť, pracovať budeme len s Márquezom.</li>
+        </ul>
+        <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
+          <ul class="b small">
+            <li>reálna dedina a rodina, ale zjaví sa duch alebo sa stane zázrak – a nikto sa nečuduje</li>
+            <li>kliatby, povery, proroctvá, opakujúce sa mená</li>
+            <li>skoky v čase, rodinná história cez generácie</li>
+            <li>latinskoamerické reálie (kohútie zápasy, jaguáre)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Dielo na písomku</h4>
+      <h3>Gabriel García Márquez: Sto rokov samoty (1967)</h3>
+      <div class="grid2">
+        <div>
+          <p class="small"><b>Román-kronika</b>: osudy siedmich generácií rodu <b>Buendíovcov</b> a sto rokov mestečka <b>Macondo</b>, ktoré je symbolom histórie celej Latinskej Ameriky aj vývoja ľudstva.</p>
+          <p class="small"><b>Znaky román-kroniky:</b> epická šírka, množstvo postáv, epizód a odbočení, zložitá kompozícia, prelínanie časových línií aj fikcie a reality.</p>
+          <p class="small"><b>Téma – samota:</b> osobná (nedostatok lásky, porozumenia, priateľstva) aj spoločenská (boj o moc, chýba solidarita).</p>
+        </div>
+        <div>
+          <p class="small"><b>Biblické odkazy (intertextualita):</b> podobenstvo o stvorení a zániku sveta, dedičný hriech, vyhnanie z raja, potopa.</p>
+          <p class="small"><b>Idea:</b> človek sa <b>nikdy nepoučí</b> a pácha tie isté hriechy a zlo dokola (preto sa opakujú aj mená: José Arcadio, Aureliano).</p>
+        </div>
+      </div>
+      <h4>Ukážka 18 (str. 121) – o čom je</h4>
+      <p class="small"><b>Úrsula</b> a <b>José Arcadio Buendía</b> sú bratanec a sesternica. Rodičia sa boja, že z príbuzenského manželstva sa narodí dieťa s <b>prasacím chvostom</b> (už sa to v rodine stalo). Úrsula preto odmieta manželský styk a dedina si začne myslieť, že José je impotentný. Pri <b>kohútích zápasoch</b> ho prehrávajúci <b>Prudencio Aguilar</b> verejne zosmiešni, José ho zabije oštepom. Potom sa im zjavuje <b>duch Prudencia</b>, ktorý si umýva ranu na krku. Úrsula mu z ľútosti nechá vedierka s vodou. Výčitky ich nakoniec vyženú z dediny a založia Macondo.</p>
+    </div>
+    <details class="more"><summary>Úlohy k ukážke 18 – riešenia</summary><div class="in small">
+      <p><b>1 · Mýty, zvyky, fantastické prvky, reálie:</b> povera o deťoch s prasacím chvostom, zjavovanie mŕtveho; kohútie zápasy, trojdňová svadba, obrana mužskej cti; duch Prudencia; dedina v provincii, oštep, nádrž s vodou, lov jaguárov. Rodičia nesúhlasili, lebo boli bratanec a sesternica.</p>
+      <p><b>2 · Mienka ľudí:</b> reči, že je Úrsula po roku panna a José impotentný, Josého vyprovokovali k vražde a k násiliu na Úrsule – verejná mienka ovládla ich súkromie.</p>
+      <p><b>3 · Konflikt:</b> Prudencio prehral kohútí zápas a urazil Josého mužnosť → José ho prebodol → výčitky, duch, odchod a založenie Maconda.</p>
+      <p><b>4 · Samota:</b> osamelý mŕtvy, ktorého to ťahá k živým; chlapec s chvostom, ktorý zomrel ako panic; José sa o rečiach dozvie posledný; nenaplnené manželstvo.</p>
+      <p><b>5 · Reakcia na mŕtveho:</b> Úrsula súcit (necháva mu vodu); José najprv neverí, potom ho chce zahnať, no nedokáže to, trápi ho to a nemôže spať.</p>
+      <p><b>6 · Protiklady:</b> život – smrť, realita – fantázia, prítomnosť – minulosť, banalita – výnimočnosť.</p>
+      <p><b>7 · a) Príbeh v príbehu:</b> príbeh Úrsulinej tety a Josého strýka, ktorých syn mal prasací chvost a zomrel ako 42-ročný panic. <b>b) Retrospektíva:</b> spoločné detstvo, sobáš predvídaný od narodenia, predok Aureliano Buendía, oštep po dedovi.</p>
+      <p><b>8 · „pohlavne nemohúci“</b> = impotentný. <b>9 · cudnosť</b> = mravná čistota, zdržanlivosť.</p>
+    </div></details>
+  </article>
+
+  <!-- 10 POSTMODERNA -->
+  <article class="smer" id="s-postmoderna" style="--c:var(--g-play)">
+    <div class="smer-h">
+      <div class="nn">10</div>
+      <h3>Postmoderna (postmodernizmus)</h3>
+      <div class="meta"><span class="tag">hra a fantázia</span><span>posledná tretina 20. st. (počiatky 50. – 60. roky)</span><span>„od písania k znovupísaniu“</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Znaky</h4>
+        <ul class="b">
+          <li>reaguje na modernu a odmieta jej racionalitu, optimizmus a pevné systémy; <b>koniec „veľkých príbehov“</b> (strata viery v ideológie – J.-F. Lyotard), namiesto nich malé, lokálne príbehy</li>
+          <li><b>nemá epické jadro</b>, dôraz na epizódu; pluralita, fragmentárnosť (text z čriepkov)</li>
+          <li><b>výsmech, irónia, paródia</b>, groteska, čierny humor</li>
+          <li><b>medzitextové nadväzovanie (intertextualita)</b>, citáty, alúzie</li>
+          <li><b>antihrdina</b></li>
+          <li><b>miešanie štýlov a žánrov, hra s textom</b></li>
+          <li><b>zhovievavý a vedomý postoj ku gýču</b>: mieša sa vysoká a populárna kultúra (detektívka, sci-fi, komiks)</li>
+          <li>narušená príčinnosť (dej nemusí ísť od začiatku k záveru)</li>
+          <li><b>aktívny čitateľ</b> spoluvytvára význam: poznávanie ako hra a hra ako poznávanie</li>
+          <li>„umenie kópie, nie originálu“: <b>pretext</b> (pôvodný text) → <b>posttext</b> (nový text)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Predstavitelia</h4>
+        <ul class="aut">
+          <li><b>Umberto Eco <span class="muted" style="font-weight:400">(Taliansko)</span></b><em>Meno ruže</em> (1980)</li>
+          <li><b>Vladimir Nabokov</b><em>Lolita</em></li>
+          <li><b>Slovensko</b>D. Mitana (<em>Hľadanie strateného autora</em>)</li>
+        </ul>
+        <h4>Postmoderné pojmy</h4>
+        <ul class="b small">
+          <li><b>intertextualita</b> – autor použije cudzí text a nadväzuje naň</li>
+          <li><b>intratextualita</b> – autor využije vlastný text (Mitanova poviedka <i>Ihla</i> v románe)</li>
+          <li><b>alúzia</b> – narážka na iný text alebo realitu</li>
+          <li><b>pastiš</b> – napodobenie štýlu iného autora či smeru</li>
+          <li><b>persifláž</b> – pastiš s úmyslom parodovať</li>
+          <li><b>palimpsest</b> – prepisovanie starších textov do nových kontextov</li>
+        </ul>
+        <p class="small muted">Výtvarné umenie: pop-art (Andy Warhol – Campbellova polievka, slovenské korene; R. Lichtenstein), akčné umenie – happening a performancia.</p>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Dielo na písomku</h4>
+      <h3>Umberto Eco: Meno ruže (1980)</h3>
+      <div class="facts"><div><span>Žáner</span>historický, detektívny, psychologický, filozofický román</div><div><span>Kompozícia</span>hybridná forma, retrospektíva (starý Adso spomína)</div><div><span>Téma</span>vyšetrovanie vrážd mníchov v opátstve</div><div><span>Idea</span>hľadanie zmyslu stredovekej kultúry</div></div>
+      <ul class="b small">
+        <li><b>syntéza viacerých rovín</b> – dá sa čítať ako detektívka, historický aj filozofický román (viacúrovňová interpretácia)</li>
+        <li><b>symbolika, indície a znaky</b>; labyrint knižnice = cesta vzdelanosti, nekonečné poznávanie</li>
+        <li><b>odkazy (intertextualita):</b> <b>Viliam z Baskervillu</b> = narážka na <i>Psa baskervillského</i> (Sherlock Holmes), <b>Adso</b> = Watson; aj Jorge z Burgosu odkazuje na J. L. Borgesa</li>
+        <li><b>hybridná forma</b>: traktát, proroctvo, filozofická diskusia v jednom</li>
+        <li><b>premena čitateľa</b> – musí byť aktívny</li>
+      </ul>
+      <a class="link-card" href="eco-meno-ruze.html" style="margin-top:12px"><span class="kicker">Celá stránka na webe</span><b>Meno ruže →</b><span class="small">dej deň po dni, postavy, kto ako zomrel, testy</span></a>
+    </div>
+    <details class="more"><summary>Domáca úloha 9. 11. (ukážka z Mena ruže) – riešenia</summary><div class="in small">
+      <p><b>4 · Detektívne prvky:</b> v rozhovore Viliama a Adsa – Viliam z nepriamych stôp (balíček s jedlom) logicky vyvodí, kto bol s dievčaťom (starý škaredý mních) a prečo prišla (pre jedlo, nie z lásky). Viliam = detektív, Adso = pomocník a rozprávač (Holmes a Watson).</p>
+      <p><b>5 · Novic:</b> čakateľ na vstup do rehole v skúšobnom období (noviciát), ešte nezložil sľuby; všeobecne nováčik.</p>
+      <p><b>6 · Dvojitý zápor:</b> zdôrazňuje úplnosť a úprimnosť tvrdenia (nič som nezatajil = povedal som úplne všetko).</p>
+      <p><b>7 · Biblizmy a reálie:</b> zhrešil, prikázanie, nezosmilníš, zmŕtvychvstanie; Eva z Adamovho rebra; obrazy ženy z Knihy kazateľ a Prísloví.</p>
+      <p><b>8 · Situácia dievčaťa:</b> nie je skazená, je obeťou biedy – predáva sa, aby uživila rodinu; láska je pre hladného luxus. Odhaľuje pokrytectvo mníchov.</p>
+      <p><b>9 · Occamova britva:</b> princíp úspornosti – z viacerých vysvetlení vyber najjednoduchšie (Viliam z Occamu, 14. st.). Viliam ho používa pri vyšetrovaní namiesto nadprirodzených vysvetlení.</p>
+    </div></details>
+  </article>
+
+  <!-- 11 SOLŽENICYN -->
+  <article class="smer" id="s-solzenicyn" style="--c:var(--east)">
+    <div class="smer-h">
+      <div class="nn">11</div>
+      <h3>Alexander Solženicyn · ruská literatúra</h3>
+      <div class="meta"><span class="tag">východný blok</span><span>ZSSR</span><span>1918 – 2008</span><span>táborová próza, boj s totalitou</span></div>
+    </div>
+    <div class="smer-b">
+      <div>
+        <h4>Ruskí perzekuovaní autori</h4>
+        <p class="small">Autori, ktorí čelili štátnemu tlaku, <b>cenzúre</b>, nútenému <b>exilu</b> a väzneniu v táboroch <b>GULAG</b>. Ich diela vychádzali v <b>samizdate</b> a na Západe.</p>
+        <ul class="aut">
+          <li><b>Boris Pasternak</b><em>Doktor Živago</em> – lyrický román o intelektuálovi na pozadí ruskej revolúcie. Bol <b>prinútený odmietnuť Nobelovu cenu (1958)</b>.</li>
+          <li><b>Alexander Solženicyn</b>kronikár sovietskych represálií. <em>Jeden deň Ivana Denisoviča</em>, <em>Súostrovie GULAG</em>, <em>Rakovina</em> (Rakovinový pavilón), <em>V prvom kruhu</em>. Nobelova cena 1970.</li>
+        </ul>
+        <p class="small"><b>GULAG</b> = <i>Glavnoje upravlenije lagerej</i>, hlavná správa táborov pod NKVD (systém pracovných táborov v ZSSR).</p>
+      </div>
+      <div>
+        <h4>Život: od väzenia k vyhnanstvu</h4>
+        <ol class="steps small">
+          <li>27-ročný dôstojník delostrelectva, zatknutý (1945) za <b>listy kritizujúce Stalina</b></li>
+          <li><b>8 rokov</b> v táborovom väzení, potom vyhnanstvo v Kazachstane</li>
+          <li>Riazaň, opäť učí matematiku</li>
+          <li>Chruščov odhalí kult osobnosti → rehabilitácia → <b>1962</b> vyjde <i>Ivan Denisovič</i> (časopis <i>Novyj mir</i>)</li>
+          <li>nádej na demokratizáciu sa ukáže ako omyl; doma len ilegálne, na Západe vychádza <i>Rakovina</i>, <i>V prvom kruhu</i></li>
+          <li>Nobelova cena 1970 – nemohol ju prevziať (v prezentácii: „bol nútený odmietnuť“)</li>
+          <li><i>Súostrovie GULAG</i> → <b>vyhostenie (1974)</b>, žil v USA → návrat po rozpade ZSSR (1994)</li>
+        </ol>
+      </div>
+    </div>
+    <div class="work">
+      <h4>Dielo na písomku</h4>
+      <h3>Jeden deň Ivana Denisoviča (1962)</h3>
+      <div class="facts"><div><span>Žáner</span>novela / kratší román, autentický dokument doby</div><div><span>Téma</span>boj o prežitie v sibírskom tábore v neľudských podmienkach</div><div><span>Idea</span>človek dokáže zniesť všetko; tichý výsmech totalitnému režimu</div><div><span>Dej</span>jeden deň v r. 1951, stalinizmus</div></div>
+      <div class="grid2">
+        <div>
+          <p class="small"><b>Politická senzácia:</b> po odhalení kultu osobnosti symbol oslobodenia a nádeje na reformu, preto mohol vyjsť. Viac politika než umenie. Realistický, triezvy opis bežného dňa v tábore, hodnovernosť zaručuje autorov život.</p>
+          <p class="small"><b>Umelecké znaky:</b> vecný tón, <b>bez naturalizmu a expresivity</b>, pokojný a detailný opis reality. Syntéza žánrov: väzenská kronika, spoločenská obžaloba a existenciálna próza.</p>
+          <p class="small"><b>Novela</b> = stredný epický žáner s jedným priamočiarym dejovým radom, sústredený na dramatický výsek zo života, bez vedľajších epizód, s prekvapivým rozuzlením.</p>
+        </div>
+        <div>
+          <h4 style="margin-top:0">Ivan Denisovič Šuchov</h4>
+          <ul class="b small">
+            <li>tesár, jednoduchý, pracovitý, <b>104. oddiel</b> (partia, vedúci Ťurin)</li>
+            <li><b>10 rokov</b> gulagu z absurdného dôvodu: utiekol z nemeckého zajatia → obvinený ako „špión“</li>
+            <li>priznanie podpísal – podpis = prežitie</li>
+            <li>v tábore už 8 rokov, váži si každú maličkosť</li>
+            <li>rodine smie poslať len 2 listy ročne, balíčky nechce</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Jeden deň od rána do večera</h4>
+      <div class="phase">
+        <div><div class="n" style="color:var(--east)">ráno</div><b>Vstávanie</b><p>Za trest umýva podlahu, bez teplých raňajok.</p></div>
+        <div><div class="n" style="color:var(--east)">deň</div><b>Stavenisko</b><p>Mráz, partia, Ťurin rozdeľuje úlohy. Na obed porcia navyše.</p></div>
+        <div><div class="n" style="color:var(--east)">popol.</div><b>Murovanie</b><p>Práca ubieha rýchlo. Pri prepočítavaní chýba jeden muž, všetci mrznú.</p></div>
+        <div><div class="n" style="color:var(--east)">večer</div><b>Spokojnosť</b><p>Beh na večeru, služba Cesarovi (kúsok z balíčka), zaspáva takmer šťastný.</p></div>
+      </div>
+      <div class="grid2">
+        <div><h4>Smer k smrti (reťazec hrozieb)</h4><ol class="steps small"><li>strata prídelu jedla → rýchly pokles síl</li><li>strata tepla a odevu → podchladenie</li><li>kamenná samotka (karcer) → istá tuberkulóza</li><li>fyzická likvidácia</li></ol></div>
+        <div><h4>Zákony prežitia</h4><ul class="b small"><li>podplácanie dozorcov, vzájomné službičky, výmenný obchod</li><li>súperenie partií, závisť, platení donášači</li><li><b>táborové krédo:</b> existencia bez občianskej dôstojnosti, ale s potrebou zachovať si vnútornú česť</li></ul></div>
+      </div>
+      <div class="note small"><b class="t">Otázky na zamyslenie z hodiny</b>Čo robiť, aby sa človek dostal von živý? Existujú hranice, ktoré nemá prekročiť ani za cenu prežitia? Je na prežitie nutná viera v Boha?</div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== 05 SALINGER ===================== -->
+<section class="s" id="salinger">
+  <div class="sh"><span class="num">05</span><h2>J. D. Salinger: Kto chytá v žite</h2><p>Na písomku detailne. Tu je všetko podstatné na jednom mieste, celý dej po kapitolách a testy sú na samostatnej stránke.</p></div>
+  <div class="sal">
+    <div>
+      <p><b>The Catcher in the Rye (1951)</b>, americká literatúra po roku 1945. Patrí do línie <b>revolty mladého rebela</b> (na str. 98 ako americká „záchranárska“ línia). Holden je pokračovateľom „stratenej generácie“.</p>
+      <div class="facts">
+        <div><span>Obdobie</span>literatúra po r. 1945</div>
+        <div><span>Žáner</span>pikareskný román · román hľadania cesty (o dospievaní)</div>
+        <div><span>Kompozícia</span>retrospektívna – Holden rozpráva zo sanatória</div>
+        <div><span>Rozprávač</span>1. osoba · nespoľahlivý</div>
+        <div><span>Čas a miesto</span>New York, pred Vianocami, koniec 40. rokov (december 1949)</div>
+        <div><span>Jazyk</span>slang, hovorová reč</div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h4>Nespoľahlivý rozprávač</h4><p class="small">Rozprávač, ktorého výklad je subjektívny, skreslený, preto mu čitateľ nemusí veriť všetko. Holden preháňa, klame a sám sa priznáva, že je hrozný luhár.</p></div>
+        <div class="panel"><h4>Pikareskný román</h4><p class="small">Príbeh s motívom cesty a dobrodružstiev hlavného hrdinu. Holden putuje po New Yorku a stretáva rôznych ľudí.</p></div>
+      </div>
+    </div>
+    <div>
+      <a class="link-card" href="salinger-kto-chyta-v-zite.html"><span class="kicker">Celá stránka na webe</span><b>Kto chytá v žite →</b><span class="small">dej kapitolu po kapitole, mapa postáv, citáty, pasce a testy v troch úrovniach</span></a>
+      <h4>Kniha, ktorú si mládež osvojila</h4>
+      <ul class="b small">
+        <li><b>okamžitý kult</b> – mladí sa stotožňujú s hrdinom</li>
+        <li><b>cenzúra a zákaz</b> v školských knižniciach (konzervatívne kruhy) → šírila sa ešte rýchlejšie</li>
+        <li>Holden ako <b>archetyp</b>, prvá „popstar“ modernej literatúry</li>
+        <li>Salinger – „najznámejší neznámy“, žil v prísnom <b>ústraní v Cornishi</b>, bez rozhovorov</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Holden Caulfield</h3>
+  <div class="grid2">
+    <ul class="b">
+      <li><b>16 rokov</b>, milý, neagresívny rebel</li>
+      <li>znechutený školou, učiteľmi a svetom dospelých: peniaze, moc, <b>pretvárka</b> (všetci sú „falošní“)</li>
+      <li>opäť vyhodený zo školy (<b>Pencey Prep</b>), prepadol zo 4 predmetov</li>
+    </ul>
+    <ul class="b">
+      <li>obrana pred bolesťou → <b>cynizmus</b></li>
+      <li><b>nežný k deťom</b>: sestra Phoebe, mŕtvy brat Allie</li>
+      <li>citlivý rebel proti pokrytectvu, bojí sa dospelosti a zmeny</li>
+    </ul>
+  </div>
+  <div class="tscroll"><table class="t">
+    <tr><th>Postava</th><th>Kto to je</th></tr>
+    <tr><td>Phoebe</td><td>10-ročná sestra, rozumná, neskazená, vyrovnala sa so smrťou Allieho; jediná, komu Holden naozaj verí</td></tr>
+    <tr><td>Allie</td><td>mladší brat, zomrel na leukémiu; Holden má jeho bejzbalovú rukavicu s básňami</td></tr>
+    <tr><td>D. B.</td><td>starší brat, spisovateľ, bol vojak, odišiel do Hollywoodu („predal sa“)</td></tr>
+    <tr><td>Stradlater, Ackley</td><td>spolužiaci z Pencey: Stradlater – sebavedomý spolubývajúci (bitka kvôli Jane), Ackley – neupravený sused</td></tr>
+    <tr><td>Jane Gallagherová, Sally Hayesová</td><td>Jane – dievča, na ktoré Holden stále myslí; Sally – rande, ktorému navrhne útek</td></tr>
+    <tr><td>pán Antolini</td><td>bývalý učiteľ, u ktorého Holden prespí</td></tr>
+    <tr><td>Sunny a Maurice, mníšky, taxikári, Luce</td><td>bizarné stretnutia v New Yorku</td></tr>
+  </table></div>
+
+  <h3>Dej: tri dni v New Yorku</h3>
+  <p class="small">Po bitke so spolubývajúcim odíde Holden z internátu Pencey o tri dni skôr, aby sa vyhol rodičom.</p>
+  <div class="phase">
+    <div><div class="n">1</div><b>Útek z Pencey</b><p>Nemá odvahu ísť domov, prespí v lacnom hoteli Edmont.</p></div>
+    <div><div class="n">2</div><b>Nočný New York</b><p>Bary a džezové kluby, cigarety, alkohol a pocit prázdna.</p></div>
+    <div><div class="n">3</div><b>Bizarné stretnutia</b><p>Prostitútka Sunny a pasák Maurice, taxikári, milé stretnutie s mníškami.</p></div>
+    <div><div class="n">4</div><b>Záver a kolaps</b><p>Tajná návšteva Phoebe, kolotoč v parku, psychické vyčerpanie.</p></div>
+  </div>
+  <div class="note"><b class="t">Vyvrcholenie: kolotoč</b>Keď Holden v daždi vidí Phoebe na kolotoči naťahovať sa za <b>zlatým krúžkom</b>, pochopí, že deťom treba nechať voľnosť rásť a riskovať pád. Pred dospelosťou a zodpovednosťou neutečie.</div>
+
+  <div class="grid2">
+    <div>
+      <h3>Prečo „Kto chytá v žite“?</h3>
+      <ul class="b">
+        <li>chlapec na ulici spieva pieseň podľa básne škótskeho básnika <b>Roberta Burnsa</b>; Holden ju pamätá nesprávne (Phoebe ho opraví)</li>
+        <li><b>sen</b>: stáť na okraji žitného poľa pri útese a chytať deti, aby nespadli</li>
+        <li><b>priepasť → symbol dospelosti</b>, žitné pole → detstvo a nevinnosť</li>
+        <li>Holden sám vie, že je to bláznovstvo</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Téma a umelecké prostriedky</h3>
+      <ul class="b small">
+        <li><b>mnohostranný konflikt</b> – s učiteľmi, spolužiakmi, rodičmi, dievčatami aj sám so sebou</li>
+        <li><b>hranica dospelosti</b> – bolestivý prechod z detskej úprimnosti do sveta pravidiel</li>
+        <li><b>nostalgia za detstvom</b> – túžba, aby sa veci nemenili ako v <b>múzeu</b></li>
+        <li><b>slang</b> ako literárny jazyk – hovorová reč povýšená na umelecký prostriedok autenticity</li>
+        <li><b>kačice v Central Parku</b> – kam idú v zime, keď jazierko zamrzne? Metafora bezdomovectva a hľadania útočiska</li>
+        <li>červená poľovnícka čiapka, Allieho rukavica, trpký čierny humor</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 ĎALŠÍ AUTORI ===================== -->
+<section class="s" id="autori">
+  <div class="sh"><span class="num">06</span><h2>Ďalší autori z prezentácie</h2><p>Americká próza a dráma 20. storočia. Stačí vedieť meno, dielo a jednu vetu. Spoločný menovateľ s ruskými autormi: hľadanie slobody jednotlivca, odmietnutie ideologického diktátu a odhaľovanie povojnovej krízy hodnôt.</p></div>
+  <div class="tscroll"><table class="t">
+    <tr><th>Autor</th><th>Dielo</th><th>O čom</th></tr>
+    <tr><td>John Steinbeck</td><td><i>Ovocie hnevu</i> (nový preklad <i>Hrozno hnevu</i>), <i>O myšiach a ľuďoch</i></td><td>sociálno-kritická próza, humánnosť, osudy chudobných migrujúcich roľníkov</td></tr>
+    <tr><td>J. D. Salinger</td><td><i>Kto chytá v žite</i></td><td>kultový román o revolte dospievajúceho Holdena</td></tr>
+    <tr><td>John Updike</td><td><i>Králik, bež</i>, <i>Kentaur</i></td><td>americká stredná trieda, manželstvo, kríza identity, život na predmestí</td></tr>
+    <tr><td>Norman Mailer</td><td><i>Nahí a mŕtvi</i></td><td>psychologický román z bojov v Tichomorí, priekopník reportážneho románu</td></tr>
+    <tr><td>Joseph Heller</td><td><i>Hlava XXII</i></td><td>satiricko-absurdná antimilitaristická próza, kritika vojenskej byrokracie, vojak Yossarian</td></tr>
+    <tr><td>Tennessee Williams</td><td><i>Električka zvaná Túžba</i></td><td>psychologická dráma, ilúzie, osamelosť a drsná realita</td></tr>
+    <tr><td>Truman Capote</td><td><i>Raňajky u Tiffanyho</i></td><td>mondénne postavy (línia revolty zo str. 98)</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== 07 POJMY ===================== -->
+<section class="s" id="pojmy">
+  <div class="sh"><span class="num">07</span><h2>Literárne pojmy</h2><p>Pojmy, ktoré sa dajú použiť pri práci s textom. Každý má príklad z diel tejto témy, takže ho vieš rovno doložiť.</p></div>
+  <div class="search noprint"><input id="glossQ" type="search" placeholder="Hľadaj pojem, napr. irónia, oko kamery…" aria-label="Hľadať pojem"><span class="muted small mono" id="glossN"></span></div>
+  <div class="gloss" id="gloss"></div>
+</section>
+
+<!-- ===================== 08 PRÁCA S TEXTOM ===================== -->
+<section class="s" id="ukazky">
+  <div class="sh"><span class="num">08</span><h2>Práca s textom</h2><p>Učiteľka chce, aby si smer vedel spoznať z ukážky a dokázal to. Najprv postup, potom nácvik na 12 krátkych ukážkach, ktoré som napísal v štýle jednotlivých smerov (nie sú z učebnice).</p></div>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Postup: ako zistím smer</h3>
+      <ol class="steps">
+        <li><b>Druh:</b> báseň, próza, alebo dráma? Voľný verš bez interpunkcie → beatnici. Dráma → absurdná alebo epické divadlo.</li>
+        <li><b>Dej:</b> je tam príbeh? Bez deja → nový román (próza) alebo absurdná dráma (divadlo).</li>
+        <li><b>Rozprávač:</b> „ja“ so slangom → Salinger; „ja“ pred smrťou → existencializmus; chladné „oko kamery“ → nový román; rozprávač oslovuje divákov → epické divadlo.</li>
+        <li><b>Realita, či fantázia:</b> zázraky ako samozrejmosť → magický realizmus; vymyslená budúcnosť, totalita → fantastická lit. (Orwell); hra s textom a čitateľom → postmoderna.</li>
+        <li><b>Prostredie:</b> Rím a chudoba → neorealizmus; tábor, mráz, prídel → Solženicyn; Anglicko a hnev → rozhnevaní; Amerika, džez, bomba → beatnici.</li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Ako napísať „dokáž na ukážke“</h3>
+      <p>Vzorec: <b>znak → citát (miesto v texte) → vysvetlenie.</b></p>
+      <div class="panel small">
+        <p><b>Úloha:</b> Dokážte, že ide o nový román.</p>
+        <p><b>Odpoveď:</b> Rozprávač je typu oko kamery, lebo vidí iba výsek skutočnosti: „žalúzie spustené do troch štvrtín dovoľujú pozorovať len vrchnú časť jej vlasov“. Nevie, čo si postavy myslia, opisuje len to, čo vidí. Ďalej presne meria vzdialenosť medzi postavami (aspoň meter), čo je opisná metóda bez psychológie.</p>
+      </div>
+      <p class="small muted" style="margin-top:10px">Nepíš všeobecne „je tam absurdita“. Vždy povedz <b>kde</b> (citát alebo opis miesta) a <b>prečo</b> to je ten znak.</p>
+    </div>
+  </div>
+
+  <h3>Nácvik: ktorý smer je to?</h3>
+  <p class="small muted">Prečítaj si ukážku, vyber smer. Po odpovedi uvidíš, podľa čoho sa to dalo spoznať.</p>
+  <div class="trainer" id="trainer"></div>
+</section>
+
+<!-- ===================== 09 TEST ===================== -->
+<section class="s" id="test">
+  <div class="sh"><span class="num">09</span><h2>Test</h2><p>Otázky s výberom odpovede. Vyber oblasť alebo daj všetko premiešané. Výsledky sa ukladajú v tomto prehliadači.</p></div>
+  <div class="filters" id="qFilters"></div>
+  <div class="trainer" id="quiz"></div>
+</section>
+
+<!-- ===================== 10 ŤAHÁK ===================== -->
+<section class="s" id="tahak">
+  <div class="sh"><span class="num">10</span><h2>Ťahák</h2><p>Všetko podstatné v bodoch na jednu obrazovku. Dá sa vytlačiť.</p></div>
+  <div class="cheat">
+    <div class="cheat-top">
+      <div><div class="kicker">Svetová literatúra po roku 1945</div><h3>Ťahák v bodoch</h3></div>
+      <button class="btn ghost noprint" id="printBtn" type="button">Vytlačiť ťahák</button>
+    </div>
+    <div class="mini">
+      <div>
+        <h4>Kontext</h4>
+        <ul class="b">
+          <li>2. sv. vojna – atómová bomba, prehodnocovanie minulosti</li>
+          <li>bipolarita – západný × východný blok, železná opona</li>
+          <li>studená vojna – Kórea, Vietnam, jadrová hrozba</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--west)">Západ</h4>
+        <ul class="b">
+          <li>sloboda, strach z vojny, nekomunikácia</li>
+          <li><b>realizmus:</b> neorealizmus</li>
+          <li><b>vzbura:</b> existencializmus, beatnici, rozhnevaní</li>
+          <li><b>experiment:</b> nový román, absurdná dráma, epické divadlo</li>
+          <li><b>hra:</b> postmoderna, fantastika, magický realizmus</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--east)">Východ</h4>
+        <ul class="b">
+          <li>socialistický realizmus, cenzúra</li>
+          <li>oficiálna · exilová · samizdatová tvorba</li>
+          <li>Pasternak (Doktor Živago), Solženicyn (GULAG)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cg" id="cheatGrid"></div>
+    <div class="mini">
+      <div>
+        <h4>Znaky tvorby po 1945</h4>
+        <ul class="b">
+          <li>vplyv vojny (trauma, vina, pátos)</li>
+          <li>kríza vzťahov, úzkosť, nekomunikácia</li>
+          <li>revolta proti spoločnosti a konvenciám</li>
+          <li>experiment, vzbura proti forme</li>
+          <li>oživenie mýtov a legiend</li>
+          <li>katastrofické vízie, fantastika</li>
+          <li>populárna literatúra, gýč, stiera sa vysoké × nízke</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--g-revolt)">Salinger · Kto chytá v žite (1951)</h4>
+        <ul class="b">
+          <li>pikareskný román, román hľadania cesty</li>
+          <li>retrospektíva zo sanatória, 1. os., nespoľahlivý rozprávač, slang</li>
+          <li>Holden 16, vyhodený z Pencey, 3 dni v New Yorku pred Vianocami</li>
+          <li>Phoebe, Allie (†), D. B., Stradlater, Ackley, Sunny, Maurice, mníšky, Antolini</li>
+          <li>kačice, čiapka, múzeum, žitné pole a priepasť, Burns</li>
+          <li>kolotoč + zlatý krúžok = nechať deti riskovať pád</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pojmy na prácu s textom</h4>
+        <ul class="b">
+          <li>oko kamery · nespoľahlivý rozprávač</li>
+          <li>antihrdina · antidialóg · synekdocha</li>
+          <li>irónia · metafora · refrén · voľný verš</li>
+          <li>alegória · utópia · antiutópia</li>
+          <li>intertextualita · alúzia · pastiš · persifláž</li>
+          <li>román-kronika · novela · pikareskný román</li>
+          <li>retrospektíva · príbeh v príbehu · synkretizmus</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Zdroje: prezentácia z hodiny (IV. ročník, Svetová literatúra po roku 1945), poznámky z hodín a vypracované úlohy z učebnice. Ukážky v nácviku sú vlastné texty v štýle smerov, nie citácie diel.<br>
+  <a href="../index.html">← späť na zoznam písomiek</a>
+</footer>
+</main>
+</div>
+<button class="totop" id="totop" type="button" aria-label="Hore"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+/* ================= DÁTA ================= */
+const G = {real:'var(--g-real)', revolt:'var(--g-revolt)', exp:'var(--g-exp)', play:'var(--g-play)', east:'var(--east)'};
+
+// Časová os: [rok, svet, literatúra, skupina]
+const TIMELINE = [
+  ['1945','koniec 2. svetovej vojny, atómové bomby na Hirošimu a Nagasaki','<b>Orwell:</b> Zvieracia farma','play'],
+  ['1947','','<b>Moravia:</b> Rimanka','real'],
+  ['1948','komunistický prevrat v ČSR – aj my sme vo východnom bloku','',''],
+  ['1949','vznik NATO, Nemecko rozdelené','<b>Orwell:</b> 1984 · <b>Beckett</b> píše Čakanie na Godota · Brecht zakladá Berliner Ensemble','play'],
+  ['1950','vojna v Kórei (do 1953)','<b>Ionesco:</b> Plešatá speváčka','exp'],
+  ['1951','','<b>Salinger:</b> Kto chytá v žite','revolt'],
+  ['1953','smrť Stalina','premiéra <b>Čakania na Godota</b> v Paríži · Ferlinghetti zakladá City Lights','exp'],
+  ['1956','Chruščov odhalí kult osobnosti (odmäk)','<b>Osborne:</b> Obzri sa v hneve · <b>Ginsberg:</b> Kvílenie','revolt'],
+  ['1957','','<b>Robbe-Grillet:</b> Žiarlivosť · <b>Kerouac:</b> Na ceste','exp'],
+  ['1958','','<b>Ferlinghetti:</b> Lunapark mysle · Pasternak musí odmietnuť Nobelovu cenu','revolt'],
+  ['1962','kubánska kríza – svet na hrane jadrovej vojny','<b>Solženicyn:</b> Jeden deň Ivana Denisoviča','east'],
+  ['1965','vojna vo Vietname sa vyostruje (USA)','hnutie hippies','revolt'],
+  ['1967','','<b>Márquez:</b> Sto rokov samoty','play'],
+  ['1968','Pražská jar a okupácia ČSSR, študentské nepokoje v Paríži','slovenská premiéra Godota (Divadlo na korze)','exp'],
+  ['1970','','Nobelova cena pre Solženicyna','east'],
+  ['1974','','Solženicyn vyhostený zo ZSSR (Súostrovie GULAG, 1973)','east'],
+  ['1980','','<b>Eco:</b> Meno ruže','play'],
+  ['1989','pád berlínskeho múru, nežná revolúcia','',''],
+  ['1991','rozpad ZSSR – koniec studenej vojny','','']
+];
+const GNAME = {real:'realizmus', revolt:'vzbura', exp:'experiment', play:'hra', east:'Východ'};
+
+// Pojmy: [pojem, vysvetlenie, príklad]
+const GLOSS = [
+  ['Alegória (inotaj)','Nepriame pomenovanie so skrytým preneseným významom. Za príbehom je ukrytá kritika reality.','Čapek: Vojna s mlokmi (nacizmus), Orwell: Zvieracia farma'],
+  ['Alúzia','Narážka, nepriamy odkaz na iný text alebo skutočnosť.','Viliam z Baskervillu → Pes baskervillský'],
+  ['Antidialóg','Rozhovor, v ktorom repliky na seba nenadväzujú; postavy sa nedorozumejú.','Čakanie na Godota'],
+  ['Antihrdina','Hlavná postava bez hrdinských vlastností, pasívna, osamelá, často bezradná.','Vladimír a Estragon, Holden, postmoderna'],
+  ['Antiromán','Iný názov nového románu: forma románu bez deja, hrdinu a psychológie.','Robbe-Grillet: Žiarlivosť'],
+  ['Antiutópia (dystópia)','Opak utópie, obraz totalitnej, neslobodnej spoločnosti v budúcnosti.','Orwell: 1984'],
+  ['Cyklickosť','Opakovanie situácií, motívov a replík; dej sa točí v kruhu.','Godot (2. dejstvo = 1.), Sto rokov samoty (opakujú sa mená)'],
+  ['Čierny humor','Humor, ktorý sa smeje z vážnych, strašných vecí (smrť, nešťastie).','Holden, Godot, Hlava XXII'],
+  ['Efekt odcudzenia','Brechtov postup: divák sa nemá vcítiť do postavy, ale rozmýšľať o nej.','Brecht: Matka Guráž'],
+  ['Groteska','Spojenie komického a hrôzostrašného, prehnané a zdeformované zobrazenie.','absurdná dráma, postmoderna'],
+  ['Hraničná situácia','Situácia na hranici života a smrti, v ktorej sa ukáže, aký človek naozaj je.','Sartre: Múr (noc pred popravou)'],
+  ['Intertextualita','Medzitextové nadväzovanie: autor použije cudzí text a nadväzuje naň.','Eco (Sherlock Holmes), Márquez (Biblia)'],
+  ['Intratextualita','Autor využije vlastný text v inom svojom diele.','Mitana: Ihla v Hľadaní strateného autora'],
+  ['Irónia','Kontrast medzi tým, čo sa hovorí, a tým, čo sa myslí; zdanlivá pochvala je kritika.','Ferlinghetti: Lunapark mysle'],
+  ['Metafora','Prenesenie pomenovania na základe vonkajšej podobnosti.','bomba, čo „prekrúti ciferník“ (Ferlinghetti)'],
+  ['Návratný motív (refrén)','Veta alebo motív, ktorý sa v texte opakuje, často vo variáciách.','Ferlinghetti: svet ako úžasné miesto na narodenie'],
+  ['Nespoľahlivý rozprávač','Rozprávač, ktorého výklad je subjektívny a skreslený, preto mu čitateľ nemôže veriť všetko.','Holden Caulfield'],
+  ['Novela','Stredný epický žáner s jedným priamočiarym dejovým radom, výsek zo života bez vedľajších epizód, prekvapivé rozuzlenie.','Solženicyn: Jeden deň Ivana Denisoviča'],
+  ['Oko kamery','Objektívny, neosobný rozprávač, ktorý zachytí len vonkajší výsek reality a nevidí do vnútra postáv.','Robbe-Grillet: Žiarlivosť'],
+  ['Palimpsest','Prepisovanie starších textov: známy text sa prekryje novým a dostane nový kontext.','postmoderna'],
+  ['Pastiš','Napodobenie štýlu, výrazu alebo postupov iného autora či smeru.','postmoderna'],
+  ['Persifláž','Pastiš s úmyslom parodovať, zosmiešniť originál.','postmoderna'],
+  ['Pikareskný román','Príbeh s motívom cesty a dobrodružstiev hlavného hrdinu.','Salinger: Kto chytá v žite, Kerouac: Na ceste'],
+  ['Pretext a posttext','Pretext (prototext) = pôvodný, východiskový text; posttext = nový text, ktorý naň nadväzuje.','postmoderna: „od písania k znovupísaniu“'],
+  ['Príbeh v príbehu','Vložený samostatný príbeh vnútri hlavného rozprávania.','Sto rokov samoty: strýkov syn s prasacím chvostom'],
+  ['Retrospektíva','Rozprávanie o tom, čo sa stalo predtým; návrat do minulosti.','Salinger (zo sanatória), Eco (starý Adso)'],
+  ['Román-kronika','Román s veľkou epickou šírkou, mnohými postavami a generáciami, ktorý sleduje dlhé obdobie.','Márquez: Sto rokov samoty'],
+  ['Samizdat','Zakázaná literatúra, ktorú ľudia tajne opisovali a šírili mimo cenzúry („podpultová“).','východný blok, Solženicyn'],
+  ['Slang','Neformálna, expresívna vrstva jazyka určitej skupiny (napr. mladých).','Holden Caulfield'],
+  ['Synekdocha','Pomenovanie celku menšou časťou (alebo naopak); osud jedného zastupuje osud všetkých.','dvaja tuláci v Godotovi = celé ľudstvo'],
+  ['Synkretizmus','Kríženie literárnych druhov a žánrov.','epické divadlo (dráma + rozprávač)'],
+  ['Utópia','Ideálne miesto a spoločnosť, ktoré neexistujú; v literatúre žáner, ktorý ich opisuje, akoby boli skutočné.','renesancia (Morus: Utópia)'],
+  ['Voľný verš','Verš bez pravidelného rýmu a rytmu, blízky reči.','beatnici, Ferlinghetti (vzor W. Whitman)']
+];
+
+// Ťahák – mriežka smerov
+const CHEAT = [
+  ['Neorealizmus','real','Taliansko · 30. – 50. roky','Moravia: Rimanka',['obyčajní chudobní ľudia','sociálne problémy','ľudový jazyk','bez analýzy','film (Fellini)']],
+  ['Existencializmus','revolt','Francúzsko · po 1945','Sartre: Múr · Camus: Cudzinec',['hraničná situácia','sloboda a voľba','absurdita','samota, odcudzenie','smrť']],
+  ['Beatnici','revolt','USA · 50. roky','Ferlinghetti: Lunapark mysle · Ginsberg · Kerouac',['voľný verš','džez','jazyk ulice','revolta proti Amerike','irónia']],
+  ['Rozhnevaní mladí muži','revolt','Anglicko · 50. roky','Osborne: Obzri sa v hneve',['hnev','bezvýchodiskovosť','neveria v nič','kritika spoločnosti']],
+  ['Absurdná dráma','exp','Francúzsko · 50. roky','Beckett: Čakanie na Godota · Ionesco',['bez deja','antidialóg','cyklickosť','neurčitý čas a miesto','osamelý hrdina']],
+  ['Epické divadlo','exp','Nemecko','Brecht: Matka Guráž',['rozprávač v dráme','komentáre, songy','film, titulky','aktívny divák']],
+  ['Nový román','exp','Francúzsko · 50. roky','Robbe-Grillet: Žiarlivosť',['bez deja a psychológie','oko kamery','opisná metóda','dialógy, nie monológy']],
+  ['Fantastická literatúra','play','19. st. → boom po 1945','Orwell: 1984, Zvieracia farma',['alegória','utópia × antiutópia','sci-fi · fantasy · horor','kritika totality']],
+  ['Magický realizmus','play','Latinská Amerika','Márquez: Sto rokov samoty · Borges',['realita + zázrak','folklór, mýty','cyklický čas','román-kronika, Macondo']],
+  ['Postmoderna','play','posledná tretina 20. st.','Eco: Meno ruže · Nabokov',['intertextualita','irónia, paródia','mix žánrov, gýč','aktívny čitateľ']],
+  ['Solženicyn','east','ZSSR · 1962','Jeden deň Ivana Denisoviča · Súostrovie GULAG',['gulag','novela','vecný tón','prežitie a česť']],
+  ['Socialistický realizmus','east','východný blok','oficiálna tvorba',['kladný hrdina','optimizmus','schematizmus','propaganda']]
+];
+
+// Nácvik – vlastné ukážky v štýle smerov. type: prose | poem | drama
+const PASSAGES = [
+  {a:'Neorealizmus', t:'prose', x:`Mama v to ráno znova počítala drobné na kuchynskom stole. Nájomné sme mali zaplatiť už v sobotu a domáci sa pri schodoch zakaždým zastavil a zakašľal, aby sme vedeli, že je tam. Obliekla som si jediné dobré šaty a išla som do ateliéru na Via Margutta, kde mi maliar platil za to, že celé popoludnie sedím bez pohnutia. Cestou som myslela na to, že by som sa raz chcela vydať a mať byt so záclonami, aké vidno z ulice v lepších štvrtiach.`,
+   e:'Obyčajná chudobná dievčina, Rím (Via Margutta), peniaze a nájomné, bežné starosti, jednoduchý jazyk, žiadna fantázia ani experiment. Autor nehodnotí, len ukazuje.'},
+  {a:'Existencializmus', t:'prose', x:`Celú noc som sedel opretý o studenú stenu a pozoroval som, ako sa mi potia ruky, hoci v cele bola zima. Bolo to zvláštne: telo sa bálo samo, bezo mňa. Ráno ma postavia na dvor a všetko, čo som kedy chcel, sa razom stalo smiešnym. Pomyslel som si na ženu, ktorú som ľúbil, a zistil som, že mi je ľahostajná. Nič už nemalo váhu. Bol som sám a vedel som, že za to, čo do rána urobím, budem zodpovedať iba ja.`,
+   e:'Hraničná situácia (noc pred popravou), blízkosť smrti, odcudzenie aj od vlastného tela, pocit nezmyselnosti, samota a na konci sloboda a zodpovednosť jednotlivca.'},
+  {a:'Absurdná dráma', t:'drama', x:`MUŽ: Koľko je hodín?
+ŽENA: Utorok.
+MUŽ: Aha. (Pauza.) Ten autobus dnes nepríde.
+ŽENA: Včera tiež neprišiel.
+MUŽ: Včera bola streda.
+ŽENA (vyberie dáždnik a otvorí ho, hoci neprší): Prší.
+MUŽ: Tak poďme domov.
+ŽENA: Kam?
+(Obaja ostanú sedieť. Svetlo zhasne. Keď sa rozsvieti, sedia rovnako a muž sa pýta: Koľko je hodín?)`,
+   e:'Dráma bez deja, repliky na seba nenadväzujú (antidialóg), neurčitý čas a priestor, márne čakanie, zbytočný pohyb s dáždnikom a na konci cyklickosť – všetko začína odznova.'},
+  {a:'Epické divadlo', t:'drama', x:`(Nad javiskom sa rozsvieti tabuľa: TRETÍ ROK VOJNY. OBCHOD IDE DOBRE.)
+PREDAVAČKA (otočí sa k publiku): Vy si myslíte, že vojna je nešťastie. Pre vás možno. Ja z nej žijem. Kto z vás by nepredal chlieb vojakovi, keď platí dvojnásobok? Zdvihnite ruku.
+(Hudba. Herci prestanú hrať a spievajú pieseň o tom, že aj kanóny potrebujú chlieb.)
+ROZPRÁVAČ: Zapamätajte si, čo teraz uvidíte. Na konci vám predložíme účet.`,
+   e:'Tabuľa s nápisom (netradičná inscenačná technika), postava oslovuje divákov a pýta sa ich na názor (aktívny divák), song preruší dej, v dráme je rozprávač, ktorý dopredu komentuje. Cieľ: aby divák rozmýšľal.'},
+  {a:'Nový román', t:'prose', x:`Stôl je štvorcový, so stranou asi deväťdesiat centimetrov. Pohár stojí na ľavom prednom rohu, dva prsty od okraja. Cez žalúzie spustené do dvoch tretín padajú na obrus rovnobežné pruhy svetla, široké ako prst; štvrtý pruh pretína pohár presne v polovici. B. sedí na stoličke napravo od okna, ruku má na operadle. Muž v bielom stojí meter za ňou. Na stene nad jeho plecom je tmavá škvrna podlhovastého tvaru, dlhá asi ako dlaň.`,
+   e:'Žiadny dej ani pocity, len presné opisy predmetov, mier a polôh (opisná metóda), skratka namiesto mena, pozorovateľ vidí len výsek reality cez žalúzie – rozprávač „oko kamery“.'},
+  {a:'Beatnici', t:'poem', x:`a v uliciach San Francisca
+          hrá saxofón až do rána
+                    a nik nespí lebo
+bomba visí nad mestom ako zlá lampa
+          a my sme mladí a hladní a svätí
+a otcovia v kravatách počítajú doláre
+          v kanceláriách z ocele
+                    a my chceme len cestu
+a nebo bez reklám`,
+   e:'Voľný verš bez interpunkcie, schodovité odsadenie, rytmus džezu (saxofón), americké reálie, atómová hrozba, revolta mladých proti konzumu a generácii otcov, nezvyčajné metafory.'},
+  {a:'Rozhnevaní mladí muži', t:'prose', x:`Každú nedeľu to isté. Noviny, čaj, zvony z kostola a otec, ktorý mi vysvetľuje, že keby som bol poslušnejší, mohol som byť niekým. Niekým! Ako on – tridsať rokov za tou istou prepážkou v banke v Leedse a na konci hodinky s venovaním. Mám diplom, ktorý nikoho nezaujíma, a prácu, ktorú neznášam. Najradšej by som kopol do toho ich slušného sveta, ale ani na to nemám chuť. Nič nemá cenu. Ani hnev.`,
+   e:'Anglické prostredie (čaj, nedeľa, Leeds), mladý vzdelaný muž bez perspektívy, hnev a pohŕdanie svetom rodičov a triednou slušnosťou, neverí v nič. Forma je realistická, vzbura je len v slovách.'},
+  {a:'Fantastická literatúra (antiutópia)', t:'prose', x:`Na každej stene visela tá istá tvár a pod ňou nápis, že Rada vie, čo je pre teba dobré. Obrazovka v kuchyni sa rozsvietila presne o šiestej a hlas oznámil, že prídel chleba sa zvýšil z troch krajcov na dva. Ľudia pred obrazovkou zatlieskali. Marek tlieskal tiež, lebo vedel, že kamera v rohu sníma aj tých, čo tlieskajú pomalšie. Večer si pod perinou zapísal do zošita jedinú vetu: Pamätám si, že to boli tri.`,
+   e:'Vymyslený totalitný svet: kult osobnosti (tvár na stenách), propaganda a prepisovanie pravdy, sledovanie kamerou, povinné nadšenie, tajný denník ako odpor. Typická antiutópia v štýle Orwellovho 1984.'},
+  {a:'Magický realizmus', t:'prose', x:`V deň, keď sa narodil najmladší vnuk, pršalo v dome iba v kuchyni, a to presne tri dni a tri noci. Stará mama postavila pod strop hrnce, aby voda neprišla nazmar, a nikto sa nečudoval, lebo rovnako pršalo aj pri narodení jej otca. Na štvrtý deň prišiel na dvor nebohý strýko Aurelio, ešte s blatom z cintorína na topánkach, a poprosil o pohár kávy. Dostal ho. Potom si sadol do hojdacieho kresla a čakal, kým dieťa dorastie, lebo mu kedysi sľúbil, že ho naučí loviť jaguáre.`,
+   e:'Zázraky (dážď len v kuchyni, mŕtvy strýko) sú pre postavy samozrejmé, prelína sa svet živých a mŕtvych, opakovanie v rodine cez generácie (cyklický čas), latinskoamerické reálie (jaguáre), poetické obrazy.'},
+  {a:'Postmoderna', t:'prose', x:`Tento rukopis som, samozrejme, nenapísal ja. Našiel som ho – ako sa to v takýchto knihách zvykne – v antikvariáte, v krabici medzi kuchárskou knihou a starým vydaním Sherlocka Holmesa. Jeho autor tvrdí, že je mních zo 14. storočia, no cituje filmy, ktoré vtedy nemohli existovať. Možno klame on, možno ja. Milý čitateľ, rozhodnite sami, ktorej verzii uveríte; ja som sa už dávno rozhodol, že neuverím žiadnej.`,
+   e:'Hra s čitateľom (aktívny čitateľ), irónia („ako sa to v takýchto knihách zvykne“), intertextualita a alúzia (nájdený rukopis, Sherlock Holmes), miešanie období, spochybnenie pravdy.'},
+  {a:'Solženicyn (táborová próza)', t:'prose', x:`Siréna zavyla ešte za tmy. Kosťa sa zošuchol z horného lôžka skôr, než dozorca vošiel do baraku, lebo kto zaváhal, mohol prísť o prídel. Pod vatovanou kabanicou mal ďalšiu košeľu a v nej zašitý kúsok chleba z večera. Dnes bolo tridsaťdva pod nulou; keby bolo o desať stupňov viac, nevyhnali by ich na stavbu. Pomyslel si, že je to vlastne celkom dobrý deň.`,
+   e:'Pracovný tábor (barak, dozorca, prídel, mráz, stavba), boj o prežitie v drobnostiach, vecný a pokojný tón bez naturalizmu, väzeň sa teší z maličkostí. Východný blok, Solženicyn.'},
+  {a:'Salinger (Kto chytá v žite)', t:'prose', x:`Chcem tým povedať, že ten chlap bol fakt úplný falošník. Fakt. Stále sa usmieval na rodičov, keď prišli na návštevu, a len čo odišli, správal sa ku každému ako prasa. Mňa to vždy strašne deprimuje, keď vidím takých ľudí. Ozaj. Potom som išiel do izby a chvíľu som len tak sedel a pozeral na Allieho rukavicu, hoci som ju videl asi tisíckrát.`,
+   e:'Rozprávanie v 1. osobe, slang a opakovanie („fakt“, „ozaj“), odpor k falošnosti dospelých, Allie a jeho rukavica, citlivosť pod cynizmom.'}
+];
+
+// Test: q, o (prvá = správna), e, c (oblasť)
+const QUIZ = [
+  // Kontext
+  {c:'Kontext',q:'Ktorá udalosť roku 1945 vyvolala strach z jadrovej vojny, ktorý sa odráža v literatúre?',o:['Použitie atómovej bomby na Hirošimu a Nagasaki','Pád berlínskeho múru','Kubánska kríza','Vojna vo Vietname'],e:'Atómová bomba je v kontexte medzi znakmi 2. svetovej vojny. Kubánska kríza bola až v roku 1962.'},
+  {c:'Kontext',q:'Čo znamená bipolarita sveta po roku 1945?',o:['Rozdelenie na západný a východný blok','Rozdelenie literatúry na poéziu a prózu','Spor medzi Európou a Áziou','Rozdelenie Nemecka na štyri zóny'],e:'Dva bloky oddelené železnou oponou.'},
+  {c:'Kontext',q:'Ktorý smer bol jediný oficiálne povolený vo východnom bloku?',o:['Socialistický realizmus','Neorealizmus','Existencializmus','Magický realizmus'],e:'Neorealizmus je taliansky (Západ) – nepomýľ si ho so socialistickým realizmom.'},
+  {c:'Kontext',q:'Čo je samizdatová literatúra?',o:['Zakázané texty tajne opisované a šírené mimo cenzúry','Diela autorov, ktorí emigrovali','Literatúra schválená cenzúrou','Literatúra písaná pre samých seba do denníka'],e:'Samizdat = „podpultová“ literatúra. Diela emigrantov sú exilová literatúra.'},
+  {c:'Kontext',q:'Ktorý smer NEPATRÍ do západnej literatúry?',o:['Socialistický realizmus','Nový román','Beatnici','Neorealizmus'],e:'Socialistický realizmus je oficiálny smer Východu.'},
+  {c:'Kontext',q:'Do ktorej skupiny západných smerov patria nový román, absurdná dráma a epické divadlo?',o:['Experiment','Hra a fantázia','Negatívne pocity, vzbura','Pokračovanie realizmu'],e:'Všetky tri rozbíjajú tradičnú formu románu alebo drámy.'},
+  {c:'Kontext',q:'Ktorý z týchto znakov NIE JE typický pre literatúru po roku 1945?',o:['Návrat ku klasickej kompozícii s jasným kladným hrdinom','Kríza medziľudských vzťahov','Oživenie mýtov a legiend','Rozmach populárnej literatúry'],e:'Klasickú kompozíciu a kladného hrdinu má skôr socialistický realizmus; západní autori práve experimentujú.'},
+  {c:'Kontext',q:'Ktoré Orwellovo dielo bolo zakázané vo východnom bloku?',o:['1984','Kto chytá v žite','Meno ruže','Čakanie na Godota'],e:'Zakázané boli 1984 aj Zvieracia farma, lebo kritizujú totalitu.'},
+  // Smery
+  {c:'Smery',q:'Kde vznikol neorealizmus?',o:['V Taliansku','Vo Francúzsku','V USA','V Latinskej Amerike'],e:'Taliansko, 30. – 50. roky, A. Moravia, film F. Fellini.'},
+  {c:'Smery',q:'Čo je typické pre neorealizmus?',o:['Obyčajní ľudia, sociálne problémy, ľudový jazyk, bez analýzy','Rozprávač oko kamery a odmietnutie deja','Prelínanie reality a mýtov','Repliky, ktoré na seba nenadväzujú'],e:'Ostatné možnosti patria novému románu, magickému realizmu a absurdnej dráme.'},
+  {c:'Smery',q:'Ktoré dielo napísal Alberto Moravia?',o:['Rimanka','Múr','Žiarlivosť','Na ceste'],e:'Múr – Sartre, Žiarlivosť – Robbe-Grillet, Na ceste – Kerouac.'},
+  {c:'Smery',q:'Pre ktorý smer je kľúčový pojem „hraničná situácia“?',o:['Existencializmus','Epické divadlo','Beatnici','Postmoderna'],e:'Existencializmus skúma správanie človeka na hranici života a smrti.'},
+  {c:'Smery',q:'Kde a kedy sa odohráva Sartrova poviedka Múr?',o:['V cele odsúdených počas španielskej občianskej vojny','V Paríži počas okupácie','V sibírskom tábore','Na banánovej plantáži'],e:'Pablo Ibbieta čaká na popravu; nakoniec nevedomky prezradí Ramóna Grisa.'},
+  {c:'Smery',q:'Ako sa končí Sartrov Múr?',o:['Pablo zo žartu povie „cintorín“, Grisa tam naozaj chytia a Pablo prežije','Pablo prezradí Grisa a zastrelia ho','Všetkých troch väzňov zastrelia','Pablo utečie z väzenia'],e:'Absurdita: klamstvom chcel Grisa chrániť a práve tak ho zabil.'},
+  {c:'Smery',q:'Kde vznikla beat generation?',o:['V USA v 50. rokoch','V Anglicku v 50. rokoch','Vo Francúzsku po vojne','V ZSSR počas odmäku'],e:'San Francisco a New York. Anglicko = rozhnevaní mladí muži.'},
+  {c:'Smery',q:'Ktorú zbierku napísal Lawrence Ferlinghetti?',o:['Lunapark mysle','Kvílenie','Na ceste','Obzri sa v hneve'],e:'Kvílenie je Ginsberg (Ferlinghetti ho vydal), Na ceste Kerouac, Obzri sa v hneve Osborne.'},
+  {c:'Smery',q:'Akú hudbu napodobňuje rytmus bítnickej poézie?',o:['Džez','Rock','Vážnu hudbu','Ľudové piesne'],e:'Básne recitovali v džezových kluboch, refrén funguje ako džezová téma.'},
+  {c:'Smery',q:'Kto napísal drámu Obzri sa v hneve, podľa ktorej dostali meno rozhnevaní mladí muži?',o:['John Osborne','Allen Ginsberg','Samuel Beckett','Bertolt Brecht'],e:'Anglicko, 1956, hrdina Jimmy Porter.'},
+  {c:'Smery',q:'Čo NEPLATÍ pre rozhnevaných mladých mužov?',o:['Píšu experimentálnym voľným veršom bez interpunkcie','Sú z Anglicka','Cítia bezvýchodiskovosť a hnev','Ostro kritizujú spoločnosť'],e:'Voľný verš je znak bítnikov. Rozhnevaní majú realistickú formu.'},
+  {c:'Smery',q:'Kto napísal Čakanie na Godota?',o:['Samuel Beckett','Eugène Ionesco','Jean-Paul Sartre','Bertolt Brecht'],e:'Ír píšuci po francúzsky, Nobelova cena 1969.'},
+  {c:'Smery',q:'Ktoré postavy čakajú na Godota?',o:['Vladimír a Estragon','Viliam a Adso','Winston a Júlia','Pablo a Tom'],e:'Prídu aj Pozzo, Lucky a chlapec.'},
+  {c:'Smery',q:'Prečo majú postavy Čakania na Godota mená z rôznych jazykov?',o:['Zovšeobecnenie – zastupujú celé ľudstvo','Lebo hra sa odohráva na hraniciach','Beckett ich prevzal z Biblie','Lebo každá postava je z inej krajiny, kde sa hrá'],e:'Estragon (fr.), Vladimír (slovanské), Pozzo (tal.), Lucky (angl.) – všeľudskosť.'},
+  {c:'Smery',q:'Čím sa líši 2. dejstvo Čakania na Godota od prvého?',o:['Takmer ničím – opakuje sa, len strom má pár listov','Godot konečne príde','Postavy odídu','Odohráva sa v inom meste'],e:'Cyklickosť je typický znak absurdnej drámy.'},
+  {c:'Smery',q:'Kto je hlavný predstaviteľ epického divadla?',o:['Bertolt Brecht','Samuel Beckett','Alain Robbe-Grillet','Friedrich Dürrenmatt'],e:'Matka Guráž a jej deti, Berliner Ensemble.'},
+  {c:'Smery',q:'Čo chce dosiahnuť epické divadlo?',o:['Aby divák bol aktívny a rozmýšľal, nielen sa dojímal','Aby sa divák úplne vcítil do hrdinu','Aby na javisku nebol žiadny dej','Aby sa hra nedala pochopiť'],e:'Rozprávač, songy, titulky a otázky na divákov prerušujú ilúziu.'},
+  {c:'Smery',q:'Aký rozprávač je typický pre nový román?',o:['Oko kamery – objektívny, nevidí do vnútra postáv','Vševediaci rozprávač, ktorý komentuje','Nespoľahlivý rozprávač v 1. osobe so slangom','Rozprávač, ktorý oslovuje divákov'],e:'Zachytí len výsek reality; psychiku si čitateľ domýšľa.'},
+  {c:'Smery',q:'Čo znamená francúzske slovo „jalousie“ v názve Robbe-Grilletovho románu?',o:['Žiarlivosť aj žalúzia','Žiarlivosť aj zrkadlo','Okno aj oko','Manželka aj milenka'],e:'Cez žalúzie žiarlivý manžel špehuje A. a Francka.'},
+  {c:'Smery',q:'Čo je antiutópia?',o:['Obraz totalitnej, neslobodnej spoločnosti','Obraz ideálnej spoločnosti','Román bez deja','Príbeh s motívom cesty'],e:'Opak utópie. Príklad: Orwell, 1984.'},
+  {c:'Smery',q:'Na čo je alegóriou Čapkova Vojna s mlokmi?',o:['Na nacizmus a Hitlerovu expanziu','Na studenú vojnu','Na komunizmus v ZSSR','Na americký konzum'],e:'Mloky si rozširujú životný priestor ako nacisti.'},
+  {c:'Smery',q:'Čo robí v 1984 Ministerstvo pravdy?',o:['Prepisuje históriu – cenzúra a propaganda','Vedie vojnu','Mučí väzňov','Riadi hospodárstvo'],e:'Winston tam upravuje staré noviny. Mučí Ministerstvo lásky.'},
+  {c:'Smery',q:'Čím zlomia Winstona v Miestnosti 101?',o:['Potkanmi','Ohňom','Hladom','Výškou'],e:'Potom zradí Júliu a nakoniec miluje Veľkého brata.'},
+  {c:'Smery',q:'Odkiaľ pochádza magický realizmus?',o:['Z Latinskej Ameriky','Z Talianska','Z USA','Zo Španielska'],e:'Márquez (Kolumbia), Borges (Argentína).'},
+  {c:'Smery',q:'Ako sa postavy magického realizmu správajú k zázrakom a duchom?',o:['Berú ich ako samozrejmosť','Boja sa a utekajú','Racionálne ich vyvracajú','Považujú ich za sen'],e:'Úrsula duchovi Prudencia jednoducho nechá vodu.'},
+  {c:'Smery',q:'Ako sa volá mestečko v Sto rokoch samoty?',o:['Macondo','Cornish','Pencey','Airstrip One'],e:'Symbol histórie Latinskej Ameriky aj ľudstva.'},
+  {c:'Smery',q:'Prečo Úrsula odmieta manželský styk s Josém Arcadiom?',o:['Bojí sa dieťaťa s prasacím chvostom, lebo sú príbuzní','Lebo ho nemiluje','Lebo jej to zakázal kňaz','Lebo José zabil Prudencia'],e:'Sú bratanec a sesternica; v rodine už sa také dieťa narodilo.'},
+  {c:'Smery',q:'Ktorý pojem je typický pre postmodernu?',o:['Intertextualita','Socialistický kladný hrdina','Oko kamery','Efekt odcudzenia'],e:'Medzitextové nadväzovanie, citáty, alúzie, paródia.'},
+  {c:'Smery',q:'Na čo odkazuje meno Viliam z Baskervillu v Mene ruže?',o:['Na Psa baskervillského a Sherlocka Holmesa','Na Bibliu','Na Aristotela','Na Dona Quijota'],e:'Adso je ako Watson. Je to alúzia – typická pre postmodernu.'},
+  {c:'Smery',q:'Prečo mohol Jeden deň Ivana Denisoviča v roku 1962 vyjsť?',o:['Chruščov odhalil Stalinov kult osobnosti (odmäk)','Solženicyn už žil v USA','Vyšiel tajne v samizdate','Cenzúra si ho nevšimla'],e:'Bol to symbol oslobodenia a nádeje na reformu – politická senzácia.'},
+  {c:'Smery',q:'Prečo dostal Šuchov 10 rokov gulagu?',o:['Utiekol z nemeckého zajatia a obvinili ho, že je špión','Kritizoval Stalina v listoch','Ukradol jedlo','Odmietol vstúpiť do strany'],e:'Listy kritizujúce Stalina – to je dôvod zatknutia Solženicyna, nie Šuchova.'},
+  {c:'Smery',q:'Čo znamená GULAG?',o:['Hlavná správa táborov – systém pracovných táborov v ZSSR','Tajná polícia v NDR','Sovietsky literárny časopis','Zakázaná literatúra'],e:'Glavnoje upravlenije lagerej pod NKVD.'},
+  {c:'Smery',q:'Ktorý ruský autor musel v roku 1958 odmietnuť Nobelovu cenu?',o:['Boris Pasternak','Alexander Solženicyn','George Orwell','Michail Bulgakov'],e:'Za román Doktor Živago.'},
+  // Salinger
+  {c:'Salinger',q:'Aký je rozprávač v románe Kto chytá v žite?',o:['1. osoba, nespoľahlivý (Holden)','Oko kamery','Vševediaci v 3. osobe','Phoebe'],e:'Holden rozpráva subjektívne a skreslene.'},
+  {c:'Salinger',q:'Aká je kompozícia románu?',o:['Retrospektívna – Holden rozpráva zo sanatória','Chronologická v 3. osobe','Cyklická ako Godot','Rámcová z pohľadu D. B.'],e:'Rozpráva o udalostiach spred Vianoc spätne.'},
+  {c:'Salinger',q:'Ako sa volá škola, z ktorej Holdena vyhodili?',o:['Pencey Prep','Edmont','Cornish','Elkton Hills'],e:'Edmont je hotel v New Yorku.'},
+  {c:'Salinger',q:'Na čo sa Holden opakovane pýta pri kačiciach v Central Parku?',o:['Kam odchádzajú v zime, keď jazierko zamrzne','Prečo nelietajú','Kto ich kŕmi','Koľko ich je'],e:'Metafora bezdomovectva a hľadania útočiska.'},
+  {c:'Salinger',q:'Ktorý básnik je autorom básne, z ktorej pochádza názov románu?',o:['Robert Burns','Walt Whitman','Allen Ginsberg','T. S. Eliot'],e:'Škótsky básnik; Holden si veršík pamätá nesprávne a Phoebe ho opraví.'},
+  {c:'Salinger',q:'Čo symbolizuje priepasť na okraji žitného poľa?',o:['Dospelosť','Smrť Allieho','New York','Vojnu'],e:'Holden chce chytať deti, aby nespadli do sveta dospelých.'},
+  {c:'Salinger',q:'Čo Holden pochopí pri kolotoči?',o:['Že deťom treba nechať voľnosť a riskovať pád','Že sa musí vrátiť do Pencey','Že miluje Jane','Že chce byť spisovateľom ako D. B.'],e:'Phoebe sa naťahuje za zlatým krúžkom a Holden ju nechá.'},
+  {c:'Salinger',q:'Kto je Allie?',o:['Holdenov mladší brat, ktorý zomrel na leukémiu','Holdenov spolužiak','Holdenov starší brat, spisovateľ','Holdenova sestra'],e:'Holden má jeho bejzbalovú rukavicu s básňami.'},
+  {c:'Salinger',q:'Aký žáner je Kto chytá v žite podľa prezentácie?',o:['Pikareskný román, román hľadania cesty','Antiutópia','Novela','Román-kronika'],e:'Pikareskný = motív cesty a dobrodružstiev hrdinu.'},
+  // Pojmy
+  {c:'Pojmy',q:'Dvaja tuláci v Godotovi zastupujú celé ľudstvo. Ako sa volá tento prostriedok?',o:['Synekdocha','Hyperbola','Irónia','Alúzia'],e:'Časť (osud dvoch) zastupuje celok (osud všetkých).'},
+  {c:'Pojmy',q:'Čo je nespoľahlivý rozprávač?',o:['Rozprávač, ktorého výklad je subjektívny a skreslený','Rozprávač, ktorý nič nevidí','Rozprávač, ktorý sa nikdy neukáže','Rozprávač, ktorý oslovuje divákov'],e:'Typický príklad: Holden Caulfield.'},
+  {c:'Pojmy',q:'Ktorá definícia patrí novele?',o:['Stredný epický žáner s jedným dejovým radom a prekvapivým rozuzlením','Veľký epický žáner s mnohými generáciami','Krátky lyrický útvar','Dráma bez deja'],e:'Príklad: Jeden deň Ivana Denisoviča.'},
+  {c:'Pojmy',q:'Čo je román-kronika?',o:['Román s veľkou epickou šírkou a mnohými generáciami','Román v listoch','Román bez deja','Román o jednom dni'],e:'Sto rokov samoty – sedem generácií Buendíovcov.'},
+  {c:'Pojmy',q:'Čo je synkretizmus?',o:['Kríženie literárnych druhov','Opakovanie motívov','Napodobenie štýlu iného autora','Zakázaná literatúra'],e:'Napríklad epické divadlo spája drámu s rozprávačom.'},
+  {c:'Pojmy',q:'Z čoho vzniká irónia?',o:['Z kontrastu medzi tým, čo sa hovorí, a tým, čo sa myslí','Z preháňania','Z opakovania tej istej vety','Z pomenovania časti namiesto celku'],e:'Ferlinghetti svet chváli, no v skutočnosti ho kritizuje.'},
+  {c:'Pojmy',q:'Aký je rozdiel medzi pastišom a persiflážou?',o:['Persifláž napodobňuje s úmyslom parodovať','Pastiš je vždy vtipný, persifláž nie','Persifláž je prepisovanie vlastného textu','Nie je medzi nimi rozdiel'],e:'Pastiš = napodobenina štýlu; persifláž = pastiš, ktorý zosmiešňuje.'},
+  {c:'Pojmy',q:'Ako sa volá vložený samostatný príbeh vnútri hlavného rozprávania?',o:['Príbeh v príbehu','Retrospektíva','Palimpsest','Refrén'],e:'V Sto rokoch samoty príbeh chlapca s prasacím chvostom.'}
+];
+
+/* ================= LOGIKA ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('sl45:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('sl45:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* --- téma --- */
+(function theme() {
+  const root = document.documentElement, btn = $('#themeBtn');
+  const apply = t => { root.dataset.theme = t; document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#131311' : '#F1ECE2'; };
+  let t = store.get('theme', null) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  apply(t);
+  btn.addEventListener('click', () => { t = t === 'dark' ? 'light' : 'dark'; apply(t); store.set('theme', t); });
+})();
+
+/* --- odpočet do písomky --- */
+(function countdown() {
+  const el = $('#countdown'); const test = new Date(2026, 11, 2);
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const d = Math.round((test - now) / 864e5);
+  let txt = 'Písomka: streda 2. 12. 2026';
+  if (d > 1) txt += ` · o ${d} ${d < 5 ? 'dni' : 'dní'}`;
+  else if (d === 1) txt += ' · zajtra';
+  else if (d === 0) txt += ' · dnes';
+  else txt = 'Písomka bola v stredu 2. 12. 2026';
+  el.textContent = txt;
+})();
+
+/* --- časová os --- */
+(function timeline() {
+  const box = $('#timeline');
+  box.insertAdjacentHTML('beforeend', TIMELINE.map(([y, h, l, g]) =>
+    `<div class="tl-row"><span class="y">${y}</span><span class="his">${h}</span><span class="lit">${l ? (g ? `<span class="tag" style="background:${G[g]}">${GNAME[g]}</span>` : '') + l : ''}</span></div>`).join(''));
+})();
+
+/* --- pojmy --- */
+(function glossary() {
+  const box = $('#gloss'), q = $('#glossQ'), n = $('#glossN');
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  box.innerHTML = GLOSS.map(([t, d, ex]) => `<div data-s="${esc(norm(t + ' ' + d + ' ' + ex))}"><b>${t}</b><p>${d}</p><span class="ex">${ex}</span></div>`).join('');
+  const items = $$('div', box);
+  const run = () => {
+    const v = norm(q.value.trim()); let c = 0;
+    items.forEach(it => { const on = !v || it.dataset.s.includes(v); it.hidden = !on; if (on) c++; });
+    n.textContent = v ? `${c} z ${items.length}` : `${items.length} pojmov`;
+  };
+  q.addEventListener('input', run); run();
+})();
+
+/* --- ťahák: mriežka --- */
+(function cheat() {
+  $('#cheatGrid').innerHTML = CHEAT.map(([n, g, w, a, k]) =>
+    `<div style="--c:${G[g]}"><b class="h">${n}</b><span class="w">${w}</span><span class="a">${a}</span><span class="k">${k.map(x => `<span>${x}</span>`).join('')}</span></div>`).join('');
+  $('#printBtn').addEventListener('click', () => { document.body.classList.add('print-cheat'); window.print(); });
+  window.addEventListener('afterprint', () => document.body.classList.remove('print-cheat'));
+})();
+
+/* --- spoločný renderer otázky s možnosťami --- */
+function renderChoice(host, { top, body, opts, correct, explain, onAnswer, onNext, nextLabel }) {
+  const keys = 'ABCD';
+  host.innerHTML = `<div class="tr-top">${top}</div>${body}
+    <div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><span class="k">${keys[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+    <div class="fb" hidden></div><div class="tr-nav" hidden><button class="btn" type="button">${nextLabel || 'Ďalej →'}</button></div>`;
+  const btns = $$('.opt', host), fb = $('.fb', host), nav = $('.tr-nav', host);
+  const pick = i => {
+    if (btns[0].disabled) return;
+    btns.forEach(b => b.disabled = true);
+    const ok = i === correct;
+    btns[correct].classList.add('ok'); if (!ok) btns[i].classList.add('bad');
+    fb.hidden = false;
+    fb.innerHTML = `<span class="v ${ok ? 'ok' : 'bad'}">${ok ? 'Správne' : 'Nie, správne je: ' + esc(opts[correct])}</span><br>${explain}`;
+    nav.hidden = false; $('.btn', nav).focus({ preventScroll: true });
+    onAnswer && onAnswer(ok);
+  };
+  btns.forEach(b => b.addEventListener('click', () => pick(+b.dataset.i)));
+  $('.btn', nav).addEventListener('click', onNext);
+  host.onkeydown = e => { const k = e.key.toUpperCase(); const i = keys.indexOf(k); if (i >= 0 && i < btns.length) pick(i); };
+}
+
+/* --- nácvik: ktorý smer je to? --- */
+(function trainer() {
+  const host = $('#trainer');
+  const allNames = PASSAGES.map(p => p.a);
+  let order = shuffle(PASSAGES.map((_, i) => i)), pos = 0, ok = 0, seen = 0;
+  const show = () => {
+    if (pos >= order.length) {
+      host.innerHTML = `<div class="done"><div class="big">${ok}/${seen}</div><p>Všetkých 12 ukážok. ${ok === seen ? 'Bez chyby – smery vieš spoznať.' : 'Pozri si znova smery, pri ktorých si sa pomýlil.'}</p><button class="btn" type="button" id="trAgain">Znova, v inom poradí</button></div>`;
+      $('#trAgain').onclick = () => { order = shuffle(order); pos = 0; ok = 0; seen = 0; show(); };
+      return;
+    }
+    const p = PASSAGES[order[pos]];
+    const wrong = shuffle(allNames.filter(n => n !== p.a)).slice(0, 3);
+    const opts = shuffle([p.a, ...wrong]);
+    renderChoice(host, {
+      top: `<span>Ukážka ${pos + 1} / ${order.length}</span><span>správne ${ok}</span>`,
+      body: `<div class="tr-text ${p.t}">${esc(p.x)}</div>`,
+      opts, correct: opts.indexOf(p.a),
+      explain: `<b>Podľa čoho:</b> ${p.e}`,
+      onAnswer: r => { seen++; if (r) ok++; },
+      onNext: () => { pos++; show(); host.scrollIntoView({ block: 'start' }); },
+      nextLabel: pos + 1 < order.length ? 'Ďalšia ukážka →' : 'Výsledok'
+    });
+  };
+  show();
+})();
+
+/* --- test --- */
+(function quiz() {
+  const host = $('#quiz'), fbox = $('#qFilters');
+  const cats = ['Všetko', 'Kontext', 'Smery', 'Salinger', 'Pojmy'];
+  let cat = 'Všetko', list = [], pos = 0, ok = 0, wrong = [];
+  const best = store.get('best', {});
+  fbox.innerHTML = cats.map(c => {
+    const n = c === 'Všetko' ? QUIZ.length : QUIZ.filter(q => q.c === c).length;
+    return `<button class="fbtn${c === cat ? ' on' : ''}" type="button" data-c="${c}">${c} · ${n}</button>`;
+  }).join('');
+  $$('.fbtn', fbox).forEach(b => b.onclick = () => { cat = b.dataset.c; $$('.fbtn', fbox).forEach(x => x.classList.toggle('on', x === b)); start(); });
+  const start = (only) => {
+    list = shuffle(only || QUIZ.filter(q => cat === 'Všetko' || q.c === cat)); pos = 0; ok = 0; wrong = []; show();
+  };
+  const show = () => {
+    if (pos >= list.length) {
+      const pct = Math.round(ok / list.length * 100);
+      if (!best[cat] || pct > best[cat]) { best[cat] = pct; store.set('best', best); }
+      host.innerHTML = `<div class="done"><div class="big">${pct} %</div><p>${ok} z ${list.length} správne · najlepší výsledok v časti „${cat}“: ${best[cat]} %</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${wrong.length ? `<button class="btn" type="button" id="qWrong">Zopakovať ${wrong.length} chybných</button>` : ''}<button class="btn ghost" type="button" id="qAgain">Celé znova</button></div></div>`;
+      $('#qAgain').onclick = () => start();
+      if (wrong.length) $('#qWrong').onclick = () => start(wrong.slice());
+      return;
+    }
+    const q = list[pos];
+    const opts = shuffle(q.o);
+    renderChoice(host, {
+      top: `<span>${q.c} · otázka ${pos + 1} / ${list.length}</span><span class="score"><span>${ok} správne</span><span class="meter" style="width:110px"><i style="width:${pos ? ok / pos * 100 : 0}%"></i></span></span>`,
+      body: `<div class="qtext">${esc(q.q)}</div>`,
+      opts, correct: opts.indexOf(q.o[0]), explain: esc(q.e),
+      onAnswer: r => { if (r) ok++; else wrong.push(q); },
+      onNext: () => { pos++; show(); },
+      nextLabel: pos + 1 < list.length ? 'Ďalšia →' : 'Výsledok'
+    });
+  };
+  start();
+})();
+
+/* --- obsah: aktívna sekcia, priebeh, hore --- */
+(function nav() {
+  const links = $$('.toc a'), bar = $('#bar'), prog = $('#prog'), top = $('#totop');
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const targets = [...map.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  let cur = null;
+  const tocBox = $('#toc');
+  const setOn = id => {
+    if (id === cur) return; cur = id;
+    links.forEach(a => a.classList.remove('on'));
+    const a = map.get(id); if (!a) return; a.classList.add('on');
+    // rodič (Smery) ostane zvýraznený pri podsekciách
+    const parent = a.closest('ol ol') && a.closest('ol ol').parentElement.querySelector(':scope > a');
+    if (parent) parent.classList.add('on');
+    if (getComputedStyle(tocBox).overflowX === 'auto') {
+      const t = parent || a; tocBox.scrollTo({ left: t.offsetLeft - 20, behavior: 'smooth' });
+    }
+  };
+  const onScroll = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+    bar.classList.toggle('scrolled', y > 260);
+    top.classList.toggle('show', y > 900);
+    let id = targets[0] && targets[0].id;
+    for (const t of targets) { if (t.getBoundingClientRect().top < 220) id = t.id; else break; }
+    setOn(id);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+})();
+
+</script>
+</body>
+</html>
