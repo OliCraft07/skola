@@ -490,6 +490,24 @@ section.view>.sh:first-child{margin-top:0}
   .smer,.panel,.th-tr,.th-box{break-inside:avoid}
   @page{size:A4 landscape;margin:8mm}
 }
+
+/* video */
+.vid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;margin:6px 0 26px}
+.vid-play video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:2px solid var(--ink)}
+.vid-bar{display:flex;align-items:center;gap:12px;margin-top:10px}
+.vid-bar .sp{flex:1}
+.vid-bar .ibtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.vid-ch{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);max-height:min(70vh,620px);overflow:auto}
+.vid-ch li{border-bottom:1px solid var(--rule)}
+.vid-ch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 26px 1fr;gap:6px;align-items:baseline;width:100%;padding:8px 8px 8px 10px;border-left:4px solid transparent;font-size:14.5px;line-height:1.3}
+.vid-ch button:hover{background:var(--paper2)}
+.vid-ch button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.vid-ch .tm{font:500 12px/1.5 var(--mono);color:var(--muted)}
+.vid-ch .cn{font:700 12px/1.5 var(--mono);color:var(--c)}
+.vid-ch button.on{border-left-color:var(--c);background:var(--card);font-weight:700}
+a.chip{text-decoration:none}
+@media (max-width:900px){.vid{grid-template-columns:minmax(0,1fr)}.vid-ch{max-height:none}}
+@media (max-width:600px){.vid-len{display:none}}
 </style>
 </head>
 <body>
@@ -506,6 +524,7 @@ section.view>.sh:first-child{margin-top:0}
 <nav class="toc" id="toc" aria-label="Obsah">
   <ol>
     <li><a href="#prehlad"><span class="n">00</span>Prehľad</a></li>
+    <li><a href="#video"><span class="n">▶</span>Video na opakovanie</a></li>
     <li><a href="#kontext"><span class="n">01</span>Kontext</a></li>
     <li><a href="#bloky"><span class="n">02</span>Západ × Východ</a></li>
     <li><a href="#znaky"><span class="n">03</span>Znaky tvorby</a></li>
@@ -538,6 +557,7 @@ section.view>.sh:first-child{margin-top:0}
   <div class="chips">
     <span class="chip dark" id="countdown">Písomka: streda 2. 12. 2026</span>
     <span class="chip">podľa učebnice Literatúra IV a poznámok z hodín</span>
+    <a class="chip" href="#video">▶ video na opakovanie (20 min)</a>
   </div>
 </div>
 
@@ -552,6 +572,7 @@ section.view>.sh:first-child{margin-top:0}
 
 <h3>Všetky obrazovky</h3>
 <div class="tiles">
+  <a href="#video" class="tv"><span class="n">▶</span><b>Video na opakovanie</b><span class="muted">20 min, kapitoly, titulky</span></a>
   <a href="#kontext"><span class="n">01</span><b>Kontext</b><span class="muted">vojna, bipolarita, studená vojna, časová os</span></a>
   <a href="#bloky"><span class="n">02</span><b>Západ × Východ</b><span class="muted">4 skupiny smerov, socialistický realizmus, samizdat</span></a>
   <a href="#znaky"><span class="n">03</span><b>Znaky tvorby</b><span class="muted">7 znakov literatúry po 1945</span></a>
@@ -564,6 +585,22 @@ section.view>.sh:first-child{margin-top:0}
   <a href="#test"><span class="n">10</span><b>Test</b><span class="muted">otázky s výberom podľa oblastí</span></a>
   <a href="#tahak"><span class="n">11</span><b>Ťahák</b><span class="muted">všetko v bodoch, dá sa vytlačiť</span></a>
 </div>
+</section>
+
+<!-- ===================== VIDEO ===================== -->
+<section class="view" id="v-video" data-t="Video na opakovanie">
+<div class="sh"><span class="num"><svg viewBox="0 0 10 12" width=".62em" height=".74em" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></span><h2>Video na opakovanie</h2><p>Celá látka nahovorená a nakreslená za 20 minút: kontext, Západ a Východ, znaky, všetkých 11 smerov aj Salinger. Kapitolu si vyber v zozname, titulky zapneš tlačidlom pod videom.</p></div>
+<div class="vid">
+  <div class="vid-play">
+    <video id="vid" controls preload="metadata" playsinline poster="video/svetova-literatura-po-1945.jpg">
+      <source src="video/svetova-literatura-po-1945.mp4" type="video/mp4">
+      <track kind="captions" srclang="sk" label="Slovenčina" src="video/svetova-literatura-po-1945.vtt">
+    </video>
+    <div class="vid-bar"><button type="button" class="ibtn" id="vidCc" aria-pressed="false">Titulky</button><span class="muted small" id="vidNow"></span><span class="sp"></span><span class="muted small vid-len">19:40 · hlas ElevenLabs</span></div>
+  </div>
+  <ol class="vid-ch" id="vidCh"><li><button type="button" data-t="0.0" style="--c:#C8281C"><span class="tm">0:00</span><span class="cn"></span><span class="ct">Úvod</span></button></li><li><button type="button" data-t="32.0" style="--c:#C8281C"><span class="tm">0:32</span><span class="cn">01</span><span class="ct">Historický a spoločenský kontext</span></button></li><li><button type="button" data-t="106.1" style="--c:#1E4E8C"><span class="tm">1:46</span><span class="cn">02</span><span class="ct">Západ × Východ</span></button></li><li><button type="button" data-t="193.1" style="--c:#C8281C"><span class="tm">3:13</span><span class="cn">03</span><span class="ct">Znaky literatúry po roku 1945</span></button></li><li><button type="button" data-t="238.0" style="--c:#94661A"><span class="tm">3:58</span><span class="cn">01</span><span class="ct">Neorealizmus</span></button></li><li><button type="button" data-t="310.9" style="--c:#B4462B"><span class="tm">5:10</span><span class="cn">02</span><span class="ct">Existencializmus</span></button></li><li><button type="button" data-t="395.3" style="--c:#B4462B"><span class="tm">6:35</span><span class="cn">03</span><span class="ct">Beatnici</span></button></li><li><button type="button" data-t="487.9" style="--c:#B4462B"><span class="tm">8:07</span><span class="cn">04</span><span class="ct">Rozhnevaní mladí muži</span></button></li><li><button type="button" data-t="544.2" style="--c:#2D6A56"><span class="tm">9:04</span><span class="cn">05</span><span class="ct">Absurdná dráma</span></button></li><li><button type="button" data-t="627.4" style="--c:#2D6A56"><span class="tm">10:27</span><span class="cn">06</span><span class="ct">Epické divadlo</span></button></li><li><button type="button" data-t="684.4" style="--c:#2D6A56"><span class="tm">11:24</span><span class="cn">07</span><span class="ct">Nový román</span></button></li><li><button type="button" data-t="743.2" style="--c:#6A4A98"><span class="tm">12:23</span><span class="cn">08</span><span class="ct">Fantastická literatúra</span></button></li><li><button type="button" data-t="825.7" style="--c:#6A4A98"><span class="tm">13:45</span><span class="cn">09</span><span class="ct">Magický realizmus</span></button></li><li><button type="button" data-t="896.4" style="--c:#6A4A98"><span class="tm">14:56</span><span class="cn">10</span><span class="ct">Postmoderna</span></button></li><li><button type="button" data-t="956.4" style="--c:#C8281C"><span class="tm">15:56</span><span class="cn">11</span><span class="ct">Alexander Solženicyn</span></button></li><li><button type="button" data-t="1027.2" style="--c:#B4462B"><span class="tm">17:07</span><span class="cn">★</span><span class="ct">J. D. Salinger: Kto chytá v žite</span></button></li><li><button type="button" data-t="1113.8" style="--c:#15140F"><span class="tm">18:33</span><span class="cn">✓</span><span class="ct">Rýchle zhrnutie: aký smer je v ukážke?</span></button></li></ol>
+</div>
+<div class="note"><b class="t">Ako s videom</b>Prvýkrát si ho pusti celé, potom už len kapitoly, v ktorých si neistý. Po každom smere si skús nahlas povedať tri znaky a jedného autora s dielom, až potom pokračuj ďalej. Na konci videa je rýchle zhrnutie, ktoré sa hodí tesne pred písomkou.</div>
 </section>
 
 <!-- ===================== 01 KONTEXT ===================== -->
@@ -2375,6 +2412,19 @@ function renderChoice(host, { top, body, opts, correct, explain, onAnswer, onNex
   addEventListener('hashchange', show); show();
   addEventListener('scroll', () => { bar.classList.toggle('scrolled', scrollY > 160); top.classList.toggle('show', scrollY > 900); }, { passive: true });
   top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+})();
+
+/* video: kapitoly a titulky */
+(function(){
+  const v=document.getElementById('vid'); if(!v) return;
+  const btns=[...document.querySelectorAll('#vidCh button')], now=document.getElementById('vidNow'), cc=document.getElementById('vidCc');
+  btns.forEach(b=>b.addEventListener('click',()=>{v.currentTime=+b.dataset.t+0.01; v.play().catch(()=>{});}));
+  function mark(){ let k=0; btns.forEach((b,i)=>{ if(v.currentTime>=+b.dataset.t-0.05) k=i; });
+    btns.forEach((b,i)=>b.classList.toggle('on',i===k)); now.textContent='Kapitola: '+btns[k].querySelector('.ct').textContent; }
+  v.addEventListener('timeupdate',mark); v.addEventListener('seeked',mark); mark();
+  function setCc(on){ const t=v.textTracks&&v.textTracks[0]; if(t) t.mode=on?'showing':'hidden'; cc.setAttribute('aria-pressed',on?'true':'false'); }
+  cc.addEventListener('click',()=>setCc(cc.getAttribute('aria-pressed')!=='true')); setCc(false);
+  addEventListener('hashchange',()=>{ if(location.hash!=='#video' && !v.paused) v.pause(); });
 })();
 
 </script>
