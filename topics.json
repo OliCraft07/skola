@@ -111,7 +111,7 @@
       "subject": "Slovenčina",
       "date": "2026-12-02",
       "kind": "Príprava na písomku · literatúra",
-      "desc": "Kontext a rozdelenie na Západ a Východ, 11 smerov so znakmi, autormi a dielami, Solženicyn, Salinger, literárne pojmy, nácvik „ktorý smer je to?“, test a ťahák v bodoch.",
+      "desc": "Kontext, Západ a Východ, 11 smerov – každý na vlastnej obrazovke so znakmi, autormi a ukážkami z učebnice s riešeniami, Salinger, pojmy, nácvik „aký smer?“, test a ťahák.",
       "url": "slovencina/svetova-literatura-po-1945.html",
       "tags": [
         "svetová literatúra",
@@ -146,7 +146,9 @@
         "práca s textom",
         "test",
         "ťahák",
-        "príprava na písomku"
+        "príprava na písomku",
+        "učebnica",
+        "ukážky"
       ]
     }
   ]
