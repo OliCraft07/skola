@@ -2159,7 +2159,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 (function theme() {
   const root = document.documentElement, btn = $('#themeBtn');
   const apply = t => { root.dataset.theme = t; document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#131311' : '#F1ECE2'; };
-  let t = store.get('theme', null) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  let t = store.get('theme', null) || 'light';   // predvolene svetlý režim, tmavý len cez tlačidlo
   apply(t);
   btn.addEventListener('click', () => { t = t === 'dark' ? 'light' : 'dark'; apply(t); store.set('theme', t); });
 })();
