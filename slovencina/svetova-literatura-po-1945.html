@@ -542,16 +542,22 @@ body.wide .toc{display:none}
 .pm-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .pm-fact{border:1.5px solid var(--ink);background:var(--card);padding:8px 12px;font-size:14px;line-height:1.2}
 .pm-fact b{font-weight:800;font-size:17px;margin-right:6px}
-.pm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);margin-bottom:26px;position:sticky;top:54px;background:var(--paper);z-index:5}
-.pm-bar input{font:500 14px/1 var(--sans);padding:9px 12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);min-width:220px}
+.pm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);margin-bottom:10px;position:sticky;top:54px;background:var(--paper);z-index:5}
+.pm-bar input{font:500 14px/1 var(--sans);padding:9px 12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);min-width:240px}
 .pm-g{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font:600 13px/1 var(--mono);padding:9px 12px;border:1.5px solid var(--rule2)}
 .pm-g i{width:10px;height:10px;background:var(--c)}
 .pm-g.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
-.pm-g:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.pm-hint{font-size:13px;color:var(--muted)}
-.pm-h{display:flex;align-items:baseline;gap:12px;margin:34px 0 12px}
+.pm-hint,.pm-sel{font-size:13px;color:var(--muted)}
+.pm-sel b{color:var(--ink)}
+.pm-sel button{all:unset;cursor:pointer;font:600 12px/1 var(--mono);border:1.5px solid var(--ink);padding:6px 8px;margin-left:6px;color:var(--ink)}
+.pm-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:34px 0 12px}
 .pm-h h3{margin:0;font-weight:800;font-variation-settings:"wdth" 80;font-size:26px;text-transform:uppercase;letter-spacing:.01em}
 .pm-h span{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+:where(#poster) :where(.pm-row,.pm-leaf,.pm-chip,.pm-q,.pm-t){font:inherit;color:inherit;text-align:left;cursor:pointer}
+#poster [data-s]{transition:opacity .15s,box-shadow .15s}
+#poster [data-s]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#poster.f [data-s]:not(.hit){opacity:.16}
+#poster.f [data-s].hit{box-shadow:0 0 0 2px var(--c,var(--ink))}
 /* mapa */
 .pm-map{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 26px;padding:22px;border:2px solid var(--ink);background:var(--card)}
 .pm-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -561,53 +567,65 @@ body.wide .toc{display:none}
 .pm-core .sp2 span{padding:9px}
 .pm-core .sp2 span:first-child{background:var(--west)}.pm-core .sp2 span:last-child{background:var(--east)}
 .pm-core small{display:block;font:500 12px/1.4 var(--mono);color:var(--muted);padding:7px 10px}
-.pm-reg{position:relative;z-index:1;background:color-mix(in srgb,var(--c) 9%,var(--paper));border:1.5px solid var(--c);padding:12px 12px 10px}
+.pm-reg{position:relative;z-index:1;align-self:start;background:color-mix(in srgb,var(--c) 9%,var(--paper));border:1.5px solid var(--c);padding:12px 12px 10px}
 .pm-reg.pm-sal{border-width:3px}
-.pm-reg{align-self:start}
-.pm-num.long b{font-size:22px}
 .pm-reg>h4{margin:0 0 8px;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-align:right}
-.pm-row{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--rule);padding:8px 10px;margin-bottom:7px;transition:opacity .15s,transform .15s}
-.pm-row:hover{border-color:var(--c);transform:translateY(-1px)}
+.pm-row{display:block;width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--rule);padding:8px 10px;margin:0 0 7px}
+.pm-row:hover{border-color:var(--c)}
 .pm-row .s{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .pm-row .s b{font-weight:800;color:var(--c);font-size:16px;line-height:1.15}
 .pm-row .s span{font:500 11px/1.2 var(--mono);color:var(--muted);white-space:nowrap}
 .pm-row .a{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:14px;line-height:1.25}
 .pm-row .a .p{border:1.5px solid var(--c);border-radius:999px;padding:2px 9px;font-weight:700;background:var(--paper)}
 .pm-row .a .ar{color:var(--c);font-weight:700}
-.pm-row .a em{font-style:italic}
-.pm-row .a .y{font:500 11.5px/1 var(--mono);color:var(--muted)}
 .pm-note{font:500 12px/1.4 var(--mono);color:var(--muted);margin-top:2px}
+/* Západ × Východ */
+.pm-we{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink)}
+.pm-we>div{padding:14px 16px}
+.pm-we h4{margin:-14px -16px 10px;padding:10px 16px;color:#fff;font:700 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.pm-we .w h4{background:var(--west)}.pm-we .e h4{background:var(--east)}
+.pm-we .w{background:color-mix(in srgb,var(--west) 7%,var(--card))}.pm-we .e{background:color-mix(in srgb,var(--east) 7%,var(--card));border-left:2px solid var(--ink)}
+.pm-we p{margin:0 0 8px;font-size:15px;line-height:1.4}
+.pm-we p b{display:block;font:700 11.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.pm-we .w p b{color:var(--west)}.pm-we .e p b{color:var(--east)}
+/* strom */
+.pm-tree{display:grid;grid-template-columns:1fr 1.3fr 1.6fr;gap:14px;align-items:start}
+.pm-br>h4{margin:0 0 8px;padding:10px 12px;background:var(--ink);color:var(--paper);font-weight:800;font-variation-settings:"wdth" 80;font-size:20px;text-transform:uppercase}
+.pm-leaf{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;width:100%;box-sizing:border-box;border:1.5px solid var(--rule2);border-left:5px solid var(--c);background:var(--card);padding:9px 10px;margin:0 0 7px;font-size:14px;line-height:1.35}
+.pm-leaf .lq::before{content:"ak ";font:700 11px/1 var(--mono);text-transform:uppercase;color:var(--muted)}
+.pm-leaf .lr{font-weight:800;color:var(--c);font-size:14px;text-align:right;white-space:nowrap}
+.pm-leaf .lr::before{content:"→ "}
 /* spoznáš */
 .pm-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
 .pm-col>h4{margin:0;padding:10px 12px;background:var(--c);color:#fff;font-weight:800;font-variation-settings:"wdth" 80;font-size:18px;text-transform:uppercase}
 .pm-col>div{border:1.5px solid var(--c);border-top:0;background:var(--card)}
-.pm-card{padding:10px 12px;border-bottom:1px solid var(--rule);transition:opacity .15s}
+.pm-card{--c:inherit;padding:10px 12px;border-bottom:1px solid var(--rule);cursor:pointer}
 .pm-card:last-child{border-bottom:0}
 .pm-card b{display:block;font-size:15.5px}
 .pm-card .w{font-size:13.5px;color:var(--muted);margin:2px 0 5px}
 .pm-card .k{font:500 12px/1.55 var(--mono);color:var(--c)}
 .pm-card .u{font-size:13px;margin-top:5px;border-top:1px dashed var(--rule2);padding-top:5px}
 .pm-card .u::before{content:"v ukážke: ";font:700 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-/* čísla */
-.pm-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.pm-num{border:1.5px solid var(--rule2);background:var(--card);padding:10px 12px;transition:opacity .15s}
-.pm-num b{display:block;font-weight:900;font-variation-settings:"wdth" 75;font-size:28px;line-height:1;color:var(--c);margin-bottom:5px}
-.pm-num span{font-size:13.5px;line-height:1.3;display:block}
+/* symboly */
+.pm-sym{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-items:start}
+.pm-sg{border-top:4px solid var(--c);background:var(--card);padding:8px 10px 4px}
+.pm-sg h5{margin:0 0 6px;font:700 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.pm-chip{display:block;width:100%;box-sizing:border-box;border:0;border-bottom:1px dashed var(--rule2);background:none;padding:6px 0;font-size:14px;line-height:1.35}
+.pm-chip:last-child{border-bottom:0}
+.pm-chip b{display:block}
+.pm-chip span{color:var(--muted)}
 /* citáty + pasce */
 .pm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
-.pm-q{border-left:5px solid var(--c);background:var(--card);padding:9px 12px;margin-bottom:8px;transition:opacity .15s}
+.pm-q{display:block;width:100%;box-sizing:border-box;border:0;border-left:5px solid var(--c);background:var(--card);padding:9px 12px;margin:0 0 8px}
 .pm-q q{display:block;font-size:17px;font-weight:600;line-height:1.3}
 .pm-q span{font:500 12px/1.4 var(--mono);color:var(--c)}
-.pm-t{border:1.5px solid var(--east);background:color-mix(in srgb,var(--east) 7%,var(--card));padding:9px 12px;margin-bottom:8px}
+.pm-t{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--east);background:color-mix(in srgb,var(--east) 7%,var(--card));padding:9px 12px;margin:0 0 8px;--c:var(--east)}
 .pm-t b{display:block;color:var(--east);font-size:15px}
 .pm-t span{font-size:14px;line-height:1.4}
-/* zvýraznenie */
-#poster.f [data-g]:not(.hit){opacity:.18}
-#poster.f [data-g].hit{opacity:1}
-@media (max-width:1100px){.pm-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:860px){.pm-map{grid-template-columns:minmax(0,1fr);gap:18px}.pm-map svg{display:none}.pm-core{order:-1}.pm-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pm-two{grid-template-columns:minmax(0,1fr)}.pm-bar{position:static}}
-@media (max-width:520px){.pm-cols{grid-template-columns:minmax(0,1fr)}}
-@media print{body.wide .toc{display:none}.pm-bar{display:none}#poster.f [data-g]{opacity:1!important}}
+@media (max-width:1100px){.pm-cols{grid-template-columns:repeat(3,minmax(0,1fr))}.pm-tree{grid-template-columns:1fr 1fr}.pm-tree .pm-br:last-child{grid-column:1/-1}}
+@media (max-width:860px){.pm-map{grid-template-columns:minmax(0,1fr);gap:18px}.pm-map svg{display:none}.pm-core{order:-1}.pm-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pm-two,.pm-we,.pm-tree{grid-template-columns:minmax(0,1fr)}.pm-we .e{border-left:0;border-top:2px solid var(--ink)}.pm-bar{position:static}}
+@media (max-width:520px){.pm-cols{grid-template-columns:minmax(0,1fr)}.pm-leaf{grid-template-columns:1fr}.pm-leaf .lr{text-align:left}}
+@media print{.pm-bar{display:none}#poster.f [data-s]{opacity:1!important;box-shadow:none!important}}
 </style>
 </head>
 <body>
@@ -1908,7 +1926,7 @@ body.wide .toc{display:none}
 
 <!-- ===================== 12 PLAGÁT ===================== -->
 <section class="view" id="v-plagat" data-t="Plagát">
-  <div class="sh"><span class="num">12</span><h2>Plagát</h2><p>Celá téma na jednej strane: smery, hlavní autori a diela, roky, citáty a pasce. Klikni na skupinu alebo napíš meno – zvýrazní sa všade na plagáte. Klik na smer ťa pošle na jeho obrazovku.</p></div>
+  <div class="sh"><span class="num">12</span><h2>Plagát</h2><p>Celá téma na jednej strane: mapa smerov, Západ × Východ, ako spoznať smer v ukážke, symboly, citáty a pasce. Klikni na hocičo – smer, symbol, citát alebo skupinu – a zvýrazní sa všetko, čo k tomu patrí. Druhý klik zvýraznenie zruší.</p></div>
   <div id="poster"></div>
 </section>
 
@@ -2272,42 +2290,55 @@ const QUIZ = [
   {"l":2,"c":"Pojmy","q":"Ako sa volá vložený samostatný príbeh vnútri hlavného rozprávania?","o":["Príbeh v príbehu","Retrospektíva","Palimpsest","Refrén"],"e":"Príbeh v príbehu je samostatný vložený príbeh vnútri hlavného rozprávania. V Sto rokoch samoty je to napríklad príbeh chlapca s prasacím chvostom. Retrospektíva je spätný pohľad, refrén opakovaný verš."}
 ];
 
-// Plagát – všetko na jednej strane
+// Plagát – všetko na jednej strane. Kľúče smerov: neo exi bea roz sal abs epi nov fan mag pos sol soc
 const POSTER = {
-  facts: [['1945','koniec vojny, atómová bomba'],['1947 – 1991','studená vojna'],['2 bloky','Západ × Východ'],['11 smerov','+ Salinger v detaile'],['4 skupiny','realizmus · vzbura · experiment · hra'],['1 oficiálny smer na Východe','socialistický realizmus']],
+  key: {neo:['Neorealizmus','real'], exi:['Existencializmus','revolt'], bea:['Beatnici','revolt'], roz:['Rozhnevaní mladí muži','revolt'], sal:['Salinger','revolt'], abs:['Absurdná dráma','exp'], epi:['Epické divadlo','exp'], nov:['Nový román','exp'], fan:['Fantastická literatúra','play'], mag:['Magický realizmus','play'], pos:['Postmoderna','play'], sol:['Solženicyn','east'], soc:['Socialistický realizmus','east']},
+  facts: [['1945','koniec vojny, atómová bomba'],['1947 – 1991','studená vojna'],['2 bloky','Západ × Východ'],['4 skupiny na Západe','realizmus · vzbura · experiment · hra'],['1 povolený smer na Východe','socialistický realizmus']],
   regions: [
-    {g:'real', n:'Pokračovanie realizmu', rows:[['s-neorealizmus','Neorealizmus','Taliansko','Alberto Moravia','Rimanka','1947']]},
-    {g:'revolt', n:'Vzbura, negatívne pocity', rows:[['s-existencializmus','Existencializmus','Francúzsko','Jean-Paul Sartre','Múr','1939'],['s-beatnici','Beatnici','USA','Lawrence Ferlinghetti','Lunapark mysle','1958'],['s-rozhnevani','Rozhnevaní mladí muži','Anglicko','John Osborne','Obzri sa v hneve','1956']]},
-    {g:'exp', n:'Experiment', rows:[['s-absurdna','Absurdná dráma','Francúzsko','Samuel Beckett','Čakanie na Godota','1953'],['s-epicke','Epické divadlo','Nemecko','Bertolt Brecht','Matka Guráž a jej deti',''],['s-novy-roman','Nový román','Francúzsko','Alain Robbe-Grillet','Žiarlivosť','1957']]},
-    {g:'east', n:'Východ', rows:[['kontext','Socialistický realizmus','ZSSR a satelity','jediný povolený smer','straníckosť, kladný hrdina',''],['s-solzenicyn','Literatúra o gulagu','ZSSR','Alexander Solženicyn','Jeden deň Ivana Denisoviča','1962']], note:'mimo cenzúry: samizdat · tamizdat · exil'},
-    {g:'revolt', n:'Salinger · v detaile', sal:true, rows:[['salinger','Revolta mladých','USA','J. D. Salinger','Kto chytá v žite','1951']], note:'Holden, 16 r. · nespoľahlivý rozprávač · slang'},
-    {g:'play', n:'Hra, fantázia', rows:[['s-fantasticka','Fantastická literatúra','Anglicko','George Orwell','1984','1949'],['s-magicky','Magický realizmus','Kolumbia','Gabriel García Márquez','Sto rokov samoty','1967'],['s-postmoderna','Postmoderna','Taliansko','Umberto Eco','Meno ruže','1980']]}
+    {g:'real', n:'Pokračovanie realizmu', rows:[['neo','Taliansko','Alberto Moravia','Rimanka']]},
+    {g:'revolt', n:'Vzbura, negatívne pocity', rows:[['exi','Francúzsko','Jean-Paul Sartre','Múr'],['bea','USA','Lawrence Ferlinghetti','Lunapark mysle'],['roz','Anglicko','John Osborne','Obzri sa v hneve']]},
+    {g:'exp', n:'Experiment s formou', rows:[['abs','Francúzsko','Samuel Beckett','Čakanie na Godota'],['epi','Nemecko','Bertolt Brecht','Matka Guráž a jej deti'],['nov','Francúzsko','Alain Robbe-Grillet','Žiarlivosť']]},
+    {g:'east', n:'Východ', rows:[['soc','ZSSR a satelity','jediný povolený smer','kladný hrdina, optimizmus'],['sol','ZSSR','Alexander Solženicyn','Jeden deň Ivana Denisoviča']], note:'mimo cenzúry: samizdat · tamizdat · exil'},
+    {g:'revolt', n:'Salinger · v detaile', sal:true, rows:[['sal','USA','J. D. Salinger','Kto chytá v žite']], note:'Holden, 16 r. · nespoľahlivý rozprávač · slang'},
+    {g:'play', n:'Hra a fantázia', rows:[['fan','Anglicko','George Orwell','1984'],['mag','Kolumbia','Gabriel García Márquez','Sto rokov samoty'],['pos','Taliansko','Umberto Eco','Meno ruže']]}
   ],
-  numbers: [
-    ['1945','Hirošima a Nagasaki, koniec vojny','east'],['1947','Moravia: Rimanka','real'],['1949','Orwell: 1984','play'],['1951','Salinger: Kto chytá v žite','revolt'],
-    ['1953','premiéra Čakania na Godota','exp'],['1956','Osborne: Obzri sa v hneve · Chruščov a odmäk','revolt'],['1957','Robbe-Grillet: Žiarlivosť','exp'],['1958','Ferlinghetti: Lunapark mysle','revolt'],
-    ['1962','Solženicyn: Jeden deň Ivana Denisoviča','east'],['1964','Sartre odmietne Nobelovu cenu','revolt'],['1967','Márquez: Sto rokov samoty','play'],['1980','Eco: Meno ruže','play'],
-    ['10 rokov','trest Ivana Denisoviča Šuchova','east'],['104.','Šuchovova brigáda','east'],['101','miestnosť, kde zlomia Winstona (potkany)','play'],['7 generácií','Buendíovcov v Maconde','play'],
-    ['3 postavy','v pekle: Garcin, Inés, Estelle','revolt'],['2 dejstvá','Godota – druhé takmer rovnaké','exp'],['16 rokov','Holden Caulfield','revolt'],['11. vydanie','slovníka newspeaku („my slová ničíme“)','play']
+  west: [['Sloboda tvorby','autori smú experimentovať s formou aj kritizovať spoločnosť'],['Témy','odcudzenie, absurdita, úzkosť, strach z bomby, konzum, revolta mladých'],['Smery','10 smerov v 4 skupinách – od neorealizmu po postmodernu'],['Kritika zvnútra','beatnici a rozhnevaní kritizujú vlastnú (západnú) spoločnosť']],
+  east: [['Cenzúra','strana určuje, o čom a ako sa píše'],['Socialistický realizmus','straníckosť, ľudovosť, kladný hrdina, historický optimizmus'],['Zakázané','Orwell (1984, Zvieracia farma), existencializmus, experiment'],['Mimo cenzúry','samizdat (opisy doma), tamizdat (tlač v zahraničí), exil'],['Prenasledovaní','Solženicyn – gulag, vyhostený 1974; Pasternak – musel odmietnuť Nobelovu cenu'],['Odmäk','po roku 1956 mohol vyjsť Jeden deň Ivana Denisoviča (1962)']],
+  tree: [
+    ['Báseň', [['voľný verš bez interpunkcie, schodovité verše, džez, Amerika, bomba, irónia','bea']]],
+    ['Dráma', [['postava oslovuje divákov, songy, tabule s nápismi, rozprávač','epi'],['nič sa nedeje, repliky na seba nenadväzujú, všetko sa opakuje','abs'],['mladý Angličan nadáva na všetko, realistická hra','roz'],['postavy uväznené (aj v pekle), riešia slobodu a pohľad druhých','exi']]],
+    ['Próza', [['zázrak alebo duch – a nikto sa nečuduje','mag'],['vymyslený totalitný svet, sledovanie, nové slová','fan'],['citáty, narážky na iné knihy, hra s čitateľom','pos'],['len presné opisy, miery, polohy, skratka A., žiadne pocity','nov'],['tábor, mráz, prídel, dozorca, brigáda','sol'],['človek tvárou v tvár smrti, úzkosť, nič nemá zmysel','exi'],['tínedžer v 1. osobe, slang, všetci sú „falošní“','sal'],['chudobní ľudia, Rím, peniaze, obyčajný jazyk','neo'],['kladný hrdina buduje socializmus, optimistický koniec','soc']]]
+  ],
+  symbols: [
+    ['sal','červená poľovnícka čiapka','Holdenova inakosť a túžba po bezpečí'],['sal','kačice v Central Parku','kam odísť, keď „svet zamrzne“'],['sal','žitné pole a priepasť','detstvo × falošný svet dospelých'],['sal','kolotoč a zlatý krúžok','deti treba nechať riskovať'],
+    ['abs','strom','jediný bod na scéne; v 2. dejstve pár listov'],['abs','čakanie na Godota','márna nádej, zmysel, ktorý nepríde'],['abs','topánky a klobúk','zbytočné opakované úkony'],
+    ['nov','žalúzie','výsek reality aj žiarlivosť (jalousie)'],['nov','rozmliaždená stonožka','opakovaný obraz, skryté napätie'],
+    ['fan','Veľký brat','kult osobnosti'],['fan','teleobrazovka','neustále sledovanie'],['fan','newspeak','ničenie jazyka = ničenie myslenia'],['fan','Miestnosť 101','najväčší strach, zlomenie človeka'],
+    ['mag','Macondo','Latinská Amerika aj celé ľudstvo'],['mag','prasací chvost','prekliatie rodu, incest'],['mag','duch Prudencia','svet mŕtvych medzi živými'],
+    ['pos','labyrint knižnice','labyrint sveta a poznania'],['pos','otrávená kniha o smiechu','strach z poznania a slobody'],
+    ['exi','múr','poprava, hranica života'],['exi','salón s tromi kreslami','peklo = tí druhí'],
+    ['bea','lunapark mysle','svet ako zábavný park plný zla'],['bea','refrén „Svet je úžasné miesto“','irónia – myslí opak'],
+    ['roz','žehliaca doska','Alisonin stereotypný život, Jimmyho hnev'],['epi','vozík Matky Guráž','obchod s vojnou – zarába, no stratí deti'],
+    ['neo','bankovky','chudoba a mravný pád'],['sol','chlieb a prídel','prežitie v tábore'],['sol','murovanie steny','ľudská dôstojnosť v práci']
   ],
   quotes: [
-    ['Existencia predchádza esenciu.','Sartre','revolt'],['Peklo, to sú tí druhí.','Sartre: S vylúčením verejnosti','revolt'],
-    ['Svet je úžasné miesto kam sa narodiť…','Ferlinghetti: Lunapark mysle','revolt'],['Čakáme na Godota.','Beckett: Čakanie na Godota','exp'],
-    ['Veľký brat ťa sleduje.','Orwell: 1984','play'],['My slová ničíme – more slov, stovky denne.','Orwell: 1984 (Syme)','play'],
-    ['To nič, budeme mať prasiatka, len aby vedeli hovoriť.','Márquez: Sto rokov samoty','play'],['Tuná platí zákon tajgy, ale tí, čo sú ľuďmi, môžu vyžiť.','Solženicyn (brigadír Kuziomin)','east'],
-    ['Finta na blbých.','Salinger: Holden o reklame Pencey','revolt'],['Nikdy nikomu o ničom nerozprávajte…','Salinger: koniec románu','revolt']
+    ['Existencia predchádza esenciu.','Sartre','exi'],['Peklo, to sú tí druhí.','Sartre: S vylúčením verejnosti','exi'],
+    ['Svet je úžasné miesto kam sa narodiť…','Ferlinghetti: Lunapark mysle','bea'],['Čakáme na Godota.','Beckett: Čakanie na Godota','abs'],
+    ['Veľký brat ťa sleduje.','Orwell: 1984','fan'],['My slová ničíme – more slov, stovky denne.','Orwell: 1984 (Syme)','fan'],
+    ['To nič, budeme mať prasiatka, len aby vedeli hovoriť.','Márquez: Sto rokov samoty','mag'],['Tuná platí zákon tajgy, ale tí, čo sú ľuďmi, môžu vyžiť.','Solženicyn (brigadír Kuziomin)','sol'],
+    ['Finta na blbých.','Salinger: Holden o reklame Pencey','sal'],['Nikdy nikomu o ničom nerozprávajte…','Salinger: koniec románu','sal']
   ],
   traps: [
-    ['Neorealizmus ≠ socialistický realizmus','Neorealizmus je taliansky (Západ). Socialistický realizmus je jediný povolený smer Východu.'],
-    ['Kvílenie nenapísal Ferlinghetti','Napísal ho Ginsberg, Ferlinghetti ho iba vydal. Ferlinghetti = Lunapark mysle.'],
-    ['Magický realizmus nie je fantastika','Fantastika tvorí vymyslený svet (1984). Magický realizmus dáva zázrak do reálneho sveta (Macondo).'],
-    ['Nobelova cena: odmietol × musel × nemohol','Sartre ju odmietol sám (1964), Pasternak musel (1958), Solženicyn nemohol prevziať (1970).'],
-    ['Samizdat × tamizdat','Samizdat sa opisoval doma na stroji, tamizdat sa vytlačil v zahraničí a prepašoval späť.'],
-    ['Oko kamery × nespoľahlivý rozprávač','Oko kamery (nový román) len opisuje, čo vidí. Nespoľahlivý rozprávač (Holden) rozpráva v 1. osobe, subjektívne a slangom.'],
-    ['Absurdná dráma × existencializmus','Rovnaká téma (absurdita), ale absurdná dráma rozbila aj formu: bez deja, antidialóg, cyklickosť.'],
-    ['Beatnici × rozhnevaní','Beatnici: USA, voľný verš, džez. Rozhnevaní: Anglicko, realistická dráma a román.'],
-    ['Epické divadlo','Divák sa nemá vcítiť a plakať – má premýšľať (rozprávač, songy, tabule).'],
-    ['Beckett','Je Ír, ale Godota napísal po francúzsky.']
+    ['Neorealizmus ≠ socialistický realizmus','Neorealizmus je taliansky (Západ). Socialistický realizmus je jediný povolený smer Východu.','neo soc'],
+    ['Kvílenie nenapísal Ferlinghetti','Napísal ho Ginsberg, Ferlinghetti ho iba vydal. Ferlinghetti = Lunapark mysle.','bea'],
+    ['Magický realizmus nie je fantastika','Fantastika tvorí vymyslený svet (1984). Magický realizmus dáva zázrak do reálneho sveta (Macondo).','mag fan'],
+    ['Nobelova cena: odmietol × musel × nemohol','Sartre ju odmietol sám, Pasternak ju musel odmietnuť, Solženicyn ju nemohol prevziať.','exi sol'],
+    ['Samizdat × tamizdat','Samizdat sa opisoval doma na stroji, tamizdat sa vytlačil v zahraničí a prepašoval späť.','sol soc'],
+    ['Oko kamery × nespoľahlivý rozprávač','Oko kamery (nový román) len opisuje, čo vidí. Nespoľahlivý rozprávač (Holden) rozpráva v 1. osobe, subjektívne a slangom.','nov sal'],
+    ['Absurdná dráma × existencializmus','Rovnaká téma (absurdita), ale absurdná dráma rozbila aj formu: bez deja, antidialóg, cyklickosť.','abs exi'],
+    ['Beatnici × rozhnevaní','Beatnici: USA, voľný verš, džez. Rozhnevaní: Anglicko, realistická dráma a román.','bea roz'],
+    ['Epické divadlo','Divák sa nemá vcítiť a plakať – má premýšľať (rozprávač, songy, tabule).','epi'],
+    ['Beckett','Je Ír, ale Godota napísal po francúzsky.','abs']
   ]
 };
 
@@ -2610,34 +2641,50 @@ function renderChoice(host, { top, body, opts, correct, explain, onAnswer, onNex
 /* --- plagát --- */
 (function poster() {
   const host = $('#poster'); if (!host) return;
-  const P = POSTER, GC = g => G[g] || 'var(--ink)';
-  const SM = Object.fromEntries(CHEAT.map(c => [c[0], c]));
-  const key = (...a) => esc(a.join(' ').toLowerCase());
+  const P = POSTER, K = P.key, GC = g => G[g] || 'var(--ink)';
   const groups = ['real', 'revolt', 'exp', 'play', 'east'];
-  const rowHtml = (g, [route, smer, land, aut, dielo, yr]) =>
-    `<a class="pm-row" href="#${route}" data-g="${g}" data-k="${key(smer, land, aut, dielo, yr)}" style="--c:${GC(g)}"><div class="s"><b>${esc(smer)}</b><span>${esc(land)}</span></div><div class="a"><span class="p">${esc(aut)}</span><span class="ar">→</span><em>${esc(dielo)}</em>${yr ? `<span class="y">${esc(yr)}</span>` : ''}</div></a>`;
-  const reg = (r, i) => `<div class="pm-reg${r.sal ? ' pm-sal' : ''}" data-r="${i}" style="--c:${GC(r.g)}"><h4>${esc(r.n)}</h4>${r.rows.map(x => rowHtml(r.g, x)).join('')}${r.note ? `<div class="pm-note">${esc(r.note)}</div>` : ''}</div>`;
-  const R = P.regions;
-  const map = `<div class="pm-map" id="pmMap"><svg aria-hidden="true"></svg>${reg(R[0], 0)}${reg(R[1], 1)}${reg(R[2], 2)}
-    <div class="pm-core" id="pmCore"><b>Literatúra po roku 1945</b><div class="sp2"><span>Západ · sloboda tvorby</span><span>Východ · cenzúra</span></div><small>studená vojna 1947 – 1991 · železná opona · bipolarita sveta</small></div>
-    ${reg(R[3], 3)}${reg(R[4], 4)}${reg(R[5], 5)}</div>`;
   const colName = { real: 'Realizmus', revolt: 'Vzbura', exp: 'Experiment', play: 'Hra', east: 'Východ' };
-  const cols = `<div class="pm-cols">${groups.map(g => `<div class="pm-col" style="--c:${GC(g)}"><h4>${colName[g]}</h4><div>${CHEAT.filter(c => c[1] === g).map(c => `<div class="pm-card" data-g="${g}" data-k="${key(c[0], c[3], c[4].join(' '))}"><b>${esc(c[0])}</b><div class="w">${esc(c[3])}</div><div class="k">${c[4].map(esc).join(' · ')}</div><div class="u">${esc(c[5])}</div></div>`).join('')}${g === 'revolt' ? `<div class="pm-card" data-g="revolt" data-k="salinger kto chytá v žite holden"><b>Salinger</b><div class="w">Kto chytá v žite (1951)</div><div class="k">nespoľahlivý rozprávač · 1. osoba · slang · revolta · pikareskný román</div><div class="u">Holden, Pencey, falošnosť dospelých</div></div>` : ''}</div></div>`).join('')}</div>`;
-  const nums = `<div class="pm-nums">${P.numbers.map(([n, t, g]) => `<div class="pm-num${n.length > 7 ? ' long' : ''}" data-g="${g}" data-k="${key(n, t)}" style="--c:${GC(g)}"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`;
-  const quotes = P.quotes.map(([q, w, g]) => `<div class="pm-q" data-g="${g}" data-k="${key(q, w)}" style="--c:${GC(g)}"><q>${esc(q)}</q><span>${esc(w)}</span></div>`).join('');
-  const traps = P.traps.map(([t, x]) => `<div class="pm-t"><b>${esc(t)}</b><span>${esc(x)}</span></div>`).join('');
+  const lk = (...a) => esc(a.join(' ').toLowerCase());
+  const col = s => GC(K[s.split(' ')[0]][1]);
+  const tag = (s, extra = '') => `data-s="${s}" data-k="${lk(...s.split(' ').map(x => K[x][0]), extra)}"`;
+  const CH = Object.fromEntries(CHEAT.map(c => [c[0], c]));
+  // mapa
+  const row = ([s, land, aut, dielo]) => `<button type="button" class="pm-row" ${tag(s, land + ' ' + aut + ' ' + dielo)} style="--c:${col(s)}"><span class="s"><b>${esc(K[s][0])}</b><span>${esc(land)}</span></span><span class="a"><span class="p">${esc(aut)}</span><span class="ar">→</span><em>${esc(dielo)}</em></span></button>`;
+  const reg = r => `<div class="pm-reg${r.sal ? ' pm-sal' : ''}" style="--c:${GC(r.g)}"><h4>${esc(r.n)}</h4>${r.rows.map(row).join('')}${r.note ? `<div class="pm-note">${esc(r.note)}</div>` : ''}</div>`;
+  const R = P.regions;
+  const map = `<div class="pm-map" id="pmMap"><svg aria-hidden="true"></svg>${reg(R[0])}${reg(R[1])}${reg(R[2])}
+    <div class="pm-core" id="pmCore"><b>Literatúra po roku 1945</b><div class="sp2"><span>Západ · sloboda tvorby</span><span>Východ · cenzúra</span></div><small>studená vojna · železná opona · bipolarita sveta</small></div>
+    ${reg(R[3])}${reg(R[4])}${reg(R[5])}</div>`;
+  // Západ × Východ
+  const we = `<div class="pm-we"><div class="w"><h4>Západ</h4>${P.west.map(([a, b]) => `<p><b>${esc(a)}</b>${esc(b)}</p>`).join('')}</div><div class="e"><h4>Východ</h4>${P.east.map(([a, b]) => `<p><b>${esc(a)}</b>${esc(b)}</p>`).join('')}</div></div>`;
+  // rozhodovací strom
+  const tree = `<div class="pm-tree">${P.tree.map(([druh, list]) => `<div class="pm-br"><h4>${esc(druh)}</h4>${list.map(([q, s]) => `<button type="button" class="pm-leaf" ${tag(s, q)} style="--c:${col(s)}"><span class="lq">${esc(q)}</span><span class="lr">${esc(K[s][0])}</span></button>`).join('')}</div>`).join('')}</div>`;
+  // spoznáš v ukážke
+  const main = Object.fromEntries(R.flatMap(r => r.rows.map(x => [x[0], x])));
+  const card = s => { const c = CH[K[s][0]]; const m = main[s]; if (!c) return '';
+    return `<div class="pm-card" ${tag(s, c[4].join(' ') + ' ' + c[5] + ' ' + m[2] + ' ' + m[3])}><b>${esc(K[s][0])}</b><div class="w">${esc(m[2])}: <em>${esc(m[3])}</em></div><div class="k">${c[4].map(esc).join(' · ')}</div><div class="u">${esc(c[5])}</div></div>`; };
+  const salCard = `<div class="pm-card" ${tag('sal', 'holden nespoľahlivý rozprávač slang pencey')}><b>Salinger</b><div class="w">J. D. Salinger: <em>Kto chytá v žite</em></div><div class="k">nespoľahlivý rozprávač · 1. osoba · slang · revolta · pikareskný román</div><div class="u">Holden, Pencey, falošnosť dospelých</div></div>`;
+  const bySm = g => Object.keys(K).filter(s => K[s][1] === g && s !== 'soc' && s !== 'sal');
+  const cols = `<div class="pm-cols">${groups.map(g => `<div class="pm-col" style="--c:${GC(g)}"><h4>${colName[g]}</h4><div>${bySm(g).map(card).join('')}${g === 'revolt' ? salCard : ''}</div></div>`).join('')}</div>`;
+  // symboly
+  const sym = `<div class="pm-sym">${Object.keys(K).filter(s => P.symbols.some(x => x[0] === s)).map(s => `<div class="pm-sg" style="--c:${col(s)}"><h5>${esc(K[s][0])}</h5>${P.symbols.filter(x => x[0] === s).map(([, a, b]) => `<button type="button" class="pm-chip" ${tag(s, a + ' ' + b)}><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('')}</div>`).join('')}</div>`;
+  const quotes = P.quotes.map(([q, w, s]) => `<button type="button" class="pm-q" ${tag(s, q + ' ' + w)} style="--c:${col(s)}"><q>${esc(q)}</q><span>${esc(w)}</span></button>`).join('');
+  const traps = P.traps.map(([t, x, s]) => `<button type="button" class="pm-t" ${tag(s, t + ' ' + x)}><b>${esc(t)}</b><span>${esc(x)}</span></button>`).join('');
+  const H = (t, s) => `<div class="pm-h"><h3>${t}</h3><span>${s}</span></div>`;
   host.innerHTML = `<div class="pm-facts">${P.facts.map(([a, b]) => `<span class="pm-fact"><b>${esc(a)}</b>${esc(b)}</span>`).join('')}</div>
-    <div class="pm-bar"><input id="pmQ" type="search" placeholder="Hľadaj, napr. Beckett, 1962, oko kamery" aria-label="Hľadať na plagáte">${groups.map(g => `<button type="button" class="pm-g" data-f="${g}" style="--c:${GC(g)}"><i></i>${colName[g]}</button>`).join('')}<span class="pm-hint">Klik na skupinu = zvýrazní sa všade, druhý klik zruší.</span></div>
-    <div class="pm-h"><h3>Mapa smerov</h3><span>smer → hlavný autor → dielo</span></div>${map}
-    <div class="pm-h"><h3>Spoznáš v ukážke</h3><span>znaky každého smeru</span></div>${cols}
-    <div class="pm-h"><h3>Čísla a roky</h3><span>na tieto sa pýtajú</span></div>${nums}
-    <div class="pm-two"><div><div class="pm-h"><h3>Citáty</h3><span>farba = smer</span></div>${quotes}</div><div><div class="pm-h"><h3>Pasce</h3><span>nepomýľ si</span></div>${traps}</div></div>`;
-  // čiary zo stredu k skupinám
+    <div class="pm-bar"><input id="pmQ" type="search" placeholder="Hľadaj, napr. Beckett, oko kamery, žalúzie" aria-label="Hľadať na plagáte">${groups.map(g => `<button type="button" class="pm-g" data-f="${g}" style="--c:${GC(g)}"><i></i>${colName[g]}</button>`).join('')}<span class="pm-sel" id="pmSel" hidden></span><span class="pm-hint" id="pmHint">Klikni na smer, skupinu, symbol či citát – zvýrazní sa všetko, čo k nemu patrí.</span></div>
+    ${H('Mapa smerov', 'smer · hlavný autor · dielo')}${map}
+    ${H('Západ × Východ', 'dva svety, dve literatúry')}${we}
+    ${H('Aký smer?', 'rozhodni podľa ukážky – najprv druh textu')}${tree}
+    ${H('Spoznáš v ukážke', 'znaky každého smeru')}${cols}
+    ${H('Symboly a motívy', 'čo znamenajú v dielach')}${sym}
+    <div class="pm-two"><div>${H('Citáty', 'farba = smer')}${quotes}</div><div>${H('Pasce', 'nepomýľ si')}${traps}</div></div>`;
+  // čiary zo stredu
   const draw = () => {
     const m = $('#pmMap'), svg = $('svg', m), core = $('#pmCore');
     if (!m.offsetWidth || getComputedStyle(svg).display === 'none') return;
     const mb = m.getBoundingClientRect(), cb = core.getBoundingClientRect();
-    const cx = cb.left + cb.width / 2 - mb.left, cy = cb.top + cb.height / 2 - mb.top;
+    const cx = cb.left + cb.width / 2 - mb.left;
     svg.setAttribute('viewBox', `0 0 ${mb.width} ${mb.height}`);
     svg.innerHTML = $$('.pm-reg', m).map(r => {
       const b = r.getBoundingClientRect(), x = b.left + b.width / 2 - mb.left, above = b.top < cb.top, y = above ? b.bottom - mb.top : b.top - mb.top;
@@ -2645,16 +2692,23 @@ function renderChoice(host, { top, body, opts, correct, explain, onAnswer, onNex
       return `<path d="M${sx} ${sy} L${x} ${y}" stroke="${getComputedStyle(r).borderTopColor}" stroke-width="2" stroke-dasharray="${r.classList.contains('pm-sal') ? '0' : '6 5'}" fill="none"/>`;
     }).join('');
   };
-  // zvýraznenie
-  let grp = null;
+  // zvýrazňovanie
+  let sel = null, label = '';
   const apply = () => {
     const q = $('#pmQ').value.trim().toLowerCase();
-    const items = $$('[data-g]', host);
-    host.classList.toggle('f', !!(grp || q));
-    items.forEach(el => el.classList.toggle('hit', (!grp || el.dataset.g === grp) && (!q || (el.dataset.k || '').includes(q))));
-    $$('.pm-g', host).forEach(b => b.classList.toggle('on', b.dataset.f === grp));
+    host.classList.toggle('f', !!(sel || q));
+    $$('[data-s]', host).forEach(el => {
+      const ks = el.dataset.s.split(' ');
+      el.classList.toggle('hit', (!sel || ks.some(k => sel.has(k))) && (!q || el.dataset.k.includes(q)));
+    });
+    $$('.pm-g', host).forEach(b => b.classList.toggle('on', label === 'g:' + b.dataset.f));
+    const s = $('#pmSel'); s.hidden = !sel; $('#pmHint').hidden = !!sel;
+    if (sel) s.innerHTML = `Vybrané: <b>${esc([...sel].map(k => K[k][0]).join(', '))}</b> <button type="button" id="pmClr">zrušiť ✕</button>`;
+    const c = $('#pmClr'); if (c) c.onclick = () => { sel = null; label = ''; apply(); };
   };
-  $$('.pm-g', host).forEach(b => b.onclick = () => { grp = grp === b.dataset.f ? null : b.dataset.f; apply(); });
+  const pick = (set, lab) => { if (label === lab) { sel = null; label = ''; } else { sel = new Set(set); label = lab; } apply(); };
+  $$('.pm-g', host).forEach(b => b.onclick = () => pick(Object.keys(K).filter(k => K[k][1] === b.dataset.f), 'g:' + b.dataset.f));
+  host.addEventListener('click', e => { const el = e.target.closest('[data-s]'); if (el && host.contains(el)) pick(el.dataset.s.split(' '), 's:' + el.dataset.s); });
   $('#pmQ').addEventListener('input', apply);
   const wide = () => { const on = location.hash === '#plagat'; document.body.classList.toggle('wide', on); if (on) requestAnimationFrame(() => requestAnimationFrame(draw)); };
   addEventListener('hashchange', wide); addEventListener('resize', () => { if (location.hash === '#plagat') draw(); });
