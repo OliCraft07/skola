@@ -526,6 +526,15 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
 .uk-x{margin:4px 0 10px}
 .uk-x summary{cursor:pointer;font:600 12.5px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--g-exp)}
 .uk-x .tr-text{margin:8px 0 6px;border:1px solid var(--rule);background:var(--paper);font-size:15px}
+
+/* hlavný autor vs. ostatní */
+.aut li.key{background:var(--card);border:1.5px solid var(--ink);border-left:6px solid var(--c,var(--ink));padding:10px 14px;margin:0 0 8px}
+.must{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#C8281C;color:#fff;padding:5px 7px;margin:0 0 6px}
+.must.alt{background:var(--ink);color:var(--paper)}
+.must.blk{margin:2px 0 8px}
+.aut li.rest{font-size:14px;color:var(--muted);border-bottom:0;padding-top:8px}
+.aut li.rest b{font:600 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.aut li.rest em{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -597,7 +606,7 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
   <a href="#smery"><span class="n">04</span><b>Smery a autori</b><span class="muted">11 smerov, každý na vlastnej obrazovke</span></a>
   <a href="#salinger"><span class="n">05</span><b>Salinger</b><span class="muted">Kto chytá v žite – všetko podstatné</span></a>
   <a href="#ukazky"><span class="n">06</span><b>Ukážky v učebnici</b><span class="muted">strany, o čom sú, úlohy a riešenia</span></a>
-  <a href="#autori"><span class="n">07</span><b>Ďalší autori</b><span class="muted">Miller, Golding, Ginsberg, Steinbeck…</span></a>
+  <a href="#autori"><span class="n">07</span><b>Ďalší autori</b><span class="muted">stačí meno a dielo</span></a>
   <a href="#pojmy"><span class="n">08</span><b>Literárne pojmy</b><span class="muted">s vyhľadávaním a príkladmi</span></a>
   <a href="#nacvik"><span class="n">09</span><b>Nácvik: aký smer?</b><span class="muted">postup + 12 ukážok na tipovanie</span></a>
   <a href="#test"><span class="n">10</span><b>Test</b><span class="muted">otázky s výberom podľa oblastí</span></a>
@@ -811,8 +820,8 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       <div>
         <h4>Predstavitelia</h4>
         <ul class="aut">
-          <li><b>Alberto Moravia <span class="muted" style="font-weight:400">(1907 – 1990)</span></b><em>Rimanka</em> (1947), <em>Ľahostajní</em>, <em>Vrchárka</em>, <em>Rímske poviedky</em>; aj novinár</li>
-          <li><b>Film</b>Federico Fellini (<em>Darmošľapi</em>, <em>Sladký život</em>, <em>8 a pol</em>), Vittorio De Sica (<em>Vrchárka</em> podľa Moraviu), R. Rossellini (<em>Rím, otvorené mesto</em>)</li>
+          <li class="key"><span class="must">Na písomku · učiteľka</span><b>Alberto Moravia <span class="muted" style="font-weight:400">(1907 – 1990)</span></b><em>Rimanka</em> (1947), <em>Ľahostajní</em>, <em>Vrchárka</em>, <em>Rímske poviedky</em>; aj novinár</li>
+          <li class="rest"><b>Ostatní – stačí meno a dielo</b>film: F. Fellini – <em>Sladký život</em> · V. De Sica – <em>Vrchárka</em> · R. Rossellini – <em>Rím, otvorené mesto</em></li>
         </ul>
         <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
           <ul class="b small">
@@ -869,12 +878,8 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       <div>
         <h4>Predstavitelia</h4>
         <ul class="aut">
-          <li><b>Jean-Paul Sartre <span class="muted" style="font-weight:400">(1905 – 1980)</span></b>hlavný predstaviteľ. <em>Múr</em> (poviedka, 1939), <em>S vylúčením verejnosti</em> (dráma, 1943), <em>Hnus</em> (román, aj ako <em>Nevoľnosť</em>), <em>Diabol a Pánboh</em>, filozofia <em>Bytie a ničota</em></li>
-          <li><b>Albert Camus</b><em>Cudzinec</em>, <em>Mor</em>, <em>Mýtus o Sisyfovi</em></li>
-          <li><b>Simone de Beauvoir</b>Sartrova partnerka, feministka; aj F. Saganová</li>
-          <li><b>Filozofi</b>S. Kierkegaard, M. Heidegger; predchodca v literatúre F. Kafka</li>
-          <li><b>Antoine de Saint-Exupéry</b><em>Malý princ</em> (uvedený v prezentácii z hodiny)</li>
-          <li><b>Slovensko</b>L. Lahola (<em>Vtáčí spev</em>), I. Bukovčan (<em>Kým kohút nezaspieva</em>), D. Tatarka</li>
+          <li class="key"><span class="must">Na písomku · učiteľka</span><b>Jean-Paul Sartre <span class="muted" style="font-weight:400">(1905 – 1980)</span></b>hlavný predstaviteľ. <em>Múr</em> (poviedka, 1939), <em>S vylúčením verejnosti</em> (dráma, 1943), <em>Hnus</em> (román, aj ako <em>Nevoľnosť</em>), <em>Diabol a Pánboh</em>, filozofia <em>Bytie a ničota</em></li>
+          <li class="rest"><b>Ostatní – stačí meno a dielo</b>A. Camus – <em>Cudzinec</em>, <em>Mor</em> · S. de Beauvoir · A. de Saint-Exupéry – <em>Malý princ</em> · predchodca F. Kafka · Slovensko: L. Lahola – <em>Vtáčí spev</em></li>
         </ul>
         <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
           <ul class="b small">
@@ -939,10 +944,8 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       <div>
         <h4>Predstavitelia</h4>
         <ul class="aut">
-          <li><b>Lawrence Ferlinghetti <span class="muted" style="font-weight:400">(1919 – 2021)</span></b><em>Lunapark mysle</em> (1958, aj <em>Kolotoč v hlave</em>)</li>
-          <li><b>Allen Ginsberg <span class="muted" style="font-weight:400">(1926 – 1997)</span></b><em>Vytie</em> (aj <em>Kvílenie</em>, 1956), <em>Kadiš</em>, <em>Pád Ameriky</em>. Za Vytie súdny proces pre obscénnosť – súd uznal umelecké kvality (precedens). Vyhostili ho z Havany aj z ČSSR („poburoval mládež“), v 60. rokoch duchovný vodca hippies.</li>
-          <li><b>Jack Kerouac</b><em>Na ceste</em> (1957) – kultový román, próza</li>
-          <li><b>Gregory Corso</b>, William S. Burroughs</li>
+          <li class="key"><span class="must">Na písomku · učiteľka</span><b>Lawrence Ferlinghetti <span class="muted" style="font-weight:400">(1919 – 2021)</span></b><em>Lunapark mysle</em> (1958, aj <em>Kolotoč v hlave</em>)</li>
+          <li class="rest"><b>Ostatní – stačí meno a dielo</b>A. Ginsberg – <em>Vytie</em> (<em>Kvílenie</em>), ukážka <em>Amerika</em> s. 101 · J. Kerouac – <em>Na ceste</em> · G. Corso, W. S. Burroughs</li>
         </ul>
         <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
           <ul class="b small">
@@ -1022,8 +1025,8 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       <div>
         <h4>Predstavitelia</h4>
         <ul class="aut">
-          <li><b>John Osborne</b><em>Obzri sa v hneve</em> (1956, dráma) – podľa nej dostala skupina meno</li>
-          <li><b>John Wain</b>, <b>John Braine</b>, Kingsley Amis</li>
+          <li class="key"><span class="must alt">Hlavný autor · podľa učebnice</span><b>John Osborne</b><em>Obzri sa v hneve</em> (1956, dráma) – podľa nej dostala skupina meno</li>
+          <li class="rest"><b>Ostatní – stačí meno a dielo</b>J. Wain, J. Braine, K. Amis</li>
         </ul>
         <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
           <ul class="b small">
@@ -1084,11 +1087,8 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       <div>
         <h4>Predstavitelia</h4>
         <ul class="aut">
-          <li><b>Samuel Beckett <span class="muted" style="font-weight:400">(1906 – 1989)</span></b>Ír, píše po francúzsky, Nobelova cena 1969; lektor na Sorbonne, za vojny v odboji. <em>Čakanie na Godota</em>, <em>Koniec hry</em>, <em>Sem a tam</em>, romány <em>Molloy</em>, <em>Malone umiera</em>, <em>Nepomenovateľný</em></li>
-          <li><b>Eugène Ionesco</b><em>Plešatá speváčka</em>, <em>Stoličky</em>, <em>Nosorožec</em></li>
-          <li><b>Friedrich Dürrenmatt <span class="muted" style="font-weight:400">(v prezentácii)</span></b><em>Návšteva starej dámy</em>, <em>Fyzici</em></li>
-          <li><b>Predchodca</b>Alfred Jarry: <em>Kráľ Ubu</em></li>
-          <li><b>Na Slovensku</b>najhrávanejší S. Mrožek (<em>Tango</em>); P. Karvaš (<em>Absolútny zákaz</em>), Lasica a Satinský, V. Klimáček; Astorka Korzo '90 (V. Havel), Stoka (<em>Záha</em> – Godot na vozíku, 1990)</li>
+          <li class="key"><span class="must">Na písomku · učiteľka</span><b>Samuel Beckett <span class="muted" style="font-weight:400">(1906 – 1989)</span></b>Ír, píše po francúzsky, Nobelova cena 1969; lektor na Sorbonne, za vojny v odboji. <em>Čakanie na Godota</em>, <em>Koniec hry</em>, <em>Sem a tam</em>, romány <em>Molloy</em>, <em>Malone umiera</em>, <em>Nepomenovateľný</em></li>
+          <li class="rest"><b>Ostatní – stačí meno a dielo</b>E. Ionesco – <em>Plešatá speváčka</em> · F. Dürrenmatt – <em>Návšteva starej dámy</em> · predchodca A. Jarry – <em>Kráľ Ubu</em> · na Slovensku S. Mrožek – <em>Tango</em>, P. Karvaš – <em>Absolútny zákaz</em></li>
         </ul>
         <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
           <ul class="b small">
@@ -1159,7 +1159,7 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       <div>
         <h4>Predstaviteľ</h4>
         <ul class="aut">
-          <li><b>Bertolt Brecht <span class="muted" style="font-weight:400">(1898 – 1956)</span></b><em>Matka Guráž a jej deti</em>, <em>Trojgrošová opera</em>, <em>Život Galileiho</em>, <em>Kaukazský kriedový kruh</em></li>
+          <li class="key"><span class="must alt">Hlavný autor · podľa učebnice</span><b>Bertolt Brecht <span class="muted" style="font-weight:400">(1898 – 1956)</span></b><em>Matka Guráž a jej deti</em>, <em>Trojgrošová opera</em>, <em>Život Galileiho</em>, <em>Kaukazský kriedový kruh</em></li>
         </ul>
         <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
           <ul class="b small">
@@ -1206,8 +1206,8 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       <div>
         <h4>Predstavitelia</h4>
         <ul class="aut">
-          <li><b>Alain Robbe-Grillet <span class="muted" style="font-weight:400">(1922 – 2008)</span></b>„pápež nového románu“, spisovateľ, teoretik, režisér. <em>Gumy</em>, <em>Žiarlivosť</em> (1957), <em>Projekt revolúcie v New Yorku</em>; scenár <em>Vlani v Marienbade</em>; film <em>Muž, ktorý klame</em> (1968) nakrútil na Slovensku s J. Kronerom</li>
-          <li><b>Nathalie Sarrautová</b>, <b>Michel Butor</b></li>
+          <li class="key"><span class="must">Na písomku · učiteľka</span><b>Alain Robbe-Grillet <span class="muted" style="font-weight:400">(1922 – 2008)</span></b>„pápež nového románu“, spisovateľ, teoretik, režisér. <em>Gumy</em>, <em>Žiarlivosť</em> (1957), <em>Projekt revolúcie v New Yorku</em>; scenár <em>Vlani v Marienbade</em>; film <em>Muž, ktorý klame</em> (1968) nakrútil na Slovensku s J. Kronerom</li>
+          <li class="rest"><b>Ostatní – stačí meno a dielo</b>N. Sarrautová, M. Butor</li>
         </ul>
         <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
           <ul class="b small">
@@ -1282,7 +1282,7 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       </div>
     </div>
     <div class="work">
-      <h4>Autor a dielo na písomku</h4>
+      <h4>Autor a dielo na písomku</h4><span class="must blk">Na písomku · učiteľka</span>
       <h3>George Orwell: 1984 (1949)</h3>
       <div class="grid2">
         <div>
@@ -1321,12 +1321,7 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       <p><b>7 · Veľký brat:</b> pôsobí ako rodinný, dôverný, ochranný – a zároveň všadeprítomný dozor („Veľký brat ťa sleduje“). Dnes ustálené spojenie pre sledovanie (aj reality show).</p>
       <p><b>9 · Synonymá dobrý – výborný – vynikajúci:</b> nie sú zbytočné, vyjadrujú stupne a odtiene; ich zrušenie ochudobňuje myslenie.</p>
     </div></details>
-    <div class="work">
-      <h4>Druhé dielo z učebnice</h4>
-      <h3>William Golding: Boh múch (1954)</h3>
-      <p class="small"><b>Alegorický román</b>. Po vypuknutí atómovej vojny havaruje lietadlo s anglickými školákmi na pustom ostrove. Chlapci sa pokúsia o poriadok (Ralph, zvolený vodca), no postupne sa z nich pod vedením Jacka stávajú divosi, lovci a vrahovia. Golding paroduje dobrodružný román <i>Koralový ostrov</i>. Alegória krehkosti civilizácie: <b>človek je vo svojej podstate zlý</b> a zlo môže prepuknúť kedykoľvek. Narážky aj na politiku – túžbu vládnuť iným, odmietanie demokracie, šikanovanie slabších.</p>
-      <p class="book"><span class="pg">učebnica s. 132 – 134</span><b>Ukážka z Boha múch</b> – stretnutie chlapcov na ostrove a spory o moc medzi Ralphom a Jackom.</p>
-    </div>
+    <ul class="aut"><li class="rest"><b>Ostatní – stačí meno a dielo</b>W. Golding – <em>Boh múch</em> (ukážka v učebnici s. 132 – 134) · K. Čapek – <em>Vojna s mlokmi</em> · J. Verne · J. R. R. Tolkien – <em>Pán prsteňov</em></li></ul>
     <div class="pitfall"><b class="t">POZOR</b><span><b>Magický realizmus nie je druh fantastickej literatúry</b> – je to samostatný smer. Fantastika vytvára vymyslený svet, magický realizmus vkladá zázraky do reálneho sveta.</span></div>
   </article>
 </section>
@@ -1356,10 +1351,8 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       <div>
         <h4>Predstavitelia</h4>
         <ul class="aut">
-          <li><b>Gabriel García Márquez <span class="muted" style="font-weight:400">(1927 – 2014)</span></b>Kolumbia, novinár a scenárista, Nobelova cena 1982. Rodné mestečko Aracataca je predlohou Maconda. <em>Sto rokov samoty</em> (1967), <em>Kronika vopred ohlásenej smrti</em>, <em>Plukovníkovi nemá kto písať</em>, <em>Láska v čase cholery</em>, <em>Patriarchova jeseň</em>, <em>Generál v labyrinte</em></li>
-          <li><b>Jorge Luis Borges</b>Argentína, poviedky. Treba ho vedieť zaradiť, pracovať budeme len s Márquezom.</li>
-          <li><b>Prvé diela</b>M. Á. Asturias (Guatemala, Nobelova cena), A. Carpentier (Kuba)</li>
-          <li><b>Slovensko</b>P. Jaroš, D. Mitana, D. Dušek, V. Pankovčín (<em>Bude to pekný pohreb</em>)</li>
+          <li class="key"><span class="must">Na písomku · učiteľka</span><b>Gabriel García Márquez <span class="muted" style="font-weight:400">(1927 – 2014)</span></b>Kolumbia, novinár a scenárista, Nobelova cena 1982. Rodné mestečko Aracataca je predlohou Maconda. <em>Sto rokov samoty</em> (1967), <em>Kronika vopred ohlásenej smrti</em>, <em>Plukovníkovi nemá kto písať</em>, <em>Láska v čase cholery</em>, <em>Patriarchova jeseň</em>, <em>Generál v labyrinte</em></li>
+          <li class="rest"><b>Ostatní – stačí meno a dielo</b>J. L. Borges – poviedky · M. Á. Asturias, A. Carpentier – prvé diela · Slovensko: P. Jaroš, D. Mitana, V. Pankovčín – <em>Bude to pekný pohreb</em></li>
         </ul>
         <div class="spot" style="margin-top:14px"><h4>Spoznáš to v ukážke podľa</h4>
           <ul class="b small">
@@ -1437,9 +1430,8 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
       <div>
         <h4>Predstavitelia</h4>
         <ul class="aut">
-          <li><b>Umberto Eco <span class="muted" style="font-weight:400">(Taliansko)</span></b><em>Meno ruže</em> (1980)</li>
-          <li><b>Vladimir Nabokov</b><em>Lolita</em></li>
-          <li><b>Slovensko</b>D. Mitana (<em>Hľadanie strateného autora</em>)</li>
+          <li class="key"><span class="must">Na písomku · učiteľka</span><b>Umberto Eco <span class="muted" style="font-weight:400">(Taliansko)</span></b><em>Meno ruže</em> (1980)</li>
+          <li class="rest"><b>Ostatní – stačí meno a dielo</b>V. Nabokov – <em>Lolita</em> · Slovensko: D. Mitana – <em>Hľadanie strateného autora</em></li>
         </ul>
         <h4>Postmoderné pojmy</h4>
         <ul class="b small">
@@ -1494,8 +1486,8 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
         <h4>Ruskí perzekuovaní autori</h4>
         <p class="small">Autori, ktorí čelili štátnemu tlaku, <b>cenzúre</b>, nútenému <b>exilu</b> a väzneniu v táboroch <b>GULAG</b>. Ich diela vychádzali v <b>samizdate</b> a na Západe.</p>
         <ul class="aut">
-          <li><b>Boris Pasternak</b><em>Doktor Živago</em> – lyrický román o intelektuálovi na pozadí ruskej revolúcie. Bol <b>prinútený odmietnuť Nobelovu cenu (1958)</b>.</li>
-          <li><b>Alexander Solženicyn</b>kronikár sovietskych represálií. <em>Jeden deň Ivana Denisoviča</em>, <em>Súostrovie GULAG</em>, <em>Rakovina</em>, <em>V prvom kruhu</em>, novela <em>Matrionina chalupa</em>. Ruský spisovateľ, publicista, disident.</li>
+          <li class="key"><span class="must">Na písomku · učiteľka</span><b>Alexander Solženicyn</b>kronikár sovietskych represálií. <em>Jeden deň Ivana Denisoviča</em>, <em>Súostrovie GULAG</em>, <em>Rakovina</em>, <em>V prvom kruhu</em>, novela <em>Matrionina chalupa</em>. Ruský spisovateľ, publicista, disident.</li>
+          <li class="rest"><b>Ostatní – stačí meno a dielo</b>B. Pasternak – <em>Doktor Živago</em></li>
         </ul>
         <p class="small"><b>GULAG</b> = <i>Glavnoje upravlenije lagerej</i>, hlavná správa táborov pod NKVD (systém pracovných táborov v ZSSR).</p>
       </div>
@@ -1673,37 +1665,22 @@ html[data-theme="dark"] .tr-src.own b{color:#FF7A6E}
 
 <!-- ===================== 06 ĎALŠÍ AUTORI ===================== -->
 <section class="view" id="v-autori" data-t="Ďalší autori">
-  <div class="sh"><span class="num">07</span><h2>Ďalší autori</h2><p>Americká próza a dráma 20. storočia. Stačí vedieť meno, dielo a jednu vetu. Spoločný menovateľ s ruskými autormi: hľadanie slobody jednotlivca, odmietnutie ideologického diktátu a odhaľovanie povojnovej krízy hodnôt.</p></div>
+  <div class="sh"><span class="num">07</span><h2>Ďalší autori</h2><p>Autori, ktorých učiteľka v zozname nemala. Pri nich <b>stačí vedieť meno a dielo</b>, prípadne kde je ich ukážka v učebnici. Hlavných autorov na písomku nájdeš pri smeroch s červeným štítkom <span class="must" style="margin:0;vertical-align:1px">Na písomku · učiteľka</span>.</p></div>
   <div class="tscroll"><table class="t">
-    <tr><th>Autor</th><th>Dielo</th><th>O čom</th></tr>
-    <tr><td>John Steinbeck</td><td><i>Ovocie hnevu</i> (nový preklad <i>Hrozno hnevu</i>), <i>O myšiach a ľuďoch</i></td><td>sociálno-kritická próza, humánnosť, osudy chudobných migrujúcich roľníkov</td></tr>
-    <tr><td>J. D. Salinger</td><td><i>Kto chytá v žite</i></td><td>kultový román o revolte dospievajúceho Holdena</td></tr>
-    <tr><td>John Updike</td><td><i>Králik, bež</i>, <i>Kentaur</i></td><td>americká stredná trieda, manželstvo, kríza identity, život na predmestí</td></tr>
-    <tr><td>Norman Mailer</td><td><i>Nahí a mŕtvi</i></td><td>psychologický román z bojov v Tichomorí, priekopník reportážneho románu</td></tr>
-    <tr><td>Joseph Heller</td><td><i>Hlava XXII</i></td><td>satiricko-absurdná antimilitaristická próza, kritika vojenskej byrokracie, vojak Yossarian</td></tr>
-    <tr><td>Tennessee Williams</td><td><i>Električka zvaná Túžba</i></td><td>psychologická dráma, ilúzie, osamelosť a drsná realita</td></tr>
-    <tr><td>Truman Capote</td><td><i>Raňajky u Tiffanyho</i></td><td>mondénne postavy (línia revolty zo s. 98)</td></tr>
-    <tr><td>Allen Ginsberg, Jack Kerouac</td><td><i>Vytie (Kvílenie)</i>; <i>Na ceste</i></td><td>bítnici – pozri <a href="#s-beatnici">Beatnici</a></td></tr>
+    <tr><th>Autor</th><th>Dielo</th><th>Ukážka v učebnici</th></tr>
+    <tr><td>John Steinbeck</td><td><i>Ovocie hnevu</i> (nový preklad <i>Hrozno hnevu</i>), <i>O myšiach a ľuďoch</i></td><td class="mono small">—</td></tr>
+    <tr><td>John Updike</td><td><i>Králik, bež</i>, <i>Kentaur</i></td><td class="mono small">—</td></tr>
+    <tr><td>Norman Mailer</td><td><i>Nahí a mŕtvi</i></td><td class="mono small">—</td></tr>
+    <tr><td>Joseph Heller</td><td><i>Hlava XXII</i></td><td class="mono small">—</td></tr>
+    <tr><td>Tennessee Williams</td><td><i>Električka zvaná Túžba</i></td><td class="mono small">—</td></tr>
+    <tr><td>Truman Capote</td><td><i>Raňajky u Tiffanyho</i></td><td class="mono small">—</td></tr>
+    <tr><td>Arthur Miller</td><td><i>Smrť obchodného cestujúceho</i></td><td class="mono small">s. 18 – 22</td></tr>
+    <tr><td>Boris Polevoj</td><td><i>Príbeh ozajstného človeka</i> (socialistický realizmus)</td><td class="mono small">s. 29 – 31</td></tr>
+    <tr><td>Boris Pasternak</td><td><i>Doktor Živago</i></td><td class="mono small">—</td></tr>
+    <tr><td>William Golding</td><td><i>Boh múch</i> (fantastická literatúra)</td><td class="mono small">s. 132 – 134</td></tr>
+    <tr><td>Allen Ginsberg</td><td><i>Vytie (Kvílenie)</i>, báseň <i>Amerika</i> (beatnici)</td><td class="mono small">s. 101</td></tr>
+    <tr><td>Jack Kerouac</td><td><i>Na ceste</i> (beatnici)</td><td class="mono small">—</td></tr>
   </table></div>
-  <h3>Ďalej v učebnici (svet)</h3>
-  <div class="grid2">
-    <div class="panel">
-      <h4>Arthur Miller: Smrť obchodného cestujúceho (1949)</h4>
-      <p class="small"><b>Expresionistická sociálna dráma</b> (pokračovanie realizmu, USA, s. 18 – 22). Obchodný cestujúci <b>Willy Loman</b> verí v <b>americký sen</b>, no v šesťdesiatke je na dne: prepustia ho, synovia Biff a Happy nesplnili jeho nádeje. Spáchá samovraždu (predstieraná autonehoda), aby Biff dostal poistku. Voľne radené obrazy, viac časových rovín, <b>flashbacky</b> ako filmový strih, vplyv Freuda. Myšlienka: ľudia sú zodpovední jeden za druhého.</p>
-    </div>
-    <div class="panel">
-      <h4>William Golding: Boh múch (1954)</h4>
-      <p class="small"><b>Alegorický román</b> (fantastická literatúra, s. 131 – 134). Chlapci po havárii lietadla na ostrove zdivejú – alegória krehkosti civilizácie a zla v človeku. Viac pri <a href="#s-fantasticka">fantastickej literatúre</a>.</p>
-    </div>
-    <div class="panel">
-      <h4>Boris Polevoj: Príbeh ozajstného človeka (1947)</h4>
-      <p class="small"><b>Vojnový román socialistického realizmu</b> (s. 29 – 31). Sovietsky pilot Alexej prežije zostrelenie, stratí nohy a vráti sa k lietaniu – heroizácia, pátos, kladný hrdina. Protiklad k Hellerovej kritike vojny.</p>
-    </div>
-    <div class="panel">
-      <h4>Boris Pasternak: Doktor Živago</h4>
-      <p class="small">Lyrický román o intelektuálovi v ruskej revolúcii, vyšiel na Západe. Pasternak musel v roku 1958 <b>odmietnuť Nobelovu cenu</b>.</p>
-    </div>
-  </div>
 </section>
 
 <!-- ===================== 07 POJMY ===================== -->
@@ -1938,7 +1915,7 @@ const OPEN = [
   {"c":"Smery","q":"Kde mal byť podľa Pablovho „žartu“ v Sartrovom Múre ukrytý Ramón Gris?","a":["cintorin","na cintorine","cintorine"],"s":"na cintoríne","e":"Pablo chcel vyšetrovateľov oklamať a povedal, že Gris je na cintoríne. Gris sa tam medzitým naozaj skryl, chytili ho a Pablo prežil – vrchol absurdity."},
   {"c":"Smery","q":"Doplň Sartrovu vetu: „Peklo, to sú …“","a":["ti druhi","druhi"],"s":"tí druhí","e":"Veta z Sartrovej drámy S vylúčením verejnosti: v pekle netreba katov, ľudia sa trápia navzájom pohľadmi a súdmi."},
   {"c":"Smery","q":"Ako sa volá zbierka Lawrencea Ferlinghettiho?","a":["lunapark mysle","kolotoc v hlave"],"s":"Lunapark mysle (aj Kolotoč v hlave)","e":"Lunapark mysle (1958), v inom preklade Kolotoč v hlave. V učebnici je ukážka 10 s refrénom „Svet je úžasné miesto“."},
-  {"c":"Smery","q":"Za ktorú poému bol Allen Ginsberg súdený pre obscénnosť?","a":["vytie","kvilenie"],"s":"Vytie (Kvílenie)","e":"Za Vytie (Kvílenie) žalovali v roku 1957 vydavateľa Ferlinghettiho pre obscénnosť. Súd uznal umelecké kvality básne."},
+  {"c":"Smery","q":"Kto napísal poému Vytie (Kvílenie)? (priezvisko)","a":["ginsberg","allen ginsberg"],"s":"Allen Ginsberg","e":"Ginsberg je beatnik. Ferlinghetti Vytie len vydal, jeho dielo je Lunapark mysle."},
   {"c":"Smery","q":"Ako sa volá kultový bítnický román Jacka Kerouaca?","a":["na ceste"],"s":"Na ceste","e":"Na ceste (1957) – Kerouacov román o putovaní naprieč Amerikou, „biblia“ beat generation."},
   {"c":"Smery","q":"Rytmus ktorej hudby napodobňuje bítnická poézia?","a":["dzez","jazz","dzezu","jazzu"],"s":"džez","e":"Džez: beatnici recitovali v džezových kluboch, verš improvizuje a opakuje refrén ako hudobnú tému."},
   {"c":"Smery","q":"Ktoré hnutie mladých nadviazalo v 60. rokoch na bítnikov?","a":["hippies","hippie","hipis","hippis"],"s":"hippies","e":"Hippies („deti kvetov“) v 60. rokoch nadviazali na beatnikov: pacifizmus (Kvety, nie zbrane!), odpor ku konzumu."},
@@ -1975,7 +1952,7 @@ const OPEN = [
   {"c":"Pojmy","q":"Ako sa volá stredný epický žáner s jedným dejovým radom (Jeden deň Ivana Denisoviča)?","a":["novela"],"s":"novela","e":"Novela – kratšia ako román, jeden dejový rad, výsek zo života, často prekvapivé rozuzlenie."},
   {"c":"Pojmy","q":"Ako sa volá román s veľkou epickou šírkou cez viac generácií (Sto rokov samoty)?","a":["roman kronika","roman-kronika","kronika"],"s":"román-kronika","e":"Román-kronika – epická šírka, veľa postáv a generácií, napr. Sto rokov samoty."},
   {"c":"Pojmy","q":"Ako sa volá umelecký prostriedok, keď osud dvoch tulákov zastupuje celé ľudstvo?","a":["synekdocha"],"s":"synekdocha","e":"Synekdocha – časť (dvaja tuláci) zastupuje celok (celé ľudstvo)."}
-]
+];
 
 // Pojmy: [pojem, vysvetlenie, príklad]
 const GLOSS = [
@@ -2168,7 +2145,6 @@ const QUIZ = [
   {"l":1,"c":"Smery","q":"Aký rozprávač je typický pre nový román?","o":["Oko kamery – objektívny, nevidí do vnútra postáv","Vševediaci rozprávač, ktorý komentuje","Nespoľahlivý rozprávač v 1. osobe so slangom","Rozprávač, ktorý oslovuje divákov"],"e":"Rozprávač nového románu je ako kamera: vidí a presne opisuje len to, čo je pred ním (predmety, polohy, vzdialenosti), ale nevidí do myslí postáv. Vševediaci rozprávač je typický pre realizmus, slangový rozprávač v 1. osobe pre Salingera a rozprávač oslovujúci divákov pre epické divadlo."},
   {"l":1,"c":"Smery","q":"Čo znamená francúzske slovo „jalousie“ v názve Robbe-Grilletovho románu?","o":["Žiarlivosť aj žalúzia","Žiarlivosť aj zrkadlo","Okno aj oko","Manželka aj milenka"],"e":"Francúzske slovo jalousie znamená žiarlivosť aj žalúzia (roleta). Žiarlivý manžel pozoruje cez žalúzie svoju ženu A. a Francka, takže názov románu Žiarlivosť je dvojznačný."},
   {"l":1,"c":"Smery","q":"Čo je antiutópia?","o":["Obraz totalitnej, neslobodnej spoločnosti","Obraz ideálnej spoločnosti","Román bez deja","Príbeh s motívom cesty"],"e":"Antiutópia (dystópia) je opak utópie: namiesto ideálnej spoločnosti ukazuje desivú budúcnosť, totalitný štát, ktorý sleduje a ovláda ľudí. Typické príklady sú Orwellovo 1984 a Zvieracia farma."},
-  {"l":2,"c":"Smery","q":"Na čo je alegóriou Čapkova Vojna s mlokmi?","o":["Na nacizmus a Hitlerovu expanziu","Na studenú vojnu","Na komunizmus v ZSSR","Na americký konzum"],"e":"Vo Vojne s mlokmi (1936) Karel Čapek opisuje mloky, ktoré si podobne ako nacisti zaberajú „životný priestor“ a ohrozujú ľudstvo. Kniha je teda alegória fašizmu a Hitlerovej expanzie pred vojnou, nie studenej vojny."},
   {"l":1,"c":"Smery","q":"Čo robí v 1984 Ministerstvo pravdy?","o":["Prepisuje históriu – cenzúra a propaganda","Vedie vojnu","Mučí väzňov","Riadi hospodárstvo"],"e":"Ministerstvo pravdy v Orwellovom 1984 prepisuje staré noviny a históriu, aby sa zhodovali s aktuálnou propagandou strany – presne tam pracuje Winston. Väzňov mučí Ministerstvo lásky, vojnu vedie Ministerstvo mieru."},
   {"l":1,"c":"Smery","q":"Čím zlomia Winstona v Miestnosti 101 v Orwellovom románe 1984?","o":["Potkanmi","Ohňom","Hladom","Výškou"],"e":"V Miestnosti 101 čaká na každého to, čoho sa najviac bojí. Winston sa bojí potkanov, a keď mu klietku s nimi priložia k tvári, zradí Júliu. Na konci románu už „miluje Veľkého brata“."},
   {"l":1,"c":"Smery","q":"Odkiaľ pochádza magický realizmus?","o":["Z Latinskej Ameriky","Z Talianska","Z USA","Zo Španielska"],"e":"Magický realizmus vznikol v Latinskej Amerike: Asturias (Guatemala), Márquez (Kolumbia), Borges (Argentína). Spája realitu s mýtmi, legendami a povrami tohto kraja."},
@@ -2180,7 +2156,7 @@ const QUIZ = [
   {"l":2,"c":"Smery","q":"Prečo mohol Jeden deň Ivana Denisoviča v roku 1962 vyjsť?","o":["Chruščov odhalil Stalinov kult osobnosti (odmäk)","Solženicyn už žil v USA","Vyšiel tajne v samizdate","Cenzúra si ho nevšimla"],"e":"Po Stalinovej smrti Chruščov v roku 1956 odsúdil jeho kult osobnosti a nastal „odmäk“. Novela o gulagu preto smela v roku 1962 vyjsť v časopise Novyj mir, čo bola politická senzácia. Neskôr Solženicyna opäť zakázali."},
   {"l":2,"c":"Smery","q":"Prečo dostal Ivan Denisovič Šuchov (Jeden deň Ivana Denisoviča) 10 rokov tábora?","o":["Utiekol z nemeckého zajatia a obvinili ho, že je špión","Kritizoval Stalina v listoch","Ukradol jedlo","Odmietol vstúpiť do strany"],"e":"Šuchov padol za vojny do nemeckého zajatia a utiekol z neho. Doma ho obvinili, že sa vrátil ako nemecký špión, a dostal 10 rokov. Bol nevinný – presne ako mnohí väzni gulagu. Kritické listy o Stalinovi sú dôvod zatknutia samotného Solženicyna."},
   {"l":1,"c":"Smery","q":"Čo znamená GULAG?","o":["Hlavná správa táborov – systém pracovných táborov v ZSSR","Tajná polícia v NDR","Sovietsky literárny časopis","Zakázaná literatúra"],"e":"GULAG je skratka z ruského Glavnoje upravlenije lagerej – Hlavná správa táborov. Označuje sieť sovietskych pracovných táborov, kam posielali aj nevinných ľudí na nútené práce (napr. Solženicyn, Šuchov)."},
-  {"l":2,"c":"Smery","q":"Ktorý ruský autor musel v roku 1958 odmietnuť Nobelovu cenu?","o":["Boris Pasternak","Alexander Solženicyn","George Orwell","Michail Bulgakov"],"e":"Boris Pasternak dostal Nobelovu cenu v roku 1958 za román Doktor Živago. Režim ho prinútil cenu odmietnuť, inak by ho vyhostili. Solženicyn dostal cenu v roku 1970 a na odovzdávanie nesmel vycestovať."},
+  {"l":2,"c":"Smery","q":"Ktorý ruský autor napísal román Doktor Živago?","o":["Boris Pasternak","Alexander Solženicyn","Michail Bulgakov","Boris Polevoj"],"e":"Doktora Živaga napísal Boris Pasternak. Pri ňom stačí vedieť meno a dielo. Solženicyn napísal Jeden deň Ivana Denisoviča, Polevoj Príbeh ozajstného človeka."},
   {"l":1,"c":"Salinger","q":"Aký je rozprávač v Salingerovom románe Kto chytá v žite?","o":["1. osoba, nespoľahlivý (Holden)","Oko kamery","Vševediaci v 3. osobe","Phoebe"],"e":"Rozpráva sám Holden v 1. osobe, slangom a veľmi subjektívne – preháňa, protirečí si, ľudí súdi. Preto je nespoľahlivý rozprávač: čitateľ mu nemôže veriť všetko a musí si domýšľať."},
   {"l":1,"c":"Salinger","q":"Aká je kompozícia románu Kto chytá v žite?","o":["Retrospektívna – Holden rozpráva zo sanatória","Chronologická v 3. osobe","Cyklická ako Godot","Rámcová z pohľadu D. B."],"e":"Holden rozpráva s ročným odstupom zo sanatória v Kalifornii o dňoch pred minulými Vianocami. Ide teda o retrospektívu – spätný pohľad, nie o chronologické rozprávanie v 3. osobe."},
   {"l":1,"c":"Salinger","q":"Ako sa volá škola, z ktorej Holdena v románe Kto chytá v žite vyhodili?","o":["Pencey Prep","Edmont","Cornish","Elkton Hills"],"e":"Holdena vyhodia zo súkromnej školy Pencey Prep v Pensylvánii, lebo prepadol zo štyroch predmetov. Edmont je hotel v New Yorku, kde sa ubytuje, a Elkton Hills jeho predchádzajúca škola."},
@@ -2199,10 +2175,9 @@ const QUIZ = [
   {"l":2,"c":"Smery","q":"Čím sa absurdná dráma podľa učebnice líši od existencializmu?","o":["Zbavila sa aj tradičnej formy (dej, dialóg, kompozícia)","Nehovorí o absurdite","Vznikla v ZSSR","Je vždy optimistická"],"e":"Obe hovoria o absurdite a zmysle života. Existencialisti (Sartre) však písali v tradičnej forme s dejom a dialógmi. Absurdná dráma rozbila aj formu: nemá dej, repliky na seba nenadväzujú (antidialóg) a kompozícia je cyklická."},
   {"l":2,"c":"Smery","q":"Ako slovenský preklad 1984 nazýva Myšlienkovú políciu?","o":["Ideopolícia","Ministerstvo lásky","Bratstvo","Veľký brat"],"e":"V slovenskom preklade 1984 sa Myšlienková polícia volá ideopolícia a myšlienkový zločin ideozločin. Ministerstvo lásky mučí väzňov, Bratstvo je tajný odboj a Veľký brat vodca strany."},
   {"l":2,"c":"Smery","q":"O čom rozpráva Syme v ukážke z 1984?","o":["O slovníku newspeaku, ktorý slová ničí","O svojej láske k Júlii","O Goldsteinovej knihe","O vojne s Euráziou"],"e":"V ukážke z učebnice Syme nadšene opisuje, ako pracuje na 11. vydaní slovníka newspeaku: slová nevytvára, ale ničí. Čím menej slov, tým menej sa dá myslieť – až myšlienkový zločin nebude možné vysloviť."},
-  {"l":2,"c":"Smery","q":"Čo je alegóriou v Goldingovom románe Boh múch?","o":["Zdivenie chlapcov na ostrove = krehkosť civilizácie a zlo v človeku","Let na Mesiac","Život v sovietskom tábore","Hľadanie Aristotelovej knihy"],"e":"V Goldingovom Bohovi múch (1954) chlapci po havárii na pustom ostrove postupne divejú, až zabíjajú. Je to alegória: civilizácia je len tenká vrstva a zlo je v každom človeku. Golding tým paroduje optimistický dobrodružný román Koralový ostrov."},
-  {"l":2,"c":"Smery","q":"Ktorý autor napísal prvé diela magického realizmu?","o":["Miguel Ángel Asturias","Umberto Eco","Alain Robbe-Grillet","Allen Ginsberg"],"e":"Za otca magického realizmu sa považuje Guatemalčan Miguel Ángel Asturias (Nobelova cena 1967). Po ňom prišli Carpentier, Márquez a Borges. Eco je postmodernista, Robbe-Grillet autor nového románu, Ginsberg beatnik."},
+  {"l":2,"c":"Smery","q":"Kto napísal román Boh múch?","o":["William Golding","George Orwell","Umberto Eco","Arthur Miller"],"e":"Boh múch napísal William Golding (ukážka v učebnici s. 132 – 134). Patrí k fantastickej literatúre, hlavný autor tohto smeru na písomku je však Orwell (1984)."},
   {"l":1,"c":"Smery","q":"Kto je vrahom v Ecovom románe Meno ruže?","o":["Slepý knihovník Jorge","Viliam z Baskervillu","Inkvizítor","Adso"],"e":"Vrahom je slepý knihovník Jorge z Burgosu. Napustil jedom stránky jedinej Aristotelovej knihy o smiechu (2. časť Poetiky), lebo smiech považoval za nebezpečný pre vieru. Kto knihu listoval a olizoval si prsty, zomrel."},
-  {"l":2,"c":"Smery","q":"Prečo sa v USA konal súdny proces s Ginsbergovou poémou Vytie (Kvílenie)?","o":["Za údajnú obscénnosť poémy Vytie","Za vlastizradu","Za užívanie drog","Za protest proti Vietnamu"],"e":"V roku 1957 obvinili vydavateľa Lawrencea Ferlinghettiho, že Vytím šíri obscénnu literatúru. Súd rozhodol, že báseň má umeleckú hodnotu a nie je obscénna. Tento precedens pomohol aj iným zakazovaným knihám v USA."},
+  {"l":2,"c":"Smery","q":"Kto napísal poému Vytie (Kvílenie)?","o":["Allen Ginsberg","Lawrence Ferlinghetti","Jack Kerouac","John Osborne"],"e":"Vytie (Kvílenie) napísal Allen Ginsberg. Ferlinghetti ho iba vydal – jeho dielo je Lunapark mysle. Kerouac napísal Na ceste, Osborne Obzri sa v hneve."},
   {"l":2,"c":"Smery","q":"Kam bol Solženicyn v roku 1974 násilne odsunutý?","o":["Do západného Nemecka","Na Sibír","Do Francúzska","Do Kazachstanu"],"e":"V roku 1974 Solženicyna zatkli, zbavili občianstva a násilne vyhostili do západného Nemecka. Potom žil vo Švajčiarsku a v USA a do Ruska sa vrátil v roku 1994."},
   {"l":2,"c":"Salinger","q":"S akým odstupom Holden v románe Kto chytá v žite rozpráva svoj príbeh?","o":["Asi s ročným odstupom (retrospektíva)","Hneď v ten istý deň","Ako starý muž","Rozpráva to Phoebe v prítomnom čase"],"e":"Holden rozpráva asi s ročným odstupom zo sanatória, kde sa lieči po zrútení. Hovorí o dňoch okolo minulých Vianoc – je to retrospektíva."},
   {"l":1,"c":"Pojmy","q":"Dvaja tuláci v Godotovi zastupujú celé ľudstvo. Ako sa volá tento prostriedok?","o":["Synekdocha","Hyperbola","Irónia","Alúzia"],"e":"Synekdocha = časť zastupuje celok. Osud dvoch tulákov (časť) zastupuje osud celého ľudstva (celok). Hyperbola je zveličenie, irónia opak toho, čo sa myslí, a alúzia narážka na iné dielo."},
@@ -2213,7 +2188,7 @@ const QUIZ = [
   {"l":1,"c":"Pojmy","q":"Z čoho vzniká irónia?","o":["Z kontrastu medzi tým, čo sa hovorí, a tým, čo sa myslí","Z preháňania","Z opakovania tej istej vety","Z pomenovania časti namiesto celku"],"e":"Irónia vzniká z kontrastu medzi tým, čo sa hovorí, a tým, čo sa naozaj myslí. Ferlinghetti opakuje „Svet je úžasné miesto“, ale vymenúva vojnu, hlad a bombu – myslí opak. Preháňanie je hyperbola, časť namiesto celku synekdocha."},
   {"l":2,"c":"Pojmy","q":"Aký je rozdiel medzi pastišom a persiflážou?","o":["Persifláž napodobňuje s úmyslom parodovať","Pastiš je vždy vtipný, persifláž nie","Persifláž je prepisovanie vlastného textu","Nie je medzi nimi rozdiel"],"e":"Pastiš je napodobenina štýlu iného autora (bez výsmechu). Persifláž je pastiš, ktorý napodobňuje preto, aby zosmiešnil. Obe sú typické pre postmodernu."},
   {"l":2,"c":"Pojmy","q":"Ako sa volá vložený samostatný príbeh vnútri hlavného rozprávania?","o":["Príbeh v príbehu","Retrospektíva","Palimpsest","Refrén"],"e":"Príbeh v príbehu je samostatný vložený príbeh vnútri hlavného rozprávania. V Sto rokoch samoty je to napríklad príbeh chlapca s prasacím chvostom. Retrospektíva je spätný pohľad, refrén opakovaný verš."}
-]
+];
 
 /* ================= LOGIKA ================= */
 const $ = (s, r = document) => r.querySelector(s);
