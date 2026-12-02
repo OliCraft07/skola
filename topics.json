@@ -150,6 +150,47 @@
         "učebnica",
         "ukážky"
       ]
+    },
+    {
+      "title": "CCNA 3",
+      "subject": "Siete",
+      "kind": "Poznámky · Cisco NetAcad ENSA v7",
+      "desc": "Poznámky ku všetkým 14 modulom tretej časti CCNA, pridávané postupne. Hotový je modul 12 – riešenie problémov v sieti: dokumentácia, 7 krokov, metódy, nástroje, syslog, príznaky na vrstvách a 8 krokov IP konektivity.",
+      "url": "siete/ccna3/index.html",
+      "tags": [
+        "CCNA",
+        "CCNA 3",
+        "ENSA",
+        "Cisco",
+        "NetAcad",
+        "siete",
+        "poznámky",
+        "modul 12",
+        "network troubleshooting",
+        "riešenie problémov",
+        "troubleshooting",
+        "baseline",
+        "dokumentácia siete",
+        "bottom-up",
+        "top-down",
+        "divide-and-conquer",
+        "syslog",
+        "Wireshark",
+        "TDR",
+        "OTDR",
+        "ACL",
+        "NAT",
+        "duplex mismatch",
+        "VLAN",
+        "default gateway",
+        "ARP",
+        "traceroute",
+        "ping",
+        "OSPF",
+        "WAN",
+        "VPN",
+        "QoS"
+      ]
     }
   ]
 }

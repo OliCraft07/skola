@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="sk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f5">
+<title>CCNA 3 · Modul 12 · Riešenie problémov v sieti</title>
+<script>
+(function () { var t = null; try { t = localStorage.getItem('ccna3:theme'); } catch (e) {}
+  if (t === 'dark') document.documentElement.dataset.theme = 'dark'; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Poznámky z CCNA – vzhľad ako sieťová dokumentácia: mriežka, monospace na príkazy, farba podľa vrstvy OSI. */
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef1f0; --ink:#14201d; --soft:#4f5d59; --line:#d8dfdc;
+  --acc:#0b7a75; --acc-ink:#ffffff; --acc-soft:#dcefed; --warn:#b4540a; --warn-soft:#fbeadb; --ok:#2f7d32;
+  --code-bg:#14201d; --code-ink:#d9f2ec; --code-dim:#7fa39a; --code-prompt:#5ee0c8;
+  --l1:#c2410c; --l2:#b45309; --l3:#1d6fb8; --l4:#7c3aed; --l7:#0f766e;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0d1312; --surface:#141c1a; --surface2:#1a2422; --ink:#e3ebe8; --soft:#93a5a0; --line:#2a3634;
+  --acc:#3cc7b4; --acc-ink:#062420; --acc-soft:#123430; --warn:#f0a35e; --warn-soft:#3a2614; --ok:#7cc47f;
+  --code-bg:#070b0a; --code-ink:#d9f2ec; --code-dim:#6d8c85;
+  --l1:#fb923c; --l2:#fbbf24; --l3:#60a5fa; --l4:#a78bfa; --l7:#2dd4bf;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--sans);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:fixed}
+html[data-theme="dark"] body{background-image:linear-gradient(#18211f 1px,transparent 1px),linear-gradient(90deg,#18211f 1px,transparent 1px)}
+button{font:inherit;color:inherit}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* horná lišta */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px)) 0}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.back:hover{color:var(--acc)}
+.crumb{flex:1;min-width:0;font:600 14px/1.2 var(--mono);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink)}
+.iconbtn{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn svg{width:18px;height:18px}
+.tabs{max-width:980px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px max(16px,env(safe-area-inset-left,0px)) 0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 12px 10px;border-bottom:2px solid transparent;color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
+.tabs a small{font:500 12px var(--mono);opacity:.75}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--acc);border-color:var(--acc);font-weight:600}
+
+/* obsah */
+main{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 110px}
+.screen{display:none}
+.screen.on{display:block;animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.eyebrow{font:600 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+h1{margin:0 0 10px;font:700 clamp(1.8rem,5.4vw,2.7rem)/1.08 var(--sans);letter-spacing:-.025em;text-wrap:balance}
+h2{margin:38px 0 12px;font:700 1.35rem/1.25 var(--sans);letter-spacing:-.015em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .num{font:600 .8rem var(--mono);color:var(--acc);background:var(--acc-soft);padding:3px 7px;border-radius:5px}
+h3{margin:22px 0 8px;font:600 1.08rem/1.3 var(--sans)}
+.lead{font-size:1.08rem;color:var(--soft);max-width:68ch;margin:0 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:72ch}
+li{margin:4px 0}
+li::marker{color:var(--acc)}
+strong{font-weight:600}
+code,.c{font:500 .9em var(--mono);background:var(--surface2);border:1px solid var(--line);padding:1px 5px;border-radius:4px;white-space:nowrap}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:14px 0}
+.grid .card{margin:0}
+.card h3:first-child,.card h4:first-child{margin-top:0}
+.card h4{margin:0 0 6px;font:600 1rem/1.3 var(--sans)}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.tag{display:inline-block;font:600 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:4px 7px;border-radius:4px;background:var(--surface2);color:var(--soft);border:1px solid var(--line)}
+
+.note{border-left:3px solid var(--acc);background:var(--acc-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;max-width:76ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note b:first-child{display:block;font:600 12.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;color:var(--acc)}
+.note.warn b:first-child{color:var(--warn)}
+.note p:last-child{margin-bottom:0}
+
+/* terminál */
+pre.term{background:var(--code-bg);color:var(--code-ink);font:500 14px/1.6 var(--mono);padding:14px 16px;border-radius:10px;overflow-x:auto;margin:12px 0;max-width:100%}
+pre.term .p{color:var(--code-prompt)}
+pre.term .d{color:var(--code-dim)}
+pre.term .bad{color:#ff8a7a}
+pre.term .good{color:#8de08f}
+
+/* tabuľky */
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12.5px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--soft);background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+
+/* 7 krokov */
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0;max-width:none}
+.steps>li{counter-increment:s;position:relative;padding:14px 16px 14px 62px;margin:0 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:13px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);font:700 15px var(--mono)}
+.steps>li b.t{display:block;font-size:1.03rem;margin-bottom:2px}
+.steps>li p{margin:0;color:var(--soft)}
+.steps>li.loop{border-color:var(--warn)}
+.steps>li.loop::before{background:var(--warn)}
+
+/* metódy */
+.meth{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:14px 0}
+.m{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.m .dir{font:600 12px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.m h4{margin:4px 0 6px;font:600 1.05rem/1.3 var(--sans)}
+.m p{margin:0 0 6px;font-size:15px}
+.m .pm{display:grid;gap:3px;font-size:14px;color:var(--soft)}
+.m .pm span::before{font-family:var(--mono);font-weight:700;margin-right:6px}
+.m .pm .plus::before{content:"+";color:var(--ok)}
+.m .pm .minus::before{content:"−";color:var(--warn)}
+
+/* OSI zásobník */
+.osi{display:grid;gap:8px;margin:16px 0}
+.layer{display:grid;grid-template-columns:120px 1fr;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--lc);border-radius:10px;overflow:hidden}
+.layer>button{all:unset;cursor:pointer;display:contents}
+.layer .lh{padding:14px 14px;background:color-mix(in srgb,var(--lc) 12%,var(--surface));display:flex;flex-direction:column;justify-content:center;gap:2px}
+.layer .lh b{font:700 1.5rem/1 var(--mono);color:var(--lc)}
+.layer .lh span{font-size:13px;color:var(--soft);font-weight:500;line-height:1.25}
+.layer .lb{padding:14px 18px}
+.layer .lb h4{margin:0 0 4px;font:600 1.05rem var(--sans)}
+.layer .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin-top:8px}
+.layer .cols h5{margin:0 0 4px;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.layer .cols ul{margin:0;padding-left:18px;font-size:15px}
+.layer .cols li::marker{color:var(--lc)}
+@media (max-width:640px){.layer{grid-template-columns:1fr}.layer .lh{flex-direction:row;align-items:baseline;gap:10px}.layer .cols{grid-template-columns:1fr}}
+
+/* syslog úrovne */
+.sev{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px 0}
+.sev div{border-radius:8px;padding:10px 6px;text-align:center;color:#fff;background:hsl(calc(var(--i) * 26) 70% 44%)}
+.sev b{display:block;font:700 1.35rem/1 var(--mono)}
+.sev span{display:block;font-size:12px;font-weight:600;margin-top:4px;word-break:break-word}
+.sev-scale{display:flex;justify-content:space-between;font:500 12.5px var(--mono);color:var(--soft);margin-top:-6px}
+@media (max-width:640px){.sev{grid-template-columns:repeat(4,1fr)}}
+
+/* 8 krokov IP konektivity */
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;counter-reset:f}
+.flow a{counter-increment:f;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:14.5px;font-weight:500}
+.flow a::before{content:counter(f);font:700 12px var(--mono);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc)}
+.flow a:hover{border-color:var(--acc)}
+.ipstep{scroll-margin-top:120px}
+
+/* úvod: rozcestník */
+.toc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:20px 0}
+.toc a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.toc a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.toc .k{font:600 12.5px var(--mono);color:var(--acc)}
+.toc h3{margin:4px 0 4px;font-size:1.08rem}
+.toc p{margin:0;color:var(--soft);font-size:14.5px}
+
+/* príkazy: hľadanie */
+.find{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.find input{flex:1;min-width:220px;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font:500 15px var(--mono);color:var(--ink)}
+.find input:focus{outline:0;border-color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:14px;font-weight:500;color:var(--soft)}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+#cmdTable td:first-child code{font-weight:600}
+.where{font:600 11.5px var(--mono);text-transform:uppercase;color:var(--soft)}
+.nores{padding:16px;color:var(--soft)}
+
+/* ťahák */
+.cheat{columns:2 320px;column-gap:18px}
+.cheat .card{break-inside:avoid;margin:0 0 14px}
+.cheat h4{color:var(--acc)}
+.cheat ul{font-size:15px}
+
+/* spodná navigácia */
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--ink);max-width:48%}
+.pager a small{font:500 12px var(--mono);color:var(--soft)}
+.pager a:hover{border-color:var(--acc)}
+.pager .nx{margin-left:auto;text-align:right}
+.src{margin-top:24px;font-size:13px;color:var(--soft)}
+.src a{color:var(--soft)}
+
+@media (max-width:640px){
+  td code{white-space:normal;overflow-wrap:anywhere}
+  table{font-size:14.5px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  main{padding-top:20px}
+  .card{padding:15px 16px}
+  th,td{padding:9px 11px}
+  .steps>li{padding-left:56px}
+}
+@media print{
+  .bar,.pager,.find{display:none!important}
+  .screen{display:block!important;break-before:page}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="back" href="index.html">← CCNA 3</a>
+    <span class="crumb"><b>CCNA 3 · M12</b> · Network Troubleshooting</span>
+    <button class="iconbtn" type="button" id="themeBtn" aria-label="Prepnúť svetlý / tmavý režim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="themeIco"></svg></button>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Kapitoly">
+    <a href="#uvod">Úvod</a>
+    <a href="#dokumentacia"><small>12.1</small>Dokumentácia</a>
+    <a href="#proces"><small>12.2</small>Postup</a>
+    <a href="#nastroje"><small>12.3</small>Nástroje</a>
+    <a href="#vrstvy"><small>12.4</small>Príznaky podľa vrstiev</a>
+    <a href="#konektivita"><small>12.5</small>IP konektivita</a>
+    <a href="#prikazy">Príkazy</a>
+    <a href="#tahak">Ťahák</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ ÚVOD ============ -->
+<section class="screen" id="s-uvod" data-title="Úvod">
+  <p class="eyebrow">CCNA 3 · ENSA v7 · Modul 12</p>
+  <h1>Riešenie problémov v sieti</h1>
+  <p class="lead">Poznámky k modulu Network Troubleshooting: ako sieť zdokumentovať, akým postupom hľadať chybu, aké nástroje na to sú, aké príznaky má problém na každej vrstve a ako krok po kroku overiť, prečo jeden počítač nevie dosiahnuť server.</p>
+
+  <div class="toc">
+    <a href="#dokumentacia"><span class="k">12.1</span><h3>Dokumentácia siete</h3><p>Topológie, záznamy o zariadeniach, baseline a ako ju zmerať.</p></a>
+    <a href="#proces"><span class="k">12.2</span><h3>Postup riešenia</h3><p>7 krokov, otázky na používateľa a 7 metód (bottom-up, top-down…).</p></a>
+    <a href="#nastroje"><span class="k">12.3</span><h3>Nástroje</h3><p>Softvér, Wireshark, hardvérové testery a syslog s 8 úrovňami.</p></a>
+    <a href="#vrstvy"><span class="k">12.4</span><h3>Príznaky a príčiny</h3><p>Čo sa pokazí na L1, L2, L3, L4 (ACL, NAT) a L7.</p></a>
+    <a href="#konektivita"><span class="k">12.5</span><h3>IP konektivita</h3><p>8 krokov od kábla po DNS, s príkazmi a príkladmi opráv.</p></a>
+    <a href="#prikazy"><span class="k">Prehľad</span><h3>Všetky príkazy</h3><p>Jedna tabuľka s hľadaním: kde príkaz spustiť a čo ukáže.</p></a>
+    <a href="#tahak"><span class="k">Na koniec</span><h3>Ťahák</h3><p>Celý modul v krátkych bodoch.</p></a>
+  </div>
+
+  <div class="note"><b>Hlavná myšlienka</b><p>Riešiť problém „na skúšku“ je pomalé a nespoľahlivé. Modul učí <strong>štruktúrovaný postup</strong>: mať aktuálnu dokumentáciu a baseline, ísť po krokoch podľa vrstiev OSI a každý krok si zapísať.</p></div>
+</section>
+
+<!-- ============ 12.1 ============ -->
+<section class="screen" id="s-dokumentacia" data-title="12.1 Dokumentácia">
+  <p class="eyebrow">12.1</p>
+  <h1>Dokumentácia siete</h1>
+  <p class="lead">Bez dokumentácie nevieš, ako má sieť vyzerať, keď funguje, a teda ani to, čo sa zmenilo, keď nefunguje.</p>
+
+  <h2><span class="num">12.1.1</span>Z čoho sa skladá</h2>
+  <div class="grid">
+    <div class="card"><h4>Topologické diagramy</h4><p>Fyzická a logická mapa siete.</p></div>
+    <div class="card"><h4>Dokumentácia zariadení</h4><p>Záznam o každom routeri, switchi a koncovom zariadení.</p></div>
+    <div class="card"><h4>Baseline výkonu</h4><p>Namerané „normálne“ hodnoty, s ktorými porovnávaš.</p></div>
+  </div>
+  <div class="note"><b>Kde ju mať</b><p>Na jednom mieste (napr. na serveri), chránenú pred neoprávneným prístupom, a k tomu <strong>zálohu na inom mieste</strong>, aby bola dostupná aj vtedy, keď server nefunguje.</p></div>
+
+  <h2><span class="num">12.1.2</span>Topologické diagramy</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Fyzická</span><h4 style="margin-top:8px">Ako je to zapojené</h4><ul><li>názvy zariadení</li><li>kde fyzicky sú (budova, rack)</li><li>rozhrania a porty</li><li>typy káblov</li></ul></div>
+    <div class="card"><span class="tag">Logická IPv4</span><h4 style="margin-top:8px">Ako tečú dáta</h4><ul><li>identifikátory zariadení</li><li>IP adresy a prefixy</li><li>identifikátory rozhraní</li><li>smerovacie protokoly, statické cesty</li><li>L2 info: VLAN, trunky, EtherChannel</li></ul></div>
+    <div class="card"><span class="tag">Logická IPv6</span><h4 style="margin-top:8px">Zvlášť</h4><p>IPv6 adresy sú dlhé, preto sa kreslia do samostatného diagramu, aby bol prehľadný.</p></div>
+  </div>
+
+  <h2><span class="num">12.1.3</span>Dokumentácia zariadení</h2>
+  <p>Pre každý typ zariadenia sa vedie tabuľka. Typicky obsahuje:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Zariadenie</th><th>Čo sa zapisuje</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Router</strong></td><td>názov, model, umiestnenie, verzia IOS, licencia, rozhrania s IP adresami a sieťami, smerovací protokol</td></tr>
+      <tr><td><strong>LAN switch</strong></td><td>názov, model, manažovacia IP, porty, rýchlosť a duplex, režim portu (access/trunk), VLAN, EtherChannel, STP</td></tr>
+      <tr><td><strong>Koncové zariadenia</strong></td><td>servery, manažovacie konzoly, pracovné stanice: názov, OS, služby, MAC, IP, maska, default gateway, DNS</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2><span class="num">12.1.4</span>Baseline – čo je „normálne“</h2>
+  <p>Baseline je zmeraný bežný výkon siete. Keď vieš, ako sieť vyzerá v dobrom stave, ľahko spoznáš, čo je zle. Pomôže aj pri:</p>
+  <ul>
+    <li>odhalení skrytých problémov a miest s najviac chybami,</li>
+    <li>zistení, ktoré časti sú preťažené a ktoré skoro nevyužité,</li>
+    <li>plánovaní rastu a kapacity (kedy sieť narazí na limit),</li>
+    <li>nastavení prahov pre alerty a výbere, čo monitorovať,</li>
+    <li>zmeraní, aký vplyv mala zmena v sieti (porovnáš pred a po).</li>
+  </ul>
+
+  <h2><span class="num">12.1.5 – 12.1.7</span>Ako na baseline v 3 krokoch</h2>
+  <ol class="steps">
+    <li><b class="t">Vyber typy dát</b><p>Začni s pár premennými, aby si sa v nich nestratil – napríklad <strong>vyťaženie rozhraní</strong> a <strong>vyťaženie CPU</strong>.</p></li>
+    <li><b class="t">Vyber zariadenia a porty</b><p>Porty medzi sieťovými zariadeniami, porty k serverom, kľúčoví používatelia a čokoľvek kritické. Aj SVI (VLAN rozhranie) sa počíta ako rozhranie.</p></li>
+    <li><b class="t">Urči, ako dlho merať</b><p>Aspoň <strong>7 dní</strong> (zachytí denné aj týždenné výkyvy), bežne <strong>2 – 4 týždne</strong>, viac ako <strong>6 týždňov</strong> sa skoro nikdy nemeria. Nemeraj v netypickom období (napr. prázdniny). Raz ročne ju prerob, alebo každý rok inú časť siete.</p></li>
+  </ol>
+
+  <h2><span class="num">12.1.8</span>Zber dát</h2>
+  <p>V malej sieti stačí spúšťať príkazy ručne a výstupy si ukladať. Vo veľkej sieti sa používa <strong>NMS softvér</strong> (Network Management System), ktorý zbiera dáta sám, robí reporty, porovnáva s baseline a posiela upozornenia.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Príkaz</th><th>Čo z neho vyčítaš</th></tr></thead>
+    <tbody>
+      <tr><td><code>show version</code></td><td>uptime, verzia IOS, model, pamäť, konfiguračný register</td></tr>
+      <tr><td><code>show ip interface [brief]</code><br><code>show ipv6 interface [brief]</code></td><td>IP adresy rozhraní a ich stav (up/down)</td></tr>
+      <tr><td><code>show interfaces</code></td><td>podrobné štatistiky rozhraní: chyby, dropy, kolízie, duplex</td></tr>
+      <tr><td><code>show ip route</code> / <code>show ipv6 route</code></td><td>smerovacia tabuľka</td></tr>
+      <tr><td><code>show cdp neighbors detail</code></td><td>susedné Cisco zariadenia (aj ich IP a model)</td></tr>
+      <tr><td><code>show arp</code> / <code>show ipv6 neighbors</code></td><td>prevod IP → MAC</td></tr>
+      <tr><td><code>show running-config</code></td><td>aktuálna konfigurácia</td></tr>
+      <tr><td><code>show vlan</code></td><td>VLAN a porty v nich</td></tr>
+      <tr><td><code>show port</code></td><td>stav portov switchu</td></tr>
+      <tr><td><code>show tech-support</code></td><td>veľký výpis všetkého naraz (pre podporu)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 12.2 ============ -->
+<section class="screen" id="s-proces" data-title="12.2 Postup">
+  <p class="eyebrow">12.2</p>
+  <h1>Postup riešenia problému</h1>
+  <p class="lead">Štruktúrovaný a zdokumentovaný postup namiesto skúšania naslepo. Kroky sa môžu líšiť a prekrývať, ale poradie dáva zmysel.</p>
+
+  <h2><span class="num">12.2.2</span>7 krokov</h2>
+  <ol class="steps">
+    <li><b class="t">Definuj problém</b><p>Over, že problém naozaj existuje, a urči jeho rozsah: jedno zariadenie, skupina, podsieť, celá sieť? Často prichádza ako tiket (trouble ticket).</p></li>
+    <li><b class="t">Zbieraj informácie</b><p>Urči, ktoré zariadenia preveriť, dostaň sa k nim a zbieraj príznaky. Ak je problém mimo vašej správy (napr. u ISP), posuň ho ich správcovi.</p></li>
+    <li><b class="t">Analyzuj informácie</b><p>Porovnaj s dokumentáciou a baseline, pozri knowledge base výrobcu, internet, spýtaj sa kolegov.</p></li>
+    <li><b class="t">Vylúč možné príčiny</b><p>Postupne škrtaj, čo to byť nemôže, až ostane najpravdepodobnejšia príčina.</p></li>
+    <li><b class="t">Navrhni hypotézu</b><p>„Myslím, že je to X, a opravím to takto.“</p></li>
+    <li class="loop"><b class="t">Otestuj hypotézu</b><p>Zváž dopad a naliehavosť, priprav si <strong>rollback plán</strong>, oprav a over. Ak to nepomohlo: zapíš to, vráť zmeny späť a choď znova na krok 2. Dočasné obídenie problému (workaround) je v poriadku.</p></li>
+    <li><b class="t">Vyrieš problém</b><p>Daj vedieť používateľom aj IT tímu a zdokumentuj príčinu aj opravu.</p></li>
+  </ol>
+
+  <h2><span class="num">12.2.3</span>Otázky na používateľa</h2>
+  <p>Používateľ často povie len „nejde internet“. Treba z neho dostať presné info.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Otvorené</span><h4 style="margin-top:8px">Nech rozpráva</h4><p>Čo presne nefunguje? Odkedy? Komu ešte? Čo sa zmenilo? Čo ešte funguje?</p></div>
+    <div class="card"><span class="tag">Zatvorené</span><h4 style="margin-top:8px">Áno / nie</h4><p>Funguje to na inom počítači? Robí to stále, alebo len niekedy? Reštartovali ste?</p></div>
+  </div>
+  <p><strong>Čo zisťuješ:</strong> rozsah (koho sa to týka), čas (kedy to začalo), či je problém stály alebo prerušovaný, čo naopak funguje a čo sa zmenilo.</p>
+  <div class="note"><b>Ako sa rozprávať</b><ul style="margin:0"><li>hovor jazykom používateľa, nie odbornými skratkami</li><li>buď empatický a trpezlivý</li><li>na konci zopakuj problém vlastnými slovami a nechaj si ho potvrdiť</li></ul></div>
+
+  <h2><span class="num">12.2.4</span>Zber príznakov – príkazy</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Príkaz</th><th>Načo</th></tr></thead>
+    <tbody>
+      <tr><td><code>ping</code></td><td>je cieľ dosiahnuteľný na L3?</td></tr>
+      <tr><td><code>traceroute</code></td><td>cez ktoré routery to ide a kde sa to zasekne</td></tr>
+      <tr><td><code>telnet</code> / <code>ssh -l user IP</code></td><td>vzdialené pripojenie na zariadenie (bezpečnejšie je SSH)</td></tr>
+      <tr><td><code>show ip interface brief</code></td><td>rýchly prehľad rozhraní a ich stavu</td></tr>
+      <tr><td><code>show ip route</code></td><td>kam router posiela pakety</td></tr>
+      <tr><td><code>show protocols</code></td><td>nakonfigurované protokoly a stav rozhraní</td></tr>
+      <tr><td><code>debug</code></td><td>výpis udalostí v reálnom čase</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><b>Pozor na debug</b><p>Generuje veľa výstupu a zaťažuje CPU – môže spomaliť sieť. Upozorni používateľov a po skončení ho vypni (<code>undebug all</code>).</p></div>
+
+  <h2><span class="num">12.2.5</span>Vrstvový model</h2>
+  <p>Problém sa izoluje podľa vrstiev OSI (alebo TCP/IP). Každé zariadenie „žije“ na určitých vrstvách: kábel a hub na L1, switch na L2, router na L3. Routre a multilayer switche sa spájajú aj s <strong>L4</strong>, lebo ich ACL vedia filtrovať podľa portov TCP/UDP.</p>
+
+  <h2><span class="num">12.2.6</span>7 metód</h2>
+  <div class="meth">
+    <div class="m"><span class="dir">L1 → L7</span><h4>Bottom-up (zdola nahor)</h4><p>Začneš fyzickou vrstvou a ideš hore, kým nenájdeš chybu.</p><div class="pm"><span class="plus">dobré pri fyzických problémoch, dôkladné</span><span class="minus">pomalé, veľa kontrol a papierovania</span></div></div>
+    <div class="m"><span class="dir">L7 → L1</span><h4>Top-down (zhora nadol)</h4><p>Začneš aplikáciou a ideš dole.</p><div class="pm"><span class="plus">dobré pri jednoduchých a softvérových problémoch</span><span class="minus">musíš preveriť každú aplikáciu</span></div></div>
+    <div class="m"><span class="dir">od stredu ↕</span><h4>Divide-and-conquer (rozdeľ a panuj)</h4><p>Vyberieš vrstvu podľa skúsenosti a testuješ hore aj dole. Ak server odpovedá na ping, ale web nejde, L1 – L3 je OK a chyba je vyššie.</p><div class="pm"><span class="plus">rýchle, keď má technik skúsenosti</span></div></div>
+    <div class="m"><span class="dir">po trase</span><h4>Follow-the-path (sleduj cestu)</h4><p>Zistíš skutočnú cestu paketov od zdroja k cieľu a skúmaš len zariadenia na nej.</p><div class="pm"><span class="plus">zúži rozsah, často sa kombinuje s inými</span></div></div>
+    <div class="m"><span class="dir">výmena</span><h4>Substitution (swap-the-component)</h4><p>Podozrivé zariadenie vymeníš za funkčné. Ak to pomôže, chyba bola v ňom.</p><div class="pm"><span class="plus">rýchle pri kritickom jedinom bode zlyhania</span><span class="minus">nefunguje, keď je chyba vo viacerých zariadeniach</span></div></div>
+    <div class="m"><span class="dir">porovnanie</span><h4>Comparison (spot-the-differences)</h4><p>Porovnáš funkčnú a nefunkčnú konfiguráciu, verziu softvéru alebo hardvér.</p><div class="pm"><span class="plus">rieši problém aj bez hlbokých znalostí</span><span class="minus">často neodhalí skutočnú príčinu</span></div></div>
+    <div class="m"><span class="dir">odhad</span><h4>Educated guess (shoot-from-the-hip)</h4><p>Skúsený technik tipne príčinu podľa skúseností.</p><div class="pm"><span class="plus">u experta veľmi rýchle</span><span class="minus">u začiatočníka je to skúšanie naslepo</span></div></div>
+  </div>
+
+  <h2><span class="num">12.2.7</span>Ktorú metódu kedy</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Situácia</th><th>Metóda</th></tr></thead>
+    <tbody>
+      <tr><td>softvérový problém</td><td><strong>top-down</strong></td></tr>
+      <tr><td>hardvérový / fyzický problém</td><td><strong>bottom-up</strong></td></tr>
+      <tr><td>nový, neznámy problém a skúsený technik</td><td><strong>divide-and-conquer</strong></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 12.3 ============ -->
+<section class="screen" id="s-nastroje" data-title="12.3 Nástroje">
+  <p class="eyebrow">12.3</p>
+  <h1>Nástroje na riešenie problémov</h1>
+
+  <h2><span class="num">12.3.1</span>Softvérové nástroje</h2>
+  <div class="grid">
+    <div class="card"><h4>NMS nástroje</h4><p>Monitorovanie zariadení, konfigurácia a správa porúch (fault management) z jedného miesta.</p></div>
+    <div class="card"><h4>Knowledge base</h4><p>Databázy výrobcov (napr. Cisco Tools &amp; Resources) spolu s vyhľadávačom.</p></div>
+    <div class="card"><h4>Baselining nástroje</h4><p>Kreslenie diagramov, udržiavanie dokumentácie a meranie využitia šírky pásma.</p></div>
+  </div>
+
+  <h2><span class="num">12.3.2</span>Protocol analyzer</h2>
+  <p>Zachytáva rámce a rozloží ich podľa vrstiev, takže vidíš, čo je v každej hlavičke. Vie filtrovať prevádzku. Príklad: <strong>Wireshark</strong>. Na pochopenie výstupu treba dobre poznať TCP/IP.</p>
+
+  <h2><span class="num">12.3.3</span>Hardvérové nástroje</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Nástroj</th><th>Na čo slúži</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Digitálny multimeter</strong> (DMM)</td><td>meria napätie, prúd a odpor – hlavne kontrola napájania</td></tr>
+      <tr><td><strong>Cable tester</strong></td><td>nájde prerušené, prekrížené, skratované alebo zle spárované vodiče</td></tr>
+      <tr><td><strong>TDR</strong> (Time-Domain Reflectometer)</td><td>pošle signál do medeného kábla a podľa odrazu určí, <em>kde</em> je prerušenie</td></tr>
+      <tr><td><strong>OTDR</strong> (Optical TDR)</td><td>to isté pre optické vlákno</td></tr>
+      <tr><td><strong>Cable analyzer</strong></td><td>certifikuje meď aj optiku podľa noriem; meria napr. <strong>NEXT</strong> (presluch na blízkom konci) a <strong>return loss</strong> (spätný útlm)</td></tr>
+      <tr><td><strong>Prenosný sieťový analyzátor</strong> (napr. Fluke OptiView)</td><td>pripojíš do siete a ukáže, do ktorého portu switchu si zapojený, vyťaženie, VLAN a kto najviac komunikuje (top talkers)</td></tr>
+      <tr><td><strong>Cisco Prime NAM</strong></td><td>analýza výkonu cez web, zachytávanie paketov, sledovanie času odozvy aplikácií</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Na skúšku si pamätaj</b><p>TDR = meď, OTDR = optika. Multimeter = napájanie. Cable analyzer = certifikácia (NEXT, return loss).</p></div>
+
+  <h2><span class="num">12.3.4</span>Syslog</h2>
+  <p>Protokol (<strong>RFC 5424</strong>), ktorým zariadenia posielajú textové správy o udalostiach na syslog server. Bežia na <strong>UDP 514</strong>.</p>
+  <h3>Kam môžu správy ísť</h3>
+  <ul>
+    <li><strong>konzola</strong> – zapnuté predvolene</li>
+    <li><strong>terminálové linky</strong> (VTY – Telnet/SSH relácie, treba <code>terminal monitor</code>)</li>
+    <li><strong>buffer v RAM</strong> – po reštarte sa stratí</li>
+    <li><strong>SNMP trapy</strong></li>
+    <li><strong>externý syslog server</strong> – najpoužívanejšie, logy sú dlhodobo na jednom mieste</li>
+  </ul>
+
+  <h3>8 úrovní závažnosti</h3>
+  <div class="sev">
+    <div style="--i:0"><b>0</b><span>Emergencies</span></div>
+    <div style="--i:1"><b>1</b><span>Alerts</span></div>
+    <div style="--i:2"><b>2</b><span>Critical</span></div>
+    <div style="--i:3"><b>3</b><span>Errors</span></div>
+    <div style="--i:4"><b>4</b><span>Warnings</span></div>
+    <div style="--i:5"><b>5</b><span>Notifications</span></div>
+    <div style="--i:6"><b>6</b><span>Informational</span></div>
+    <div style="--i:7"><b>7</b><span>Debugging</span></div>
+  </div>
+  <div class="sev-scale"><span>← najzávažnejšie</span><span>najmenej závažné →</span></div>
+  <div class="note"><b>Pomôcka</b><p>Menšie číslo = vážnejší problém. Nastavená úroveň posiela <strong>ju a všetky vážnejšie</strong> (menšie čísla). Napr. úroveň 5 (notifications) pošle 0 – 5.<br>Anglická pomôcka na poradie: <em>Every Awesome Cisco Engineer Will Need Ice cream Daily</em>.</p></div>
+
+  <h3>Konfigurácia</h3>
+<pre class="term"><span class="p">R1(config)#</span> logging host 209.165.200.225   <span class="d">! IP syslog servera</span>
+<span class="p">R1(config)#</span> logging trap notifications     <span class="d">! pošle úrovne 0 – 5</span>
+<span class="p">R1(config)#</span> logging on                     <span class="d">! zapne logovanie</span></pre>
+</section>
+
+<!-- ============ 12.4 ============ -->
+<section class="screen" id="s-vrstvy" data-title="12.4 Príznaky podľa vrstiev">
+  <p class="eyebrow">12.4</p>
+  <h1>Príznaky a príčiny podľa vrstiev</h1>
+  <p class="lead">Pre každú vrstvu: ako sa problém prejaví (príznak) a čo ho spôsobuje (príčina).</p>
+
+  <div class="osi">
+    <div class="layer" style="--lc:var(--l7)" id="l7">
+      <div class="lh"><b>L7</b><span>Aplikačná</span></div>
+      <div class="lb"><h4>Aplikácie a služby</h4>
+        <div class="cols">
+          <div><h5>Príznaky</h5><ul><li>zdroj je nedostupný alebo nepoužiteľný, hoci L1 – L4 funguje</li><li>služba je „pomalá“, nespĺňa očakávania používateľa</li></ul></div>
+          <div><h5>Príčiny</h5><ul><li>závisia od konkrétnej aplikácie (zlé nastavenie servera, DNS, služba nebeží…)</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="layer" style="--lc:var(--l4)" id="l4">
+      <div class="lh"><b>L4</b><span>Transportná</span></div>
+      <div class="lb"><h4>ACL a NAT</h4>
+        <div class="cols">
+          <div><h5>Príznaky</h5><ul><li>niečo ide, niečo nie (napr. ping áno, web nie)</li><li>problémy s prístupom k určitým službám</li></ul></div>
+          <div><h5>Príčiny</h5><ul><li>zle nastavené <strong>ACL</strong></li><li>zle nastavený <strong>NAT</strong></li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="layer" style="--lc:var(--l3)" id="l3">
+      <div class="lh"><b>L3</b><span>Sieťová</span></div>
+      <div class="lb"><h4>Smerovanie</h4>
+        <div class="cols">
+          <div><h5>Príznaky</h5><ul><li><strong>výpadok siete</strong> – nefunguje nič, týka sa všetkých</li><li><strong>neoptimálny výkon</strong> – týka sa len časti, ťažšie sa hľadá</li></ul></div>
+          <div><h5>Príčiny</h5><ul><li>zlé statické cesty (aj smerovacie slučky)</li><li>problémy dynamického smerovania</li></ul></div>
+        </div>
+        <p style="margin:10px 0 0;font-size:15px"><strong>Čo preveriť:</strong> nedávne zmeny topológie, konektivitu a napájanie, smerovacie tabuľky, susedstvá (neighbor adjacencies), topologickú databázu.</p>
+      </div>
+    </div>
+    <div class="layer" style="--lc:var(--l2)" id="l2">
+      <div class="lh"><b>L2</b><span>Linková</span></div>
+      <div class="lb"><h4>Rámce, switche, STP</h4>
+        <div class="cols">
+          <div><h5>Príznaky</h5><ul><li>žiadna konektivita na L2 a vyššie (L1 je OK)</li><li>výkon pod baseline – neoptimálne cesty alebo zahadzované rámce</li><li>priveľa broadcastov</li><li>hlásenie na konzole, napr. <code>line protocol is down</code></li></ul></div>
+          <div><h5>Príčiny</h5><ul><li>nezhoda enkapsulácie na koncoch linky</li><li>chyby mapovania adries – ARP (zastaraná cache, útok)</li><li>chyby rámcovania – rušenie, <strong>duplex mismatch</strong>, zlé časovanie CSU</li><li>zlyhanie STP alebo slučky – „flapujúce“ porty, nesprávne časovače, preťažené CPU</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="layer" style="--lc:var(--l1)" id="l1">
+      <div class="lh"><b>L1</b><span>Fyzická</span></div>
+      <div class="lb"><h4>Káble, napájanie, hardvér</h4>
+        <div class="cols">
+          <div><h5>Príznaky</h5><ul><li>výkon pod baseline</li><li>strata konektivity</li><li>úzke hrdlá, zahltenie</li><li>vysoké vyťaženie CPU</li><li>chybové hlásenia na konzole</li></ul></div>
+          <div><h5>Príčiny</h5><ul><li><strong>napájanie</strong> – skontroluj aj ventilátory a mriežky</li><li><strong>hardvér</strong> – chyby NIC, jabber</li><li><strong>kabeláž</strong> – znova zastrčiť, prezrieť, otestovať</li><li><strong>útlm</strong> – príliš dlhý kábel, uvoľnený alebo špinavý konektor</li><li><strong>šum</strong> – EMI, presluch</li><li><strong>zlá konfigurácia rozhrania</strong> – clock rate, <code>shutdown</code></li><li>prekročenie návrhových limitov, preťaženie CPU</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="num">12.4.4</span>Najčastejšie chyby v ACL</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Chyba</th><th>Vysvetlenie</th></tr></thead>
+    <tbody>
+      <tr><td>Zlý výber prevádzky</td><td>ACL je na zlom rozhraní alebo v zlom smere (in / out)</td></tr>
+      <tr><td>Poradie položiek</td><td>ACL sa číta zhora nadol a prvá zhoda vyhráva – <strong>konkrétne pravidlá musia byť pred všeobecnými</strong></td></tr>
+      <tr><td>Implicit deny any</td><td>na konci každého ACL je neviditeľné „zakáž všetko“; ak nie je žiadny <code>permit</code>, zablokuje sa všetko</td></tr>
+      <tr><td>Adresy a wildcard masky</td><td>zložité wildcard masky sa ľahko pokazia</td></tr>
+      <tr><td>Výber protokolu</td><td>TCP vs. UDP – napr. DNS používa UDP 53</td></tr>
+      <tr><td>Zdrojové a cieľové porty</td><td>prevádzka ide oboma smermi s prehodenými portmi; ACL musí počítať s oboma</td></tr>
+      <tr><td><code>established</code></td><td>pustí len TCP odpovede na spojenia zvnútra; zle použité zablokuje legitímnu prevádzku</td></tr>
+      <tr><td>Neobvyklé protokoly</td><td>VPN a šifrovacie protokoly sa často zabudnú povoliť</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Tip</b><p>Kľúčové slovo <code>log</code> na konci položky ACL zapíše každý paket, ktorý ňou prešiel – vidíš, čo ACL naozaj chytá.</p></div>
+  <div class="note warn"><b>ACL a NAT – poradie</b><p><strong>Inbound ACL</strong> sa spracuje <strong>pred</strong> prekladom NAT (outside → inside).<br><strong>Outbound ACL</strong> sa spracuje <strong>po</strong> preklade NAT (inside → outside).<br>Preto v ACL musíš rátať s adresou, ktorú paket má v danom momente.</p></div>
+
+  <h2><span class="num">12.4.5</span>Problémy s NAT (IPv4)</h2>
+  <p>NAT mení adresy v hlavičke, ale nie vo vnútri dát – preto nespolupracuje s niektorými službami:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Služba</th><th>Problém</th></tr></thead>
+    <tbody>
+      <tr><td><strong>BOOTP / DHCP</strong></td><td>klient posiela z adresy 0.0.0.0, ktorú NAT nevie preložiť – rieši sa IPv4 helper funkciou (<code>ip helper-address</code>)</td></tr>
+      <tr><td><strong>DNS</strong></td><td>pri dynamickom NAT sa preklady menia, záznamy na DNS serveri prestanú sedieť</td></tr>
+      <tr><td><strong>SNMP</strong></td><td>adresy v SNMP správach (v dátach) sa nepreložia</td></tr>
+      <tr><td><strong>Tunelovanie a šifrovanie</strong></td><td>IPsec a GRE – šifrované / zabalené hlavičky NAT nevie upraviť</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2><span class="num">12.4.6</span>Protokoly na aplikačnej vrstve</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Protokol</th><th>Čo robí</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SSH / Telnet</strong></td><td>vzdialený prístup na zariadenia (SSH šifruje, Telnet nie)</td></tr>
+      <tr><td><strong>HTTP</strong></td><td>web – prenos stránok a súborov</td></tr>
+      <tr><td><strong>FTP</strong></td><td>interaktívny prenos súborov medzi hostiteľmi</td></tr>
+      <tr><td><strong>TFTP</strong></td><td>jednoduchý prenos súborov, typicky medzi PC a sieťovým zariadením (zálohy IOS, konfigurácie)</td></tr>
+      <tr><td><strong>SMTP</strong></td><td>odosielanie e-mailov</td></tr>
+      <tr><td><strong>POP</strong></td><td>stiahnutie e-mailov zo servera</td></tr>
+      <tr><td><strong>SNMP</strong></td><td>zbiera manažovacie informácie zo sieťových zariadení</td></tr>
+      <tr><td><strong>DNS</strong></td><td>preklad mien na IP adresy</td></tr>
+      <tr><td><strong>NFS</strong></td><td>pripojí vzdialený disk, akoby bol lokálny (od Sun Microsystems, používa XDR a RPC)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Dôležité</b><p>Aj keď L1 – L4 funguje (ping prejde), aplikácia ešte nemusí vedieť doručiť dáta.</p></div>
+</section>
+
+<!-- ============ 12.5 ============ -->
+<section class="screen" id="s-konektivita" data-title="12.5 IP konektivita">
+  <p class="eyebrow">12.5</p>
+  <h1>Riešenie IP konektivity krok po kroku</h1>
+  <p class="lead">Scenár: <strong>PC1 sa nevie dostať na servery SRV1 a SRV2</strong>. Ide sa metódou <strong>bottom-up</strong> v 8 krokoch. Ak nič nepomôže, zopakuj kroky alebo problém posuň skúsenejšiemu správcovi.</p>
+
+  <nav class="flow" aria-label="Kroky">
+    <a href="#konektivita/k1">Fyzická vrstva</a>
+    <a href="#konektivita/k2">Duplex</a>
+    <a href="#konektivita/k3">Lokálne adresy a VLAN</a>
+    <a href="#konektivita/k4">Default gateway</a>
+    <a href="#konektivita/k5">Správna cesta</a>
+    <a href="#konektivita/k6">Transportná vrstva</a>
+    <a href="#konektivita/k7">ACL</a>
+    <a href="#konektivita/k8">DNS</a>
+  </nav>
+
+  <div class="note"><b>EUI-64 pripomienka</b><p>PC1 má IPv6 cez SLAAC s EUI-64: z MAC adresy sa spraví interface ID tak, že sa do stredu vloží <code>FFFE</code> a otočí sa 7. bit.</p></div>
+
+  <h2><span class="num">12.5.2</span>Začiatok: ping a traceroute</h2>
+  <p><strong>ping</strong> pošle ICMP echo request a čaká na echo reply – funguje pre IPv4 aj IPv6. Keď ping zlyhá, spustí sa <strong>traceroute</strong> (Cisco IOS) / <strong>tracert</strong> (Windows): vypíše každý hop a <strong>posledný router, ktorý odpovedal</strong>, ukazuje, kde je problém (alebo bezpečnostné obmedzenie).</p>
+<pre class="term"><span class="p">C:\&gt;</span> ping 172.16.1.100
+<span class="p">C:\&gt;</span> tracert 172.16.1.100
+<span class="p">R1#</span> traceroute 2001:db8:acad:4::100</pre>
+
+  <h2 class="ipstep" id="k1"><span class="num">Krok 1</span>Fyzická vrstva</h2>
+  <p>Sieťové zariadenie je špecializovaný počítač (CPU, RAM, úložisko) – treba skontrolovať aj jeho záťaž, nielen kábel.</p>
+<pre class="term"><span class="p">R1#</span> show processes cpu
+<span class="p">R1#</span> show memory
+<span class="p">R1#</span> show interfaces</pre>
+  <div class="tw"><table>
+    <thead><tr><th>Počítadlo v <code>show interfaces</code></th><th>Čo znamená</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Input queue drops</strong></td><td>prišlo viac dát, než zariadenie stihne spracovať – ak trvalo, môže to byť limit CPU</td></tr>
+      <tr><td><strong>Output queue drops</strong></td><td>zahltené rozhranie – ak trvalo, treba QoS / pokročilé radenie</td></tr>
+      <tr><td><strong>Input errors</strong> (napr. CRC)</td><td>zlý kábel, chybný hardvér alebo duplex mismatch</td></tr>
+      <tr><td><strong>Output errors</strong> (kolízie, hlavne <strong>late collisions</strong>)</td><td>takmer vždy <strong>duplex mismatch</strong> – pri full-duplexe kolízie nevznikajú</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="ipstep" id="k2"><span class="num">Krok 2</span>Duplex mismatch</h2>
+  <ul>
+    <li>Odporúča sa <strong>autonegotiation</strong> rýchlosti aj duplexu; pre Gigabit Ethernet je povinná (IEEE 802.3ab).</li>
+    <li>Ak autonegotiation zlyhá, nastav rýchlosť a duplex ručne <strong>na oboch koncoch</strong>. Najlepšie full-duplex; ak nejde, half-duplex na oboch je lepší ako nezhoda.</li>
+    <li>Linky bod-bod majú bežať full-duplex; half-duplex je hlavne pri starých huboch.</li>
+  </ul>
+  <p><strong>Príklad:</strong> po pridaní switchu S2 klesol výkon a CDP na konzole hlási duplex mismatch na Fa0/20.</p>
+<pre class="term"><span class="p">S1#</span> show interface fa 0/20
+  ... <span class="good">Full-duplex</span>, 100Mb/s ...
+<span class="p">S2#</span> show interface fa 0/20
+  ... <span class="bad">Half-duplex</span>, 100Mb/s ...
+
+<span class="d">! oprava na S2:</span>
+<span class="p">S2(config)#</span> interface fa 0/20
+<span class="p">S2(config-if)#</span> duplex auto</pre>
+
+  <h2 class="ipstep" id="k3"><span class="num">Krok 3</span>Adresy v lokálnej sieti</h2>
+  <p>Over, či sa IP adresy správne mapujú na MAC adresy.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Čo</th><th>Príkaz</th><th>Kde</th></tr></thead>
+    <tbody>
+      <tr><td>ARP tabuľka (IPv4)</td><td><code>arp -a</code> (zobraziť), <code>arp -d</code> (vymazať)</td><td>Windows, podobne Linux / macOS</td></tr>
+      <tr><td>IPv6 susedia</td><td><code>netsh interface ipv6 show neighbor</code></td><td>Windows</td></tr>
+      <tr><td>IPv6 susedia</td><td><code>ip neigh show</code></td><td>Linux / macOS</td></tr>
+      <tr><td>IPv6 susedia</td><td><code>show ipv6 neighbors</code></td><td>Cisco IOS</td></tr>
+      <tr><td>MAC tabuľka switchu</td><td><code>show mac address-table</code></td><td>switch – MAC, VLAN, port (žiadne IP!)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Stavy IPv6 susedov sú podrobnejšie než pri ARP (popisuje ich RFC 4861).</p>
+
+  <h3>VLAN – príklad (12.5.6)</h3>
+  <p>Každá VLAN je samostatná logická sieť: zariadenia v rôznych VLAN spolu priamo nekomunikujú, ani keď majú IP z rovnakej podsiete, a broadcast ostane v jednej VLAN. Ak VLAN zmažeš, jej porty prestanú fungovať. Overuje sa cez <code>show vlan</code>.</p>
+  <p><strong>Scenár:</strong> po prekáblovaní sa používatelia nedostanú do iných sietí.</p>
+  <ol>
+    <li><code>arp -a</code> na PC1 nemá záznam pre default gateway <code>10.1.10.1</code>.</li>
+    <li><code>show mac address-table</code> na S1 ukáže MAC routera R1 vo <strong>VLAN 1</strong> na porte Fa0/1 – mala byť vo VLAN 10.</li>
+  </ol>
+<pre class="term"><span class="p">S1(config)#</span> interface fa0/1
+<span class="p">S1(config-if)#</span> switchport mode access
+<span class="p">S1(config-if)#</span> switchport access vlan 10</pre>
+
+  <h2 class="ipstep" id="k4"><span class="num">Krok 4</span>Default gateway</h2>
+  <h3>IPv4</h3>
+  <p>Bez správnej brány sa host nedostane mimo svoju sieť. Brána = prvý router na ceste von z lokálnej siete.</p>
+<pre class="term"><span class="p">R1#</span> show ip route        <span class="d">! riadok "Gateway of last resort" = default route</span>
+<span class="p">C:\&gt;</span> route print           <span class="d">! default gateway na Windows</span></pre>
+  <p>Ak adresy dáva <strong>DHCPv4</strong>, skontroluj DHCP server – chyba na ňom zasiahne veľa klientov naraz.</p>
+  <p><strong>Príklad:</strong> R1 mal bránu v poriadku, ale PC1 mal nastavenú zlú; správne malo byť <code>10.1.10.1</code>.</p>
+
+  <h3>IPv6 (12.5.8)</h3>
+  <p>Bránu možno nastaviť ručne, cez <strong>SLAAC</strong> alebo <strong>DHCPv6</strong>. Pri SLAAC ju router oznamuje v <strong>ICMPv6 Router Advertisement (RA)</strong> a bránou je <strong>link-local adresa</strong> routera.</p>
+  <p><strong>Scenár:</strong> PC1 má len link-local adresu – žiadnu globálnu ani bránu.</p>
+  <ol>
+    <li><code>show ipv6 route</code> na R1 – default route cez R2 existuje, to je OK.</li>
+    <li><code>show ipv6 interface GigabitEthernet 0/0/0</code> – R1 <strong>nie je v skupine FF02::2</strong> (All-IPv6-Routers), takže neposiela RA.</li>
+  </ol>
+<pre class="term"><span class="p">R1(config)#</span> ipv6 unicast-routing   <span class="d">! router sa pridá do FF02::2 a začne posielať RA</span></pre>
+  <p>Potom PC1 dostane globálnu IPv6 adresu a bránu <code>fe80::1</code>. Overíš cez <code>ipconfig</code> (Windows) alebo <code>ifconfig</code> (Linux / macOS).</p>
+
+  <h2 class="ipstep" id="k5"><span class="num">Krok 5</span>Správna cesta</h2>
+<pre class="term"><span class="p">R1#</span> show ip route | begin Gateway
+<span class="p">R1#</span> show ipv6 route</pre>
+  <p>Zdroje ciest: priamo pripojené, lokálne, statické, dynamické a default route.</p>
+  <h3>Longest prefix match – ako router vyberá cestu</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Situácia v tabuľke</th><th>Čo router urobí</th></tr></thead>
+    <tbody>
+      <tr><td>žiadna zhoda</td><td>použije default route; ak nie je, paket <strong>zahodí</strong></td></tr>
+      <tr><td>jedna zhoda</td><td>pošle paket tým rozhraním</td></tr>
+      <tr><td>viac zhôd s rovnakým prefixom</td><td>môže rozdeľovať záťaž (load balancing)</td></tr>
+      <tr><td>viac zhôd s rôznym prefixom</td><td>vyberie <strong>najdlhší prefix</strong> (najkonkrétnejšiu cestu)</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Postup:</strong> je v tabuľke cesta do 172.16.1.0/24? Ak nie, je tam default alebo súhrnná cesta? Ak ani tá nie, over, či je sieť zahrnutá v dynamickom smerovacom protokole, alebo pridaj statickú cestu.</p>
+
+  <h2 class="ipstep" id="k6"><span class="num">Krok 6</span>Transportná vrstva</h2>
+  <p>Najčastejšie problémy na L4 a vyššie spôsobujú ACL a NAT. <strong>Telnet</strong> vie otestovať TCP spojenie na ľubovoľný port (predvolený je 23).</p>
+<pre class="term"><span class="p">R1#</span> telnet 2001:db8:acad:2::2        <span class="d">! port 23</span>
+<span class="good">Password:</span>                          <span class="d">! port je otvorený</span>
+<span class="p">R1#</span> telnet 2001:db8:acad:2::2 80     <span class="d">! port 80 (HTTP)</span>
+<span class="bad">% Connection refused by remote host</span></pre>
+  <p>Odpoveď ukáže, či je port otvorený, odmietnutý, alebo vyprší čas. Niektoré textové služby pošlú banner. Na <strong>správu</strong> zariadení však používaj SSH, nie Telnet.</p>
+
+  <h2 class="ipstep" id="k7"><span class="num">Krok 7</span>ACL</h2>
+<pre class="term"><span class="p">R3#</span> show ip access-lists       <span class="d">! obsah ACL a počet zhôd</span>
+<span class="p">R3#</span> show ipv6 access-list
+<span class="p">R3#</span> show ip interface          <span class="d">! či je ACL na rozhraní a v akom smere</span>
+<span class="p">R3#</span> show ipv6 interface</pre>
+  <p><strong>Príklad:</strong> ACL 100 mala blokovať prevádzku zo siete 172.16.1.0/24 <strong>prichádzajúcu na S0/1/1</strong> routera R3. Pravidlá boli správne, ale ACL bola omylom na <strong>G0/0/0</strong>, takže blokovala inú prevádzku.</p>
+<pre class="term"><span class="p">R3(config)#</span> interface GigabitEthernet 0/0/0
+<span class="p">R3(config-if)#</span> no ip access-group 100 in
+<span class="p">R3(config-if)#</span> exit
+<span class="p">R3(config)#</span> interface serial 0/1/1
+<span class="p">R3(config-if)#</span> ip access-group 100 in</pre>
+
+  <h2 class="ipstep" id="k8"><span class="num">Krok 8</span>DNS</h2>
+  <p>DNS prekladá mená na IP, takže v príkazoch ako <code>ping</code> či <code>telnet</code> môžeš písať mená.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Príkaz</th><th>Na čo</th></tr></thead>
+    <tbody>
+      <tr><td><code>show running-config</code></td><td>uvidíš nastavenie DNS na routeri</td></tr>
+      <tr><td><code>ip host meno IP</code></td><td>statické mapovanie meno → IP, keď DNS server nie je</td></tr>
+      <tr><td><code>nslookup</code></td><td>preklad mena na Windows (otestuje DNS server)</td></tr>
+    </tbody>
+  </table></div>
+<pre class="term"><span class="p">R1(config)#</span> ip host ipv4-server 172.16.1.100
+<span class="p">R1#</span> ping ipv4-server</pre>
+</section>
+
+<!-- ============ PRÍKAZY ============ -->
+<section class="screen" id="s-prikazy" data-title="Príkazy">
+  <p class="eyebrow">Prehľad</p>
+  <h1>Všetky príkazy z modulu</h1>
+  <p class="lead">Napíš časť príkazu alebo slovo (napr. <em>vlan</em>, <em>ipv6</em>, <em>brána</em>).</p>
+  <div class="find">
+    <input id="cmdQ" type="search" placeholder="hľadať príkaz…" autocomplete="off" spellcheck="false" aria-label="Hľadať príkaz">
+    <div class="chips" id="cmdWhere">
+      <button type="button" data-w="" aria-pressed="true">Všetko</button>
+      <button type="button" data-w="ios" aria-pressed="false">Cisco IOS</button>
+      <button type="button" data-w="pc" aria-pressed="false">PC</button>
+    </div>
+  </div>
+  <div class="tw"><table id="cmdTable">
+    <thead><tr><th>Príkaz</th><th>Kde</th><th>Čo urobí / ukáže</th></tr></thead>
+    <tbody></tbody>
+  </table><div class="nores" id="cmdNone" hidden>Nič sa nenašlo.</div></div>
+</section>
+
+<!-- ============ ŤAHÁK ============ -->
+<section class="screen" id="s-tahak" data-title="Ťahák">
+  <p class="eyebrow">Zhrnutie</p>
+  <h1>Ťahák – celý modul v bodoch</h1>
+  <div class="cheat">
+    <div class="card"><h4>12.1 Dokumentácia</h4><ul>
+      <li>topológie (fyzická, logická IPv4, logická IPv6), záznamy o zariadeniach, baseline</li>
+      <li>baseline: začni CPU + vyťaženie rozhraní; meraj min. 7 dní, bežne 2 – 4 týždne, max ~6</li>
+      <li>malá sieť ručne (<code>show</code>), veľká cez NMS</li>
+    </ul></div>
+    <div class="card"><h4>12.2 7 krokov</h4><ul>
+      <li>definuj → zbieraj → analyzuj → vylúč → hypotéza → testuj → vyrieš</li>
+      <li>test zlyhal → vráť zmeny, späť na zber info</li>
+      <li>na koniec vždy zdokumentuj príčinu aj riešenie</li>
+    </ul></div>
+    <div class="card"><h4>12.2 Metódy</h4><ul>
+      <li>bottom-up (hardvér), top-down (softvér), divide-and-conquer (nový problém, skúsený technik)</li>
+      <li>follow-the-path, substitution, comparison, educated guess</li>
+      <li><code>debug</code> zaťažuje CPU – vypni ho</li>
+    </ul></div>
+    <div class="card"><h4>12.3 Nástroje</h4><ul>
+      <li>softvér: NMS, knowledge base, baselining, Wireshark</li>
+      <li>hardvér: multimeter (napájanie), cable tester, TDR (meď), OTDR (optika), cable analyzer (NEXT, return loss), Fluke OptiView, Cisco Prime NAM</li>
+    </ul></div>
+    <div class="card"><h4>12.3 Syslog</h4><ul>
+      <li>0 Emergencies, 1 Alerts, 2 Critical, 3 Errors, 4 Warnings, 5 Notifications, 6 Informational, 7 Debugging</li>
+      <li>menšie číslo = vážnejšie; <code>logging trap 5</code> pošle 0 – 5</li>
+      <li>buffer sa po reštarte stratí, externý server je najlepší</li>
+    </ul></div>
+    <div class="card"><h4>12.4 Vrstvy</h4><ul>
+      <li><strong>L1</strong> napájanie, kábel, útlm, šum, EMI, <code>shutdown</code></li>
+      <li><strong>L2</strong> enkapsulácia, ARP, duplex, STP slučky, veľa broadcastov</li>
+      <li><strong>L3</strong> statické / dynamické smerovanie, susedstvá</li>
+      <li><strong>L4</strong> ACL a NAT</li>
+      <li><strong>L7</strong> nefunguje služba, hoci ping prejde</li>
+    </ul></div>
+    <div class="card"><h4>12.4 ACL a NAT</h4><ul>
+      <li>zlé rozhranie / smer, poradie (konkrétne hore), implicit deny, wildcard, TCP vs UDP, <code>established</code></li>
+      <li>inbound ACL pred NAT, outbound ACL po NAT</li>
+      <li>NAT robí problémy: DHCP, DNS, SNMP, IPsec / GRE</li>
+    </ul></div>
+    <div class="card"><h4>12.5 IP konektivita (8 krokov)</h4><ol>
+      <li>fyzická vrstva – <code>show interfaces</code>, CPU, pamäť</li>
+      <li>duplex – late collisions = mismatch</li>
+      <li>lokálne adresy – ARP, neighbors, MAC tabuľka, VLAN</li>
+      <li>default gateway – <code>route print</code>, RA, <code>ipv6 unicast-routing</code></li>
+      <li>cesta – longest prefix match</li>
+      <li>transport – <code>telnet IP port</code></li>
+      <li>ACL – <code>show ip access-lists</code>, <code>show ip interface</code></li>
+      <li>DNS – <code>nslookup</code>, <code>ip host</code></li>
+    </ol></div>
+  </div>
+  <p class="src">Spracované z kurikula Cisco CCNA 3 v7 (ENSA), modul 12 – podľa <a href="https://itexamanswers.net/ccna-3-v7-0-curriculum-module-12-network-troubleshooting.html" target="_blank" rel="noopener">itexamanswers.net</a>.</p>
+</section>
+
+<nav class="pager" id="pager" aria-label="Ďalšia a predchádzajúca kapitola"></nav>
+</main>
+
+<script>
+/* ---------- obrazovky cez #hash ---------- */
+const ORDER = ['uvod', 'dokumentacia', 'proces', 'nastroje', 'vrstvy', 'konektivita', 'prikazy', 'tahak'];
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+
+function route() {
+  const raw = decodeURIComponent(location.hash.slice(1));
+  const parts = raw.split('/');
+  const id = ORDER.includes(parts[0]) ? parts[0] : 'uvod';
+  $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
+  $$('#tabs a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const cur = $('#tabs a[aria-current]'); if (cur) { const tb = $('#tabs'); tb.scrollLeft = cur.offsetLeft - (tb.clientWidth - cur.offsetWidth) / 2; };
+  document.title = $('#s-' + id).dataset.title + ' · CCNA 3 M12';
+
+  const i = ORDER.indexOf(id), pg = $('#pager'), t = k => $('#s-' + k).dataset.title;
+  pg.innerHTML = (i > 0 ? '<a href="#' + ORDER[i - 1] + '"><small>← Predchádzajúca</small>' + t(ORDER[i - 1]) + '</a>' : '') +
+                 (i < ORDER.length - 1 ? '<a class="nx" href="#' + ORDER[i + 1] + '"><small>Ďalšia →</small>' + t(ORDER[i + 1]) + '</a>' : '');
+
+  if (parts[1]) { const el = document.getElementById(parts[1]); if (el) { requestAnimationFrame(() => el.scrollIntoView({ block: 'start' })); return; } }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- svetlý / tmavý režim (predvolený svetlý) ---------- */
+const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function paintTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('#themeIco').innerHTML = dark ? SUN : MOON;
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#0d1312' : '#f4f6f5';
+}
+$('#themeBtn').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t; try { localStorage.setItem('ccna3:theme', t); } catch (e) {}
+  paintTheme();
+});
+paintTheme();
+
+/* ---------- tabuľka príkazov ---------- */
+const CMDS = [
+  ['ping 172.16.1.100', 'pc ios', 'ICMP echo – je cieľ dosiahnuteľný (IPv4 aj IPv6)'],
+  ['tracert 172.16.1.100', 'pc', 'Windows: zoznam hopov po ceste k cieľu'],
+  ['traceroute 2001:db8:acad:4::100', 'ios', 'IOS: zoznam hopov; posledný, čo odpovedal = miesto problému'],
+  ['telnet IP [port]', 'ios pc', 'test TCP spojenia na port (predvolený 23); aj vzdialený prístup'],
+  ['ssh -l používateľ IP', 'ios pc', 'bezpečný vzdialený prístup na zariadenie'],
+  ['show version', 'ios', 'verzia IOS, model, uptime, pamäť'],
+  ['show ip interface brief', 'ios', 'IPv4 adresy a stav rozhraní v skratke'],
+  ['show ipv6 interface brief', 'ios', 'IPv6 adresy a stav rozhraní v skratke'],
+  ['show ip interface', 'ios', 'detail rozhraní vrátane toho, aké ACL je nasadené a v akom smere'],
+  ['show ipv6 interface GigabitEthernet 0/0/0', 'ios', 'detail IPv6 rozhrania, skupiny (FF02::2 = router posiela RA)'],
+  ['show interfaces', 'ios', 'štatistiky: input/output drops, CRC, kolízie, duplex'],
+  ['show interface fa 0/20', 'ios', 'detail jedného portu – napr. duplex a rýchlosť'],
+  ['show ip route', 'ios', 'IPv4 smerovacia tabuľka, „Gateway of last resort“'],
+  ['show ip route | begin Gateway', 'ios', 'smerovacia tabuľka od riadku s default route'],
+  ['show ipv6 route', 'ios', 'IPv6 smerovacia tabuľka'],
+  ['show cdp neighbors detail', 'ios', 'susedné Cisco zariadenia s IP a modelom'],
+  ['show arp', 'ios', 'ARP tabuľka routera (IP → MAC)'],
+  ['show ipv6 neighbors', 'ios', 'IPv6 susedia (IPv6 → MAC)'],
+  ['show mac address-table', 'ios', 'MAC tabuľka switchu: MAC, VLAN, port'],
+  ['show vlan', 'ios', 'VLAN a porty v nich'],
+  ['show port', 'ios', 'stav portov switchu'],
+  ['show running-config', 'ios', 'aktuálna konfigurácia (aj DNS nastavenie)'],
+  ['show tech-support', 'ios', 'obrovský výpis všetkého pre technickú podporu'],
+  ['show protocols', 'ios', 'nakonfigurované protokoly a stav rozhraní'],
+  ['show processes cpu', 'ios', 'vyťaženie CPU'],
+  ['show memory', 'ios', 'využitie pamäte'],
+  ['show ip access-lists', 'ios', 'obsah IPv4 ACL a počet zhôd'],
+  ['show ipv6 access-list', 'ios', 'obsah IPv6 ACL'],
+  ['debug …', 'ios', 'udalosti v reálnom čase – zaťažuje CPU, po použití vypnúť'],
+  ['undebug all', 'ios', 'vypne všetky debugy'],
+  ['logging host 209.165.200.225', 'ios', 'nastaví syslog server'],
+  ['logging trap notifications', 'ios', 'na server pôjdu úrovne 0 – 5'],
+  ['logging on', 'ios', 'zapne logovanie'],
+  ['duplex auto', 'ios', 'na rozhraní zapne autonegotiation duplexu'],
+  ['switchport mode access', 'ios', 'port bude access (jedna VLAN)'],
+  ['switchport access vlan 10', 'ios', 'priradí port do VLAN 10'],
+  ['ipv6 unicast-routing', 'ios', 'zapne IPv6 smerovanie – router sa pridá do FF02::2 a posiela RA'],
+  ['ip access-group 100 in', 'ios', 'nasadí ACL 100 na rozhranie v smere dnu (no … = odstráni)'],
+  ['ip host meno IP', 'ios', 'statický preklad mena na IP bez DNS servera'],
+  ['arp -a', 'pc', 'ARP tabuľka počítača (statické aj dynamické záznamy)'],
+  ['arp -d', 'pc', 'vymaže ARP cache'],
+  ['netsh interface ipv6 show neighbor', 'pc', 'Windows: IPv6 susedia'],
+  ['ip neigh show', 'pc', 'Linux / macOS: IPv6 susedia'],
+  ['route print', 'pc', 'Windows: smerovacia tabuľka a default gateway'],
+  ['ipconfig', 'pc', 'Windows: IP adresy a brána'],
+  ['ifconfig', 'pc', 'Linux / macOS: IP adresy'],
+  ['nslookup meno', 'pc', 'Windows: preklad mena cez DNS server'],
+];
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let where = '';
+function drawCmds() {
+  const q = norm($('#cmdQ').value.trim()).split(/\s+/).filter(Boolean);
+  const rows = CMDS.filter(c => (!where || c[1].split(' ').includes(where)) && q.every(w => norm(c[0] + ' ' + c[2]).includes(w)));
+  $('#cmdTable tbody').innerHTML = rows.map(c =>
+    '<tr><td><code>' + esc(c[0]) + '</code></td><td class="where">' + c[1].split(' ').map(x => x === 'ios' ? 'IOS' : 'PC').join(' · ') + '</td><td>' + esc(c[2]) + '</td></tr>').join('');
+  $('#cmdNone').hidden = rows.length > 0;
+}
+$('#cmdQ').addEventListener('input', drawCmds);
+$$('#cmdWhere button').forEach(b => b.addEventListener('click', () => {
+  where = b.dataset.w;
+  $$('#cmdWhere button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  drawCmds();
+}));
+drawCmds();
+route();
+</script>
+</body>
+</html>

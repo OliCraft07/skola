@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="sk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f5">
+<title>CCNA 3 · Poznámky ku všetkým modulom</title>
+<script>
+(function () { var t = null; try { t = localStorage.getItem('ccna3:theme'); } catch (e) {}
+  if (t === 'dark') document.documentElement.dataset.theme = 'dark'; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Rozcestník CCNA 3 – rovnaký vzhľad ako stránky modulov (sieťová mriežka, monospace čísla). */
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef1f0; --ink:#14201d; --soft:#4f5d59; --line:#d8dfdc; --grid:#e4e9e7;
+  --acc:#0b7a75; --acc-ink:#ffffff; --acc-soft:#dcefed;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0d1312; --surface:#141c1a; --surface2:#1a2422; --ink:#e3ebe8; --soft:#93a5a0; --line:#2a3634; --grid:#18211f;
+  --acc:#3cc7b4; --acc-ink:#062420; --acc-soft:#123430;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--sans);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:fixed}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px))}
+.back{color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.back:hover{color:var(--acc)}
+.crumb{flex:1;min-width:0;font:600 14px/1.2 var(--mono);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn svg{width:18px;height:18px}
+
+main{max-width:880px;margin:0 auto;padding:34px max(16px,env(safe-area-inset-left,0px)) 90px}
+.eyebrow{font:600 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+h1{margin:0 0 10px;font:700 clamp(1.9rem,6vw,2.8rem)/1.06 var(--sans);letter-spacing:-.025em}
+.lead{font-size:1.08rem;color:var(--soft);max-width:64ch;margin:0 0 22px}
+
+.progress{display:flex;align-items:center;gap:14px;margin:0 0 26px;flex-wrap:wrap}
+.track{flex:1;min-width:200px;height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.progress span{font:600 14px var(--mono);color:var(--soft)}
+
+h2{margin:30px 0 10px;font:600 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.mods{display:grid;gap:8px}
+.mod{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:0 16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.mod .n{font:700 1.45rem/1 var(--mono);color:var(--soft);text-align:center}
+.mod h3{margin:0;font:600 1.07rem/1.3 var(--sans)}
+.mod p{margin:2px 0 0;color:var(--soft);font-size:14.5px}
+.mod .st{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--soft);white-space:nowrap}
+a.mod .n{color:var(--acc)}
+a.mod .st{color:var(--acc)}
+a.mod{border-left:4px solid var(--acc)}
+a.mod:hover{border-color:var(--acc);transform:translateY(-1px)}
+@media (prefers-reduced-motion:no-preference){a.mod{transition:transform .15s,border-color .15s}}
+div.mod{opacity:.62;border-style:dashed}
+@media (max-width:520px){.mod{grid-template-columns:44px minmax(0,1fr);padding:13px 14px}.mod .st{grid-column:2;margin-top:4px}}
+.foot{margin-top:30px;color:var(--soft);font-size:13px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="back" href="../../index.html">← Zoznam</a>
+    <span class="crumb">Siete · CCNA 3</span>
+    <button class="iconbtn" type="button" id="themeBtn" aria-label="Prepnúť svetlý / tmavý režim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="themeIco"></svg></button>
+  </div>
+</header>
+
+<main>
+  <p class="eyebrow">Cisco NetAcad · ENSA v7</p>
+  <h1>CCNA 3 – Enterprise Networking, Security, and Automation</h1>
+  <p class="lead">Poznámky ku všetkým modulom tretej časti CCNA. Moduly sa dopĺňajú postupne – hotové sa dajú otvoriť, ostatné sú zatiaľ len v zozname.</p>
+
+  <div class="progress"><div class="track"><i id="bar"></i></div><span id="done"></span></div>
+
+  <div id="groups"></div>
+  <p class="foot">Nový modul pridáš tak, že ho uložíš ako <code>siete/ccna3/modul-XX.html</code> a v tomto súbore mu doplníš <code>url</code>.</p>
+</main>
+
+<script>
+/* ---------- MODULY ----------
+   n     – číslo modulu
+   en    – originálny názov z kurzu
+   sk    – krátky popis po slovensky
+   url   – stránka s poznámkami; kým je null, modul sa zobrazí ako „pripravuje sa“
+   Skupiny (g) sú rovnaké ako v kurze. */
+const MODULES = [
+  { g: 'OSPF', n: 1, en: 'Single-Area OSPFv2 Concepts', sk: 'Ako funguje OSPF: pakety, stavy, DR/BDR, router ID', url: null },
+  { g: 'OSPF', n: 2, en: 'Single-Area OSPFv2 Configuration', sk: 'Konfigurácia OSPF, cena cesty, default route, overovanie', url: null },
+  { g: 'Bezpečnosť', n: 3, en: 'Network Security Concepts', sk: 'Hrozby, útoky, zraniteľnosti a kryptografia', url: null },
+  { g: 'Bezpečnosť', n: 4, en: 'ACL Concepts', sk: 'Čo je ACL, wildcard masky, typy a umiestnenie ACL', url: null },
+  { g: 'Bezpečnosť', n: 5, en: 'ACLs for IPv4 Configuration', sk: 'Štandardné a rozšírené ACL, číslované a pomenované', url: null },
+  { g: 'Bezpečnosť', n: 6, en: 'NAT for IPv4', sk: 'Statický a dynamický NAT, PAT', url: null },
+  { g: 'WAN', n: 7, en: 'WAN Concepts', sk: 'WAN technológie a pripojenia', url: null },
+  { g: 'WAN', n: 8, en: 'VPN and IPsec Concepts', sk: 'Typy VPN a ako funguje IPsec', url: null },
+  { g: 'WAN', n: 9, en: 'QoS Concepts', sk: 'Kvalita služieb, fronty, klasifikácia a značkovanie', url: null },
+  { g: 'Optimalizácia, monitorovanie a riešenie problémov', n: 10, en: 'Network Management', sk: 'CDP, LLDP, NTP, SNMP, syslog, zálohy a IOS', url: null },
+  { g: 'Optimalizácia, monitorovanie a riešenie problémov', n: 11, en: 'Network Design', sk: 'Hierarchický návrh, škálovanie, výber zariadení', url: null },
+  { g: 'Optimalizácia, monitorovanie a riešenie problémov', n: 12, en: 'Network Troubleshooting', sk: 'Dokumentácia, 7 krokov, metódy, nástroje, syslog, príznaky na vrstvách, 8 krokov IP konektivity', url: 'modul-12.html' },
+  { g: 'Nové technológie', n: 13, en: 'Network Virtualization', sk: 'Cloud, virtualizácia, SDN', url: null },
+  { g: 'Nové technológie', n: 14, en: 'Network Automation', sk: 'JSON, YAML, XML, REST API, nástroje na správu konfigurácií', url: null },
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const done = MODULES.filter(m => m.url).length;
+$('#bar').style.width = (done / MODULES.length * 100) + '%';
+$('#done').textContent = done + ' / ' + MODULES.length + ' modulov';
+
+const groups = [...new Set(MODULES.map(m => m.g))];
+$('#groups').innerHTML = groups.map(g =>
+  '<h2>' + esc(g) + '</h2><div class="mods">' + MODULES.filter(m => m.g === g).map(m => {
+    const inner = '<span class="n">' + m.n + '</span><div><h3>' + esc(m.en) + '</h3><p>' + esc(m.sk) + '</p></div>' +
+      '<span class="st">' + (m.url ? 'Poznámky →' : 'pripravuje sa') + '</span>';
+    return m.url ? '<a class="mod" href="' + esc(m.url) + '">' + inner + '</a>' : '<div class="mod">' + inner + '</div>';
+  }).join('') + '</div>').join('');
+
+/* svetlý / tmavý režim – zdieľaný s modulmi */
+const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function paint() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('#themeIco').innerHTML = dark ? SUN : MOON;
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#0d1312' : '#f4f6f5';
+}
+$('#themeBtn').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t; try { localStorage.setItem('ccna3:theme', t); } catch (e) {}
+  paint();
+});
+paint();
+</script>
+</body>
+</html>
