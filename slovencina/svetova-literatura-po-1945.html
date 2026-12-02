@@ -496,6 +496,9 @@ section.view>.sh:first-child{margin-top:0}
 .vid-play video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:2px solid var(--ink)}
 .vid-bar{display:flex;align-items:center;gap:12px;margin-top:10px}
 .vid-bar .sp{flex:1}
+.vid-bar{flex-wrap:wrap}
+.vid-bar a.yt{text-decoration:none;border-color:#C8281C;color:#C8281C}
+.vid-bar a.yt:hover{background:#C8281C;color:#fff}
 .vid-bar .ibtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .vid-ch{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);max-height:min(70vh,620px);overflow:auto}
 .vid-ch li{border-bottom:1px solid var(--rule)}
@@ -677,6 +680,7 @@ body.wide .toc{display:none}
     <span class="chip dark" id="countdown">Písomka: streda 2. 12. 2026</span>
     <span class="chip">podľa učebnice Literatúra IV a poznámok z hodín</span>
     <a class="chip" href="#video">▶ video na opakovanie (20 min)</a>
+    <a class="chip" href="https://youtu.be/faQFB_zuc70" target="_blank" rel="noopener">video na YouTube ↗</a>
   </div>
 </div>
 
@@ -716,7 +720,7 @@ body.wide .toc{display:none}
       <source src="video/svetova-literatura-po-1945.mp4" type="video/mp4">
       <track kind="captions" srclang="sk" label="Slovenčina" src="video/svetova-literatura-po-1945.vtt">
     </video>
-    <div class="vid-bar"><button type="button" class="ibtn" id="vidCc" aria-pressed="false">Titulky</button><span class="muted small" id="vidNow"></span><span class="sp"></span><span class="muted small vid-len">19:40 · hlas ElevenLabs</span></div>
+    <div class="vid-bar"><button type="button" class="ibtn" id="vidCc" aria-pressed="false">Titulky</button><span class="muted small" id="vidNow"></span><span class="sp"></span><a class="ibtn yt" href="https://youtu.be/faQFB_zuc70" target="_blank" rel="noopener">▶ Pozrieť na YouTube</a><span class="muted small vid-len">19:40</span></div>
   </div>
   <ol class="vid-ch" id="vidCh"><li><button type="button" data-t="0.0" style="--c:#C8281C"><span class="tm">0:00</span><span class="cn"></span><span class="ct">Úvod</span></button></li><li><button type="button" data-t="32.0" style="--c:#C8281C"><span class="tm">0:32</span><span class="cn">01</span><span class="ct">Historický a spoločenský kontext</span></button></li><li><button type="button" data-t="106.1" style="--c:#1E4E8C"><span class="tm">1:46</span><span class="cn">02</span><span class="ct">Západ × Východ</span></button></li><li><button type="button" data-t="193.1" style="--c:#C8281C"><span class="tm">3:13</span><span class="cn">03</span><span class="ct">Znaky literatúry po roku 1945</span></button></li><li><button type="button" data-t="238.0" style="--c:#94661A"><span class="tm">3:58</span><span class="cn">01</span><span class="ct">Neorealizmus</span></button></li><li><button type="button" data-t="310.9" style="--c:#B4462B"><span class="tm">5:10</span><span class="cn">02</span><span class="ct">Existencializmus</span></button></li><li><button type="button" data-t="395.3" style="--c:#B4462B"><span class="tm">6:35</span><span class="cn">03</span><span class="ct">Beatnici</span></button></li><li><button type="button" data-t="487.9" style="--c:#B4462B"><span class="tm">8:07</span><span class="cn">04</span><span class="ct">Rozhnevaní mladí muži</span></button></li><li><button type="button" data-t="544.2" style="--c:#2D6A56"><span class="tm">9:04</span><span class="cn">05</span><span class="ct">Absurdná dráma</span></button></li><li><button type="button" data-t="627.4" style="--c:#2D6A56"><span class="tm">10:27</span><span class="cn">06</span><span class="ct">Epické divadlo</span></button></li><li><button type="button" data-t="684.4" style="--c:#2D6A56"><span class="tm">11:24</span><span class="cn">07</span><span class="ct">Nový román</span></button></li><li><button type="button" data-t="743.2" style="--c:#6A4A98"><span class="tm">12:23</span><span class="cn">08</span><span class="ct">Fantastická literatúra</span></button></li><li><button type="button" data-t="825.7" style="--c:#6A4A98"><span class="tm">13:45</span><span class="cn">09</span><span class="ct">Magický realizmus</span></button></li><li><button type="button" data-t="896.4" style="--c:#6A4A98"><span class="tm">14:56</span><span class="cn">10</span><span class="ct">Postmoderna</span></button></li><li><button type="button" data-t="956.4" style="--c:#C8281C"><span class="tm">15:56</span><span class="cn">11</span><span class="ct">Alexander Solženicyn</span></button></li><li><button type="button" data-t="1027.2" style="--c:#B4462B"><span class="tm">17:07</span><span class="cn">★</span><span class="ct">J. D. Salinger: Kto chytá v žite</span></button></li><li><button type="button" data-t="1113.8" style="--c:#15140F"><span class="tm">18:33</span><span class="cn">✓</span><span class="ct">Rýchle zhrnutie: aký smer je v ukážke?</span></button></li></ol>
 </div>
